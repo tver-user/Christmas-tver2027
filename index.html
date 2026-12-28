@@ -708,7 +708,8 @@
   }
 
   function escapeAttr(str) {
-    return String(str || "").replace(/"/g, """);
+    return String(str || "").replace(/"/g, '&' + 'quot;');
+  }
   }
 
   function matchWinner(m, format) {
