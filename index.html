@@ -13,13 +13,11 @@
       --card: rgba(255, 255, 255, 0.92);
       --text: #0f172a;
       --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --accent-a: #0284c7;
-      --accent-a-bg: #e0f2fe;
-      --accent-b: #7c3aed;
-      --accent-b-bg: #f3e8ff;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-soft: #ccfbf1;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
       --success: #10b981;
       --success-hover: #059669;
       --success-bg: #dcfce7;
@@ -29,8 +27,8 @@
       --danger-hover: #dc2626;
       --danger-bg: #fee2e2;
       --border: #e2e8f0;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 28px -8px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px -8px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
       --radius: 16px;
       --radius-sm: 10px;
     }
@@ -44,27 +42,25 @@
 
     body {
       background:
-        linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.58)),
+        linear-gradient(rgba(15, 23, 42, 0.42), rgba(15, 23, 42, 0.52)),
         url("bg.jpeg") center center / cover no-repeat fixed,
-        linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+        linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
       color: var(--text);
-      padding: 18px 14px 56px;
+      padding: 18px 14px 48px;
       max-width: 1220px;
       margin: 0 auto;
       min-height: 100vh;
     }
 
-    /* Header */
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 18px;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 55%, rgba(124, 58, 237, 0.86) 100%);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.90) 0%, rgba(15, 118, 110, 0.88) 55%, rgba(30, 58, 138, 0.88) 100%);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       color: #fff;
       padding: 20px 22px;
       border-radius: var(--radius);
@@ -72,67 +68,76 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .brand-title { display: flex; align-items: center; gap: 14px; }
+    .brand-title { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.14);
+      width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.55rem; border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.22);
       flex-shrink: 0;
     }
-    header h1 { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
-    .subtitle { font-size: 0.82rem; color: rgba(248, 250, 252, 0.82); margin-top: 2px; font-weight: 500; }
-    .badges-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-
+    header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .badges-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
     .status-badge {
-      font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; font-weight: 600;
+      font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; font-weight: 600;
       background: rgba(255, 255, 255, 0.16); color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex; align-items: center; gap: 5px;
     }
-    .status-badge.online { background: rgba(16, 185, 129, 0.26); color: #d1fae5; border-color: rgba(52, 211, 153, 0.45); }
-    .status-badge.local { background: rgba(245, 158, 11, 0.26); color: #fef3c7; border-color: rgba(251, 191, 36, 0.45); }
-    .status-badge.admin { background: rgba(59, 130, 246, 0.38); color: #eff6ff; border-color: rgba(147, 197, 253, 0.55); }
+    .status-badge.online { background: rgba(16, 185, 129, 0.24); color: #d1fae5; border-color: rgba(52, 211, 153, 0.5); }
+    .status-badge.local { background: rgba(245, 158, 11, 0.24); color: #fef3c7; border-color: rgba(251, 191, 36, 0.5); }
+    .status-badge.admin { background: rgba(59, 130, 246, 0.35); color: #eff6ff; border-color: rgba(147, 197, 253, 0.6); }
     .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    /* Tabs */
+    /* TABS */
     .tabs {
-      display: flex; gap: 6px; margin-bottom: 18px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 6px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: var(--shadow-sm);
-      overflow-x: auto;
+      display: flex; gap: 6px; margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px);
+      padding: 6px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow-sm); overflow-x: auto;
     }
     .tab-btn {
-      flex: 1; padding: 10px 12px; border: none; background: transparent;
-      border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.86rem;
-      color: var(--muted); transition: all 0.16s ease; white-space: nowrap;
+      flex: 1; min-width: max-content; padding: 10px 16px; border: none;
+      background: transparent; border-radius: 999px; cursor: pointer;
+      font-weight: 700; font-size: 0.86rem; color: #334155;
+      transition: all 0.16s ease; white-space: nowrap;
     }
-    .tab-btn:hover { color: var(--text); background: #f1f5f9; }
-    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28); }
+    .tab-btn:hover { background: #f1f5f9; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3); }
+
+    /* CATEGORY PILLS */
+    .cat-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(8px);
+      padding: 8px 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow-sm);
+    }
+    .cat-pill {
+      padding: 7px 12px; border: 1px solid var(--border); background: #fff;
+      border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.82rem;
+      color: var(--text); transition: all 0.15s ease;
+    }
+    .cat-pill:hover { background: #f1f5f9; }
+    .cat-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .panel { display: none; animation: fadeIn 0.18s ease; }
     .panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Cards */
     .card {
-      background: var(--card);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: var(--card); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
       box-shadow: var(--shadow-md);
     }
-    .card h2 { font-size: 1.06rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card h2 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 10px; }
+    .muted { color: var(--muted); font-size: 0.84rem; line-height: 1.4; }
 
-    /* Buttons */
+    /* BUTTONS & INPUTS */
     .btn {
       padding: 8px 14px; border: none; border-radius: var(--radius-sm);
-      cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.15s ease;
+      cursor: pointer; font-weight: 600; font-size: 0.86rem; transition: all 0.15s ease;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       white-space: nowrap;
     }
@@ -140,228 +145,140 @@
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover:not(:disabled) { background: #1d4ed8; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover:not(:disabled) { background: var(--success-hover); }
-    .btn-warning { background: var(--warning); color: #fff; }
-    .btn-warning:hover:not(:disabled) { background: #d97706; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover:not(:disabled) { background: var(--danger-hover); }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
-    .btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .btn-danger-outline { background: #fff; border: 1px solid #fecaca; color: #dc2626; }
+    .btn-danger-outline:hover:not(:disabled) { background: #fef2f2; }
+    .btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
     .btn-glass:hover:not(:disabled) { background: rgba(255, 255, 255, 0.26); }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
-    .btn-icon { padding: 5px 8px; font-size: 0.82rem; border-radius: 8px; min-width: 30px; }
 
-    /* Category Pills */
-    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cat-pill {
-      padding: 8px 12px; border: 1px solid var(--border);
-      background: rgba(248, 250, 252, 0.96); border-radius: 10px;
-      cursor: pointer; font-weight: 600; font-size: 0.83rem;
-      color: var(--text); transition: all 0.15s ease;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .cat-pill:hover { background: #e2e8f0; }
-    .cat-pill.bs-pill { border-left: 3px solid var(--accent-a); }
-    .cat-pill.gs-pill { border-left: 3px solid #db2777; }
-    .cat-pill.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
-    }
-    .cat-pill .cnt {
-      font-size: 0.72rem; padding: 1px 6px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.08); color: var(--muted);
-    }
-    .cat-pill.active .cnt { background: rgba(255, 255, 255, 0.25); color: #fff; }
-
-    /* Badges */
-    .badge { padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; display: inline-flex; align-items: center; gap: 4px; }
-    .badge-a { background: var(--accent-a-bg); color: var(--accent-a); }
-    .badge-b { background: var(--accent-b-bg); color: var(--accent-b); }
-    .badge-g { background: #fce7f3; color: #be185d; }
-    .badge-ok { background: var(--success-bg); color: #166534; }
-    .badge-warn { background: var(--warning-bg); color: #92400e; }
-    .badge-danger { background: var(--danger-bg); color: #991b1b; }
-    .badge-gray { background: #e2e8f0; color: #475569; }
-    .club-tag {
-      font-size: 0.74rem; font-weight: 600; color: var(--muted);
-      background: #f1f5f9; border: 1px solid var(--border);
-      padding: 2px 7px; border-radius: 6px; white-space: nowrap;
-    }
-
-    /* Inputs */
-    input[type="text"], input[type="number"], input[type="password"], input[type="time"], select, textarea {
-      padding: 7px 10px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.88rem; color: var(--text);
-      background: #f8fafc; transition: all 0.15s ease;
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.88rem; color: var(--text); background: #fff;
+      transition: all 0.15s ease;
     }
     input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--primary); background: #fff;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
-    input:disabled, select:disabled { opacity: 0.75; cursor: default; }
 
-    /* Toolbar */
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+    .quick-bar {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 600; color: #166534;
+    }
 
-    /* Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-    .courts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .matches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
-
-    /* Group cards in Tab 1 */
+    /* GROUPS GRID (TAB 1) */
+    .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
     .group-card {
-      background: rgba(248, 250, 252, 0.96);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; box-shadow: var(--shadow-sm);
     }
-    .group-card-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    .group-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .group-name-input { font-weight: 700 !important; font-size: 0.96rem !important; width: 140px; }
+    .group-title { font-size: 1rem; font-weight: 800; color: var(--primary); }
+    .group-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .count-badge {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+
     .player-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px;
+      display: flex; align-items: center; gap: 6px; margin-bottom: 7px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px;
     }
-    .player-idx { font-weight: 700; color: var(--muted); min-width: 20px; font-size: 0.85rem; }
-    .add-in-group {
-      display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 6px;
-      padding-top: 8px; border-top: 1px dashed var(--border);
-    }
+    .player-idx { width: 20px; font-weight: 700; font-size: 0.82rem; color: var(--muted); text-align: center; flex-shrink: 0; }
+    .player-row input { flex: 1; min-width: 0; padding: 6px 8px; font-size: 0.85rem; }
+    .player-row select { width: auto; padding: 5px 6px; font-size: 0.76rem; }
+    .add-player-row { display: flex; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .add-player-row input { flex: 1; min-width: 0; }
 
-    /* Match Cards */
-    .match-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      display: flex; flex-direction: column; gap: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-    .match-card.status-playing { border-color: #f59e0b; background: #fffbeb; }
-    .match-card.status-done { border-color: #86efac; }
-    .match-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
-      font-size: 0.78rem;
-    }
-    .quick-score-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 12px; padding: 10px 14px;
-      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
-      font-size: 0.82rem; color: #1e3a8a;
-    }
-    .quick-score-toggle {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-weight: 700; cursor: pointer; user-select: none; color: #1d4ed8;
-      white-space: nowrap;
-    }
-    .quick-score-toggle input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
-    .match-meta-controls {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      padding-top: 6px; border-top: 1px dashed var(--border); font-size: 0.78rem;
-    }
-    .match-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 6px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--border);
-    }
-    .match-row.winner { background: #f0fdf4; border-color: #86efac; }
-    .player-info { display: flex; flex-direction: column; line-height: 1.25; }
-    .player-info .p-name { font-weight: 600; font-size: 0.9rem; }
-    .player-info .p-club { font-size: 0.72rem; color: var(--muted); }
-    .scores-wrap { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
-    .score-input {
-      width: 46px !important; padding: 5px 3px !important; text-align: center;
-      font-weight: 800; font-size: 0.92rem !important;
-    }
-
-    /* Tables */
+    /* TABLES */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    th {
+      background: #f8fafc; color: var(--muted); font-weight: 700;
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em;
+    }
     tbody tr:last-child td { border-bottom: none; }
-    .top-1 { background: #fefce8 !important; }
-    .top-2 { background: #f8fafc !important; }
-    .top-3 { background: #fff7ed !important; }
-    .qualify-row { box-shadow: inset 3px 0 0 #10b981; }
-    .diff-pos { color: #059669; font-weight: 700; }
-    .diff-neg { color: #dc2626; font-weight: 700; }
+    tbody tr:hover { background: #f8fafc; }
+    .pos-1 { background: #fefce8 !important; }
+    .pos-2 { background: #f0fdf4 !important; }
+    .pos-3 { background: #fff7ed !important; }
 
-    /* Courts Board */
+    /* MATCHES */
+    .matches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+    .match-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .match-card.in-progress { border-color: var(--warning); background: #fffbeb; }
+    .match-card.done { border-color: #86efac; background: #f0fdf4; }
+    .match-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.75rem; }
+    .match-tag { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
+    .status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
+    .st-pending { background: #e2e8f0; color: #334155; }
+    .st-playing { background: var(--warning-bg); color: #92400e; }
+    .st-done { background: var(--success-bg); color: #166534; }
+
+    .score-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
+    }
+    .score-line.winner { border-color: #22c55e; background: #f0fdf4; }
+    .player-label { font-weight: 600; font-size: 0.85rem; line-height: 1.25; flex: 1; min-width: 0; }
+    .games-inputs { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+    .g-input {
+      width: 44px !important; padding: 5px 3px !important; text-align: center;
+      font-weight: 800; font-size: 0.92rem !important; border-radius: 6px !important;
+    }
+    .match-ctrl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 4px; border-top: 1px dashed var(--border); }
+    .match-ctrl select { padding: 4px 6px; font-size: 0.76rem; }
+
+    /* COURTS BOARD (TAB 5) */
+    .courts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 14px; margin-top: 12px; }
     .court-card {
       border-radius: 14px; padding: 14px; border: 2px solid var(--border);
-      display: flex; flex-direction: column; gap: 10px;
-      transition: transform 0.15s ease;
+      background: #fff; display: flex; flex-direction: column; gap: 8px;
     }
-    .court-card.free { background: #f0fdf4; border-color: #4ade80; }
-    .court-card.busy { background: #fffbeb; border-color: #fbbf24; }
-    .court-title { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 1rem; }
+    .court-card.free { border-color: #86efac; background: #f0fdf4; }
+    .court-card.busy { border-color: #fbbf24; background: #fffbeb; }
+    .court-top { display: flex; justify-content: space-between; align-items: center; }
+    .court-num { font-size: 1rem; font-weight: 800; }
 
-    /* Filters bar */
-    .filters-bar {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px; margin-bottom: 14px;
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px); display: none; align-items: center;
+      justify-content: center; z-index: 200; padding: 16px;
     }
-
-    /* Podium */
-    .podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .podium-item {
-      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: #f8fafc; display: flex; align-items: center; gap: 10px;
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff; padding: 22px; border-radius: 16px;
+      width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
     }
-    .podium-item.p1 { background: #fefce8; border-color: #fde047; }
-    .podium-item.p2 { background: #f1f5f9; border-color: #cbd5e1; }
-    .podium-item.p3 { background: #fff7ed; border-color: #fdba74; }
-    .podium-place { font-size: 1.4rem; min-width: 34px; text-align: center; }
+    .modal h3 { font-size: 1.12rem; margin-bottom: 10px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
-    .winner-box {
-      background: linear-gradient(135deg, #fefce8 0%, #fff7ed 100%);
-      border: 2px solid #facc15; border-radius: 14px; padding: 24px; text-align: center;
-    }
-    .winner-box .emoji { font-size: 2.5rem; margin-bottom: 6px; }
-    .winner-box h3 { justify-content: center; color: #854d0e; }
-
-    /* Role visibility */
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
     .admin-only-block { display: none !important; }
     body.is-admin .admin-only-block { display: block !important; }
-    .admin-only-grid { display: none !important; }
-    body.is-admin .admin-only-grid { display: grid !important; }
-    .muted { color: var(--muted); font-size: 0.84rem; }
-
-    /* Modals & Toast */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px); display: none; align-items: center;
-      justify-content: center; z-index: 100; padding: 16px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #fff; padding: 22px; border-radius: 16px; width: 100%; max-width: 440px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
-    }
-    .modal h3 { font-size: 1.1rem; margin-bottom: 8px; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 12px;
-      font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
-      z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-    }
-    .toast.show { opacity: 1; }
 
     @media (max-width: 640px) {
       header { padding: 16px; }
       header h1 { font-size: 1.05rem; }
-      .card { padding: 14px; }
-      .add-in-group { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .tabs { border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; }
+      .tab-btn { min-width: 0; font-size: 0.78rem; padding: 8px 6px; white-space: normal; }
     }
   </style>
 </head>
@@ -369,12 +286,11 @@
 
 <header>
   <div class="brand-title">
-    <div class="brand-icon">🏸</div>
+    <div class="brand-icon">🎄</div>
     <div>
       <h1>X ПЕРВЕНСТВО ТВ.ОБЛ. «РОЖДЕСТВО в Твери»</h1>
-      <div class="subtitle">🎄 Новогодний детский одиночный турнир по бадминтону</div>
       <div class="badges-row">
-        <span id="syncStatus" class="status-badge local">Локальный режим</span>
+        <span id="syncStatus" class="status-badge local">Подключение…</span>
         <span id="roleBadge" class="status-badge">👀 Режим зрителя</span>
       </div>
     </div>
@@ -386,130 +302,36 @@
   </div>
 </header>
 
-<nav class="tabs">
+<div class="tabs">
   <button class="tab-btn active" data-tab="groups">1. Участники и группы</button>
-  <button class="tab-btn" data-tab="stage">2. Групповой этап</button>
-  <button class="tab-btn" data-tab="playoff">3. Плей-офф и утешительные</button>
-  <button class="tab-btn" data-tab="results">4. Итоги</button>
+  <button class="tab-btn" data-tab="groupMatches">2. Групповой этап</button>
+  <button class="tab-btn" data-tab="playoffs">3. Плей-офф и утешительные</button>
+  <button class="tab-btn" data-tab="standings">4. Итоги</button>
   <button class="tab-btn" data-tab="schedule">5. Расписание и корты</button>
-</nav>
-
-<!-- Shared Category Selector (Tabs 1-4) -->
-<div class="card" id="catSelectorCard">
-  <div class="cat-pills" id="catPills"></div>
 </div>
 
-<!-- TAB 1: PARTICIPANTS & GROUPS -->
-<section id="panel-groups" class="panel active">
-  <div class="card">
-    <div class="toolbar" style="margin-bottom:12px;">
-      <div>
-        <h2 id="groupsCatTitle" style="margin-bottom:2px;"></h2>
-        <div class="muted" id="groupsCatMeta"></div>
-      </div>
-    </div>
-    <div class="toolbar-group admin-only" style="margin-bottom:14px;">
-      <button class="btn btn-outline btn-sm" id="addGrp3Btn">+ Группа (3 уч.)</button>
-      <button class="btn btn-outline btn-sm" id="addGrp4Btn">+ Группа (4 уч.)</button>
-      <button class="btn btn-outline btn-sm" id="addGrpEmptyBtn">+ Группа</button>
-      <button class="btn btn-primary btn-sm" id="randomDrawBtn">🎲 Случайная жеребьёвка</button>
-      <button class="btn btn-outline btn-sm" id="bulkLoadBtn">📋 Загрузить списком</button>
-      <button class="btn btn-danger btn-sm" id="resetCatScoresBtn">Сбросить счёт категории</button>
-    </div>
-    <div class="grid-2" id="groupsContainer"></div>
-  </div>
-</section>
+<div class="cat-bar" id="catBar"></div>
 
-<!-- TAB 2: GROUP STAGE -->
-<section id="panel-stage" class="panel">
-  <div id="stageContainer"></div>
-</section>
+<!-- TAB 1: GROUPS & PLAYERS -->
+<section id="panel-groups" class="panel active"></section>
 
-<!-- TAB 3: PLAYOFF & CONSOLATION -->
-<section id="panel-playoff" class="panel">
-  <div class="card">
-    <div class="toolbar">
-      <div class="toolbar-group">
-        <h2 style="margin-bottom:0;">Плей-офф и утешительные игры</h2>
-        <span class="muted">Формат:</span>
-        <select id="playoffFormatSelect" style="width:auto;"></select>
-      </div>
-      <div class="toolbar-group admin-only">
-        <button class="btn btn-warning btn-sm" id="autoFillPlayoffBtn">⚡ Заполнить по итогам групп</button>
-      </div>
-    </div>
-  </div>
-  <div id="playoffContainer"></div>
-</section>
+<!-- TAB 2: GROUP STAGE MATCHES & TABLES -->
+<section id="panel-groupMatches" class="panel"></section>
 
-<!-- TAB 4: RESULTS -->
-<section id="panel-results" class="panel">
-  <div class="card">
-    <div class="toolbar">
-      <h2 id="resultsTitle" style="margin-bottom:0;">Итоги</h2>
-      <button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Экспорт CSV</button>
-    </div>
-  </div>
-  <div id="resultsContainer"></div>
-</section>
+<!-- TAB 3: PLAYOFFS & CONSOLATION -->
+<section id="panel-playoffs" class="panel"></section>
+
+<!-- TAB 4: OVERALL STANDINGS -->
+<section id="panel-standings" class="panel"></section>
 
 <!-- TAB 5: SCHEDULE & COURTS -->
-<section id="panel-schedule" class="panel">
-  <div class="card">
-    <div class="toolbar" style="margin-bottom:14px;">
-      <div class="toolbar-group">
-        <h2 style="margin-bottom:0;">🏟️ Занятость кортов</h2>
-        <span class="muted">Кортов:</span>
-        <select id="courtsCountSelect" style="width:auto;">
-          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-          <option value="7">7</option><option value="8">8</option>
-        </select>
-      </div>
-      <div class="toolbar-group" id="scheduleStats"></div>
-    </div>
-    <div class="toolbar-group admin-only" style="margin-bottom:12px;">
-      <button class="btn btn-primary btn-sm" id="autoAssignEvenBtn">⚖️ Заполнить корты равномерно</button>
-    </div>
-    <div class="courts-grid" id="courtsBoard"></div>
-  </div>
+<section id="panel-schedule" class="panel"></section>
 
-  <div class="card">
-    <h2>📅 Общее расписание матчей</h2>
-    <div class="filters-bar">
-      <select id="schedFilterCat"><option value="ALL">Все категории</option></select>
-      <select id="schedFilterCourt"><option value="ALL">Все корты</option></select>
-      <select id="schedFilterStatus">
-        <option value="ALL">Все статусы</option>
-        <option value="queued">В очереди</option>
-        <option value="playing">Идёт игра</option>
-        <option value="done">Завершён</option>
-      </select>
-      <input type="text" id="schedSearchPlayer" placeholder="Поиск по игроку…" />
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Корт</th>
-            <th>Категория / Этап</th>
-            <th>Матч</th>
-            <th>Счёт</th>
-            <th>Статус</th>
-          </tr>
-        </thead>
-        <tbody id="scheduleTableBody"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- LOGIN MODAL -->
+<!-- LOGIN MODAL (no PIN hint) -->
 <div class="modal-bg" id="loginModal">
   <div class="modal">
     <h3>🔑 Вход организатора</h3>
-    <p class="muted" style="margin-bottom:12px;">Введите PIN-код для управления турниром.</p>
-    <input type="password" id="pinInput" placeholder="PIN-код" style="width:100%;" autocomplete="off" />
+    <input type="password" id="pinInput" placeholder="Введите код доступа" autocomplete="off" style="width:100%;" />
     <div id="pinError" style="color:var(--danger); font-size:0.84rem; margin-top:6px;"></div>
     <div class="modal-actions">
       <button class="btn btn-outline" id="cancelLoginBtn">Отмена</button>
@@ -518,1576 +340,1297 @@
   </div>
 </div>
 
-<!-- BULK LOAD MODAL -->
+<!-- BULK ADD MODAL -->
 <div class="modal-bg" id="bulkModal">
   <div class="modal">
-    <h3>📋 Загрузить участников списком</h3>
-    <p class="muted" style="margin-bottom:8px;">По одному игроку в строке. Можно указать клуб через запятую или в скобках (поддерживаются Тв, Вя, КБ, КЮ, Од).</p>
-    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван, СШОР&#10;Петрова Анна, КБ"></textarea>
+    <h3>📋 Загрузить списком</h3>
+    <p class="muted" style="margin-bottom:8px;">По одному участнику на строку (например: Иванов Иван (СШОР)):</p>
+    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)
+Петров Пётр (Клуб "Булат")"></textarea>
+    <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+      <label class="muted">Добавить в группу:</label>
+      <select id="bulkGroupSelect" style="flex:1;"></select>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-outline" id="cancelBulkBtn">Отмена</button>
-      <button class="btn btn-primary" id="confirmBulkBtn">Загрузить и распределить</button>
+      <button class="btn btn-primary" id="confirmBulkBtn">Добавить</button>
     </div>
   </div>
 </div>
 
-<!-- CONFIRM MODAL -->
-<div class="modal-bg" id="confirmModal">
-  <div class="modal">
-    <h3 id="confirmTitle">Подтверждение</h3>
-    <p class="muted" id="confirmText"></p>
-    <div class="modal-actions">
-      <button class="btn btn-outline" id="confirmNoBtn">Отмена</button>
-      <button class="btn btn-danger" id="confirmYesBtn">Подтвердить</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-  // === КОНСТАНТЫ И НАСТРОЙКИ ===
-  const ADMIN_PIN = "1109";
-  const STORAGE_KEY = "christmas_tver_2026_v3";
-  const FORMATS = [
-    { value: "15x3", label: "15×3", sets: 3 },
-    { value: "21x3", label: "21×3", sets: 3 },
-    { value: "1x30", label: "1×30", sets: 1 },
-    { value: "1x21", label: "1×21", sets: 1 },
-    { value: "1x15", label: "1×15", sets: 1 }
-  ];
-  const CLUB_OPTIONS = [
-    "СШОР",
-    'Клуб "Булат"',
-    'Клуб "Юрьев"',
-    "Вязьма",
-    "Одинцово"
-  ];
-  const GROUP_LETTERS = ["A", "B", "C", "D", "E", "F"];
-
-  // Опциональная конфигурация Firebase (если не заполнена — работает локальный режим без ошибок)
   const FIREBASE_CONFIG = {
-    apiKey: "",
-    authDomain: "",
-    databaseURL: "",
-    projectId: ""
+    apiKey: "AIzaSyD-obv_-ephPhIkHf33ebYRc9ne4kOXlJA",
+    authDomain: "badminton-tver.firebaseapp.com",
+    databaseURL: "https://badminton-tver-default-rtdb.firebaseio.com",
+    projectId: "badminton-tver",
+    storageBucket: "badminton-tver.firebasestorage.app",
+    messagingSenderId: "419772615515",
+    appId: "1:419772615515:web:c8321fcfadc775febc287e"
   };
+  const DB_PATH = "tournaments/christmas-tver-2026";
+  const STORAGE_KEY = "christmas_tver_2026_v3";
+  const ADMIN_PIN = "1109";
 
-  const PRELOADED_CATEGORIES = [
-    {
-      id: "BS_2016_2018", title: "BS 2016-2018", gender: "BS",
-      groupsCount: 3,
-      players: [
-        { name: "Поташихин Илья", club: "СШОР" },
-        { name: "Кузьминов Григ.", club: 'Клуб "Булат"' },
-        { name: "Макаров Павел", club: "СШОР" },
-        { name: "Петров Андрей", club: "СШОР" },
-        { name: "Ребенок Тим", club: 'Клуб "Булат"' },
-        { name: "Орлов Матвей", club: "СШОР" },
-        { name: "Радыгин Павел", club: 'Клуб "Булат"' },
-        { name: "Чесноков Всев.", club: "СШОР" },
-        { name: "Дозоров Миша", club: "СШОР" },
-        { name: "Королев Марк", club: "СШОР" }
-      ]
-    },
-    {
-      id: "GS_2017_2018", title: "GS 2017-2018", gender: "GS",
-      players: [
-        { name: "Егорова Вика", club: "СШОР" },
-        { name: "Гришенкова А.", club: "Вязьма" },
-        { name: "Тихонова Таня", club: "СШОР" },
-        { name: "Комягина Полина", club: 'Клуб "Булат"' }
-      ]
-    },
-    {
-      id: "BS_2015_2016", title: "BS 2015-2016", gender: "BS",
-      players: [
-        { name: "Маталов Марк", club: "СШОР" },
-        { name: "Шамаров Кир. 🚩", club: "СШОР" },
-        { name: "Остроухов Дм.", club: "СШОР" },
-        { name: "Палков Алексей", club: "СШОР" },
-        { name: "Герасимов Е. 🚩", club: "Одинцово" },
-        { name: "Желтов Конст.", club: 'Клуб "Булат"' },
-        { name: "Поташихин Арт.", club: "СШОР" },
-        { name: "Александров Д.", club: 'Клуб "Булат"' },
-        { name: "Моисеев Андр", club: "СШОР" },
-        { name: "Красильник С.", club: 'Клуб "Булат"' }
-      ]
-    },
-    {
-      id: "GS_2015_2016", title: "GS 2015-2016", gender: "GS",
-      players: [
-        { name: "Остроухова Да.", club: "СШОР" },
-        { name: "Мавреева Ес.", club: "СШОР" },
-        { name: "Иванова Арина", club: "СШОР" },
-        { name: "Крий Ева 🚩", club: "Одинцово" },
-        { name: "Горелова Таисия", club: "СШОР" },
-        { name: "Густова Вера", club: 'Клуб "Булат"' }
-      ]
-    },
-    {
-      id: "BS_2013_2014", title: "BS 2013-2014", gender: "BS",
-      players: [
-        { name: "Остренков Иван", club: "СШОР" },
-        { name: "Фурсов Марк", club: "СШОР" },
-        { name: "Серёгин Лев", club: 'Клуб "Булат"' },
-        { name: "Ребенок Мирон", club: 'Клуб "Булат"' },
-        { name: "Долганов Алекс", club: "СШОР" }
-      ]
-    },
-    {
-      id: "GS_2013_2014", title: "GS 2013-2014", gender: "GS",
-      players: [
-        { name: "Мазненкова М.", club: "СШОР" },
-        { name: "Хонина Екатер.", club: "СШОР" },
-        { name: "Хилько Дарья", club: 'Клуб "Булат"' },
-        { name: "Новикова Алён", club: 'Клуб "Юрьев"' }
-      ]
-    },
-    {
-      id: "BS_2011_2012", title: "BS 2011-2012", gender: "BS",
-      players: [
-        { name: "Кузьминов Ю.", club: 'Клуб "Булат"' },
-        { name: "Блинков Роман", club: "СШОР" },
-        { name: "Горшков Глеб", club: "СШОР" },
-        { name: "Кукуть Демид", club: 'Клуб "Юрьев"' },
-        { name: "Мищихин Конст.", club: 'Клуб "Булат"' }
-      ]
-    },
-    {
-      id: "GS_2011_2012", title: "GS 2011-2012", gender: "GS",
-      players: [
-        { name: "Горелова Софья", club: "СШОР" },
-        { name: "Мирахмедова Е", club: "СШОР" },
-        { name: "Валитова Лин", club: "СШОР" },
-        { name: "Панасенкова И.", club: 'Клуб "Юрьев"' },
-        { name: "Баданина Анна", club: 'Клуб "Булат"' },
-        { name: "Морозова Евг", club: 'Клуб "Булат"' }
-      ]
-    },
-    {
-      id: "BS_2007_2010", title: "BS 2007-2010", gender: "BS",
-      players: [{ name: "Гаврилов Кир.", club: "СШОР" }]
-    },
-    {
-      id: "GS_2007_2010", title: "GS 2007-2010", gender: "GS",
-      players: [{ name: "Гришенкова Д.", club: "Вязьма" }]
-    }
+  const FORMATS = [
+    { value: "15x3", label: "15×3", games: 3, target: 15 },
+    { value: "21x3", label: "21×3", games: 3, target: 21 },
+    { value: "1x30", label: "1×30", games: 1, target: 30 },
+    { value: "1x21", label: "1×21", games: 1, target: 21 },
+    { value: "1x15", label: "1×15", games: 1, target: 15 }
   ];
 
-  // === СОСТОЯНИЕ ===
-  let state = { courtsCount: 4, categories: {} };
-  let isAdmin = false;
-  let quickScoreEnabled = true;
+  let isAdmin = new URLSearchParams(window.location.search).get("admin") === ADMIN_PIN;
   let activeTab = "groups";
-  let selectedCatId = "BS_2016_2018";
-  let confirmCallback = null;
+  let activeCatId = "bs_2016_2018";
+  let quickEntry = true;
+  let fbDb = null;
+  let isFirebaseActive = false;
+  let ignoreRemoteOnce = false;
 
-  // === УТИЛИТЫ ===
+  // Schedule filters
+  let schFilterCat = "all";
+  let schFilterCourt = "all";
+  let schFilterStatus = "all";
+  let schSearch = "";
+
   function uid(prefix = "id") {
-    return `${prefix}_${Math.random().toString(36).slice(2, 9)}_${Date.now().toString(36)}`;
+    return prefix + "_" + Math.random().toString(36).slice(2, 9);
   }
 
-  function esc(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function expandClub(raw) {
-    const s = String(raw || "").trim();
-    const low = s.toLowerCase();
-    if (!s || low === "тв" || low === "тв." || low === "тверь" || low === "сшор") return "СШОР";
-    if (low === "вя" || low === "вя." || low.includes("вязьм")) return "Вязьма";
-    if (low === "кб" || low === "кб." || low.includes("булат")) return 'Клуб "Булат"';
-    if (low === "кю" || low === "кю." || low.includes("юрьев")) return 'Клуб "Юрьев"';
-    if (low === "од" || low === "од." || low.includes("одинц")) return "Одинцово";
-    return s;
-  }
-
-  function getFormatSets(fmt) {
-    return (fmt === "15x3" || fmt === "21x3") ? 3 : 1;
-  }
-
-  function getFormatTargetScore(fmt) {
-    if (fmt === "15x3" || fmt === "1x15") return 15;
-    if (fmt === "21x3" || fmt === "1x21") return 21;
-    if (fmt === "1x30") return 30;
-    return 21;
-  }
-
-  function renderQuickScoreBarHtml() {
-    if (!isAdmin) return "";
-    return `
-      <div class="quick-score-bar">
-        <span>💡 Быстрый ввод: введите счёт проигравшего — победителю автоматически поставится <strong>15 / 21 / 30</strong> (в зависимости от формата).</span>
-        <label class="quick-score-toggle">
-          <input type="checkbox" class="quick-score-checkbox" ${quickScoreEnabled ? "checked" : ""} />
-          ⚡ Быстрый ввод
-        </label>
-      </div>
-    `;
+  function getFormatInfo(fmt) {
+    return FORMATS.find(f => f.value === fmt) || FORMATS[0];
   }
 
   function emptyScores() {
-    return [
-      { a: "", b: "" },
-      { a: "", b: "" },
-      { a: "", b: "" }
-    ];
+    return [["", ""], ["", ""], ["", ""]];
   }
 
-  function computeMatchResult(match, fmt) {
-    const setsCount = getFormatSets(fmt);
-    let setsA = 0, setsB = 0, ptsA = 0, ptsB = 0, filled = 0;
-    const sc = Array.isArray(match.scores) ? match.scores : emptyScores();
-    for (let i = 0; i < setsCount; i++) {
-      const s = sc[i] || { a: "", b: "" };
-      if (s.a === "" || s.b === "" || s.a === null || s.b === null) continue;
-      const a = Number(s.a), b = Number(s.b);
-      if (isNaN(a) || isNaN(b)) continue;
-      filled++;
-      ptsA += a;
-      ptsB += b;
-      if (a > b) setsA++;
-      else if (b > a) setsB++;
-    }
-    const isFinished =
-      match.status === "done" ||
-      (setsCount === 1 ? filled === 1 && ptsA !== ptsB : (setsA >= 2 || setsB >= 2));
-    let winner = null;
-    if (setsCount === 1 && filled === 1) {
-      if (ptsA > ptsB) winner = match.p1;
-      else if (ptsB > ptsA) winner = match.p2;
-    } else if (setsCount === 3) {
-      if (setsA > setsB && filled >= 2) winner = match.p1;
-      else if (setsB > setsA && filled >= 2) winner = match.p2;
-    }
-    return { setsA, setsB, ptsA, ptsB, filled, isFinished, winner };
+  function makePlayer(name) {
+    return { id: uid("p"), name };
   }
 
-  function formatScoreText(match, fmt) {
-    const setsCount = getFormatSets(fmt);
-    const sc = Array.isArray(match.scores) ? match.scores : [];
-    const parts = [];
-    for (let i = 0; i < setsCount; i++) {
-      const s = sc[i];
-      if (s && s.a !== "" && s.b !== "") parts.push(`${s.a}:${s.b}`);
-    }
-    return parts.length ? parts.join(", ") : "—";
-  }
-
-  function showToast(text) {
-    const el = document.getElementById("toast");
-    el.textContent = text;
-    el.classList.add("show");
-    clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove("show"), 2600);
-  }
-
-  function askConfirm(title, text, onYes) {
-    document.getElementById("confirmTitle").textContent = title;
-    document.getElementById("confirmText").textContent = text;
-    confirmCallback = onYes;
-    document.getElementById("confirmModal").classList.add("open");
-  }
-
-  // === СОЗДАНИЕ И СИНХРОНИЗАЦИЯ ДАННЫХ ===
-  function rebuildGroupMatches(group) {
-    const oldMap = {};
-    (group.matches || []).forEach(m => {
-      oldMap[`${m.p1}|${m.p2}`] = m;
-      oldMap[`${m.p2}|${m.p1}`] = m;
-    });
-    const matches = [];
-    const ps = group.players || [];
-    let idx = 1;
-    for (let i = 0; i < ps.length; i++) {
-      for (let j = i + 1; j < ps.length; j++) {
-        const key = `${ps[i].id}|${ps[j].id}`;
-        const existing = oldMap[key];
-        if (existing) {
-          matches.push({ ...existing, label: `Матч ${idx}`, p1: ps[i].id, p2: ps[j].id });
-        } else {
-          matches.push({
-            id: uid("m"),
-            label: `Матч ${idx}`,
-            p1: ps[i].id,
-            p2: ps[j].id,
-            scores: emptyScores(),
-            court: "",
-            time: "",
-            status: "queued"
-          });
-        }
-        idx++;
-      }
-    }
-    group.matches = matches;
-  }
-
-  function rebuildPlayoffStructure(cat) {
-    if (!cat.groups || cat.groups.length < 2) {
-      cat.playoff = [];
-      cat.consolation = [];
-      return;
-    }
-    const oldPf = {};
-    (cat.playoff || []).forEach(m => { oldPf[m.id] = m; });
-    const oldCon = {};
-    (cat.consolation || []).forEach(m => { oldCon[m.id] = m; });
-
-    const mk = (id, label, store) => store[id] ? { ...store[id], label } : {
-      id, label, p1: "", p2: "", scores: emptyScores(), court: "", time: "", status: "queued"
+  function makeGroup(name, playerNames, format = "15x3") {
+    const players = playerNames.map(makePlayer);
+    return {
+      id: uid("g"),
+      name,
+      format,
+      players,
+      matches: buildRoundRobin(players)
     };
-
-    if (cat.groups.length === 3) {
-      cat.playoff = [
-        mk("PF_QF1", "1/4 финала 1", oldPf),
-        mk("PF_QF2", "1/4 финала 2", oldPf),
-        mk("PF_SF1", "Полуфинал 1 (1-й посев – Поб. 1/4 №1)", oldPf),
-        mk("PF_SF2", "Полуфинал 2 (2-й посев – Поб. 1/4 №2)", oldPf),
-        mk("PF_5TH", "Матч за 5–6 места", oldPf),
-        mk("PF_3RD", "Матч за 3-е место", oldPf),
-        mk("PF_FIN", "🏆 Финал", oldPf)
-      ];
-
-      const totalPlayers = cat.groups.reduce((acc, g) => acc + (g.players || []).length, 0);
-      const remCount = Math.max(0, totalPlayers - 6);
-      const con = [];
-      if (remCount >= 4) {
-        con.push(mk("CON_SF1", "Утешит. полуфинал 1 (7–10 места)", oldCon));
-        con.push(mk("CON_SF2", "Утешит. полуфинал 2 (7–10 места)", oldCon));
-        con.push(mk("CON_9_10", "Матч за 9–10 места", oldCon));
-        con.push(mk("CON_7_8", "Матч за 7–8 места", oldCon));
-      } else if (remCount >= 2) {
-        con.push(mk("CON_7_8", "Матч за 7–8 места", oldCon));
-      }
-      cat.consolation = con;
-      return;
-    }
-
-    cat.playoff = [
-      mk("PF_SF1", "Полуфинал 1 (А1 – Б2)", oldPf),
-      mk("PF_SF2", "Полуфинал 2 (Б1 – А2)", oldPf),
-      mk("PF_3RD", "Матч за 3-е место", oldPf),
-      mk("PF_FIN", "🏆 Финал", oldPf)
-    ];
-
-    const gA = (cat.groups[0] && cat.groups[0].players) ? cat.groups[0].players.length : 0;
-    const gB = (cat.groups[1] && cat.groups[1].players) ? cat.groups[1].players.length : 0;
-    const maxRank = Math.min(gA, gB);
-    const con = [];
-    for (let r = 3; r <= maxRank; r++) {
-      const low = r * 2 - 1;
-      const high = r * 2;
-      con.push(mk(`CON_${low}_${high}`, `За ${low}–${high} места (А${r} – Б${r})`, oldCon));
-    }
-    cat.consolation = con;
   }
 
-  function createInitialState() {
-    const categories = {};
-    PRELOADED_CATEGORIES.forEach(src => {
-      const players = src.players.map((p, i) => ({
-        id: `${src.id}_P${i + 1}`,
-        name: p.name,
-        club: p.club
-      }));
-      const groups = [];
-      const gCount = src.groupsCount || (players.length > 7 ? 2 : 1);
-      if (gCount >= 2) {
-        for (let gi = 0; gi < gCount; gi++) {
-          groups.push({
-            id: uid("g"),
-            name: `Группа ${GROUP_LETTERS[gi] || (gi + 1)}`,
-            format: "15x3",
-            players: [],
-            matches: []
-          });
-        }
-        players.forEach((p, i) => groups[i % gCount].players.push(p));
-      } else {
-        groups.push({ id: uid("g"), name: "Группа A", format: "15x3", players, matches: [] });
+  function buildRoundRobin(players) {
+    const matches = [];
+    for (let i = 0; i < players.length; i++) {
+      for (let j = i + 1; j < players.length; j++) {
+        matches.push({
+          id: uid("m"),
+          p1Id: players[i].id,
+          p2Id: players[j].id,
+          p1Name: players[i].name,
+          p2Name: players[j].name,
+          scores: emptyScores(),
+          court: 0,
+          status: "pending" // pending | playing | done
+        });
       }
-      groups.forEach(rebuildGroupMatches);
-      const cat = {
-        id: src.id,
-        title: src.title,
-        gender: src.gender,
-        playoffFormat: "21x3",
-        groups,
-        playoff: [],
-        consolation: []
-      };
-      rebuildPlayoffStructure(cat);
-      categories[src.id] = cat;
-    });
+    }
+    return matches;
+  }
+
+  function buildInitialState() {
+    const categories = [
+      {
+        id: "bs_2016_2018",
+        name: "BS 2016-2018",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", [
+            "Поташихин Илья (СШОР)",
+            'Кузьминов Григ. (Клуб "Булат")',
+            "Макаров Павел (СШОР)",
+            "Петров Андрей (СШОР)"
+          ], "15x3"),
+          makeGroup("Группа B", [
+            'Ребенок Тим (Клуб "Булат")',
+            "Орлов Матвей (СШОР)",
+            'Радыгин Павел (Клуб "Булат")'
+          ], "15x3"),
+          makeGroup("Группа C", [
+            "Чесноков Всев. (СШОР)",
+            "Дозоров Миша (СШОР)",
+            "Королев Марк (СШОР)"
+          ], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "gs_2017_2018",
+        name: "GS 2017-2018",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", [
+            "Егорова Вика (СШОР)",
+            "Гришенкова А. (Вязьма)",
+            "Тихонова Таня (СШОР)",
+            'Комягина Полина (Клуб "Булат")'
+          ], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "bs_2015_2016",
+        name: "BS 2015-2016",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", [
+            "Маталов Марк (СШОР)",
+            "Шамаров Кир. (СШОР) 🚩",
+            "Остроухов Дм. (СШОР)",
+            "Палков Алексей (СШОР)",
+            "Герасимов Е. (Одинцово) 🚩"
+          ], "15x3"),
+          makeGroup("Группа B", [
+            'Желтов Конст. (Клуб "Булат")',
+            "Поташихин Арт. (СШОР)",
+            'Александров Д. (Клуб "Булат")',
+            "Моисеев Андр (СШОР)",
+            'Красильник С. (Клуб "Булат")'
+          ], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "gs_2015_2016",
+        name: "GS 2015-2016",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", [
+            "Остроухова Да. (СШОР)",
+            "Мавреева Ес. (СШОР)",
+            "Иванова Арина (СШОР)",
+            "Крий Ева (Одинцово) 🚩",
+            "Горелова Таисия (СШОР)",
+            'Густова Вера (Клуб "Булат")'
+          ], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "bs_2013_2014",
+        name: "BS 2013-2014",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", [
+            "Остренков Иван (СШОР)",
+            "Фурсов Марк (СШОР)",
+            'Серёгин Лев (Клуб "Булат")',
+            'Ребенок Мирон (Клуб "Булат")',
+            "Долганов Алекс (СШОР)"
+          ], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "gs_2013_2014",
+        name: "GS 2013-2014",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", [
+            "Мазненкова М. (СШОР)",
+            "Хонина Екатер. (СШОР)",
+            'Хилько Дарья (Клуб "Булат")',
+            'Новикова Алён (Клуб "Юрьев")'
+          ], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "bs_2011_2012",
+        name: "BS 2011-2012",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", [
+            'Кузьминов Ю. (Клуб "Булат")',
+            "Блинков Роман (СШОР)",
+            "Горшков Глеб (СШОР)",
+            'Кукуть Демид (Клуб "Юрьев")',
+            'Мищихин Конст. (Клуб "Булат")'
+          ], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "gs_2011_2012",
+        name: "GS 2011-2012",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", [
+            "Горелова Софья (СШОР)",
+            "Мирахмедова Е (СШОР)",
+            "Валитова Лин (СШОР)",
+            'Панасенкова И. (Клуб "Юрьев")',
+            'Баданина Анна (Клуб "Булат")',
+            'Морозова Евг (Клуб "Булат")'
+          ], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "bs_2007_2010",
+        name: "BS 2007-2010",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", ["Гаврилов Кир. (СШОР)"], "15x3")
+        ],
+        playoffs: []
+      },
+      {
+        id: "gs_2007_2010",
+        name: "GS 2007-2010",
+        playoffFormat: "15x3",
+        groups: [
+          makeGroup("Группа A", ["Гришенкова Д. (Вязьма)"], "15x3")
+        ],
+        playoffs: []
+      }
+    ];
     return { courtsCount: 4, categories };
   }
 
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
-  }
+  let state = loadLocal();
 
-  function loadState() {
+  function loadLocal() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.categories && Object.keys(parsed.categories).length) {
-          state = parsed;
-          // Миграция: если BS 2016-2018 всё ещё в 2 группах и без введённого счёта — делим на 3 группы
-          const bs16 = state.categories.BS_2016_2018;
-          if (bs16 && bs16.groups && bs16.groups.length === 2) {
-            const hasScores = bs16.groups.some(g =>
-              (g.matches || []).some(m => (m.scores || []).some(s => s.a !== "" || s.b !== ""))
-            );
-            if (!hasScores) {
-              const allP = [];
-              bs16.groups.forEach(g => (g.players || []).forEach(p => allP.push(p)));
-              bs16.groups = [
-                { id: uid("g"), name: "Группа A", format: bs16.groups[0].format || "15x3", players: [], matches: [] },
-                { id: uid("g"), name: "Группа B", format: bs16.groups[0].format || "15x3", players: [], matches: [] },
-                { id: uid("g"), name: "Группа C", format: bs16.groups[0].format || "15x3", players: [], matches: [] }
-              ];
-              allP.forEach((p, i) => bs16.groups[i % 3].players.push(p));
-              bs16.groups.forEach(rebuildGroupMatches);
-              rebuildPlayoffStructure(bs16);
-              saveState();
-            }
-          }
-          return;
+        if (parsed && Array.isArray(parsed.categories) && parsed.categories.length) {
+          return normalizeState(parsed);
         }
       }
     } catch (e) {}
-    state = createInitialState();
-    saveState();
+    const init = buildInitialState();
+    saveLocalOnly(init);
+    return init;
   }
 
-  function initOptionalFirebase() {
-    const badge = document.getElementById("syncStatus");
-    if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.databaseURL) {
-      badge.textContent = "Локальный режим";
-      badge.className = "status-badge local";
+  function normalizeState(st) {
+    if (!st.courtsCount || st.courtsCount < 1) st.courtsCount = 4;
+    st.categories.forEach(cat => {
+      if (!cat.playoffFormat) cat.playoffFormat = "15x3";
+      if (!Array.isArray(cat.groups)) cat.groups = [];
+      if (!Array.isArray(cat.playoffs)) cat.playoffs = [];
+      cat.groups.forEach(g => {
+        if (!g.format) g.format = "15x3";
+        if (!Array.isArray(g.players)) g.players = [];
+        if (!Array.isArray(g.matches)) g.matches = [];
+        g.matches.forEach(m => {
+          if (!Array.isArray(m.scores) || m.scores.length < 3) m.scores = emptyScores();
+          if (typeof m.court !== "number") m.court = 0;
+          if (!m.status) m.status = "pending";
+        });
+      });
+      cat.playoffs.forEach(m => {
+        if (!Array.isArray(m.scores) || m.scores.length < 3) m.scores = emptyScores();
+        if (typeof m.court !== "number") m.court = 0;
+        if (!m.status) m.status = "pending";
+      });
+    });
+    return st;
+  }
+
+  function saveLocalOnly(st = state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function saveState() {
+    saveLocalOnly(state);
+    if (isFirebaseActive && fbDb && isAdmin) {
+      ignoreRemoteOnce = true;
+      fbDb.ref(DB_PATH).set(state).catch(() => {});
+    }
+  }
+
+  function initFirebase() {
+    const statusEl = document.getElementById("syncStatus");
+    if (typeof firebase === "undefined") {
+      statusEl.textContent = "Локальный режим";
+      statusEl.className = "status-badge local";
       return;
     }
-    try {
-      if (typeof firebase !== "undefined" && firebase.initializeApp) {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        badge.textContent = "● Онлайн";
-        badge.className = "status-badge online";
+    let gotResponse = false;
+    const timeoutId = setTimeout(() => {
+      if (!gotResponse) {
+        statusEl.textContent = "Локальный режим";
+        statusEl.className = "status-badge local";
       }
+    }, 6000);
+
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbDb = firebase.database();
+      isFirebaseActive = true;
+      fbDb.ref(DB_PATH).on("value", (snap) => {
+        gotResponse = true;
+        clearTimeout(timeoutId);
+        statusEl.textContent = "● Онлайн";
+        statusEl.className = "status-badge online";
+        const val = snap.val();
+        if (val && Array.isArray(val.categories)) {
+          if (ignoreRemoteOnce) { ignoreRemoteOnce = false; return; }
+          state = normalizeState(val);
+          saveLocalOnly(state);
+          renderAll();
+        } else if (isAdmin) {
+          saveState();
+        }
+      }, () => {
+        gotResponse = true;
+        clearTimeout(timeoutId);
+        statusEl.textContent = "Локальный режим";
+        statusEl.className = "status-badge local";
+      });
     } catch (e) {
-      badge.textContent = "Локальный режим";
-      badge.className = "status-badge local";
+      gotResponse = true;
+      clearTimeout(timeoutId);
+      statusEl.textContent = "Локальный режим";
+      statusEl.className = "status-badge local";
     }
   }
 
-  // === ПОИСК И РАСЧЁТЫ ===
-  function getCategory(id = selectedCatId) {
-    return state.categories[id];
+  function getActiveCat() {
+    return state.categories.find(c => c.id === activeCatId) || state.categories[0];
   }
 
-  function findPlayer(cat, pid) {
-    if (!cat || !pid) return null;
-    for (const g of cat.groups || []) {
-      const f = (g.players || []).find(p => p.id === pid);
-      if (f) return f;
+  function getPlayerName(cat, pid, fallback = "TBD") {
+    for (const g of cat.groups) {
+      const p = g.players.find(pl => pl.id === pid);
+      if (p) return p.name;
+    }
+    return fallback;
+  }
+
+  function matchWinner(m, format) {
+    const info = getFormatInfo(format);
+    let w1 = 0, w2 = 0, p1 = 0, p2 = 0, played = false;
+    for (let i = 0; i < info.games; i++) {
+      const s1 = m.scores[i][0];
+      const s2 = m.scores[i][1];
+      if (s1 === "" || s2 === "") continue;
+      const n1 = Number(s1), n2 = Number(s2);
+      if (isNaN(n1) || isNaN(n2)) continue;
+      played = true;
+      p1 += n1; p2 += n2;
+      if (n1 > n2) w1++;
+      else if (n2 > n1) w2++;
+    }
+    if (!played) return { winner: 0, w1, w2, p1, p2, finished: false };
+    const need = info.games === 1 ? 1 : 2;
+    if (w1 >= need) return { winner: 1, w1, w2, p1, p2, finished: true };
+    if (w2 >= need) return { winner: 2, w1, w2, p1, p2, finished: true };
+    return { winner: 0, w1, w2, p1, p2, finished: false };
+  }
+
+  function computeGroupStandings(cat, group) {
+    const map = {};
+    group.players.forEach(p => {
+      map[p.id] = { id: p.id, name: p.name, games: 0, wins: 0, gw: 0, gl: 0, pf: 0, pa: 0 };
+    });
+    group.matches.forEach(m => {
+      const r = matchWinner(m, group.format);
+      if (!r.finished && (r.p1 === 0 && r.p2 === 0)) return;
+      const a = map[m.p1Id], b = map[m.p2Id];
+      if (!a || !b) return;
+      if (r.finished) {
+        a.games++; b.games++;
+        if (r.winner === 1) a.wins++; else if (r.winner === 2) b.wins++;
+      }
+      a.gw += r.w1; a.gl += r.w2; a.pf += r.p1; a.pa += r.p2;
+      b.gw += r.w2; b.gl += r.w1; b.pf += r.p2; b.pa += r.p1;
+    });
+    return Object.values(map).sort((a, b) =>
+      (b.wins - a.wins) ||
+      ((b.gw - b.gl) - (a.gw - a.gl)) ||
+      ((b.pf - b.pa) - (a.pf - a.pa)) ||
+      (b.pf - a.pf)
+    );
+  }
+
+  function syncMatchesForGroup(group) {
+    const oldMap = {};
+    group.matches.forEach(m => {
+      const key = [m.p1Id, m.p2Id].sort().join("|");
+      oldMap[key] = m;
+    });
+    const next = [];
+    for (let i = 0; i < group.players.length; i++) {
+      for (let j = i + 1; j < group.players.length; j++) {
+        const p1 = group.players[i], p2 = group.players[j];
+        const key = [p1.id, p2.id].sort().join("|");
+        if (oldMap[key]) {
+          const ex = oldMap[key];
+          ex.p1Name = ex.p1Id === p1.id ? p1.name : p2.name;
+          ex.p2Name = ex.p2Id === p2.id ? p2.name : p1.name;
+          next.push(ex);
+        } else {
+          next.push({
+            id: uid("m"), p1Id: p1.id, p2Id: p2.id,
+            p1Name: p1.name, p2Name: p2.name,
+            scores: emptyScores(), court: 0, status: "pending"
+          });
+        }
+      }
+    }
+    group.matches = next;
+  }
+
+  function generatePlayoffs(cat) {
+    const gCount = cat.groups.length;
+    if (gCount < 2) {
+      alert("Для плей-офф нужно минимум 2 группы в категории.");
+      return;
+    }
+    const standings = cat.groups.map(g => ({ name: g.name, rows: computeGroupStandings(cat, g) }));
+
+    const mk = (code, stage, label, p1, p2) => ({
+      id: uid("po"), code, stage, label,
+      p1Id: p1 ? p1.id : "", p2Id: p2 ? p2.id : "",
+      p1Name: p1 ? p1.name : "TBD", p2Name: p2 ? p2.name : "TBD",
+      scores: emptyScores(), court: 0, status: "pending"
+    });
+
+    if (gCount === 2) {
+      const A = standings[0].rows, B = standings[1].rows;
+      const list = [
+        mk("SF1", "playoff", "Полуфинал 1 (A1 – B2)", A[0], B[1]),
+        mk("SF2", "playoff", "Полуфинал 2 (B1 – A2)", B[0], A[1]),
+        mk("F", "playoff", "Финал (1–2 место)", null, null),
+        mk("P3", "playoff", "Матч за 3–4 место", null, null)
+      ];
+      // Consolation for remaining players
+      const rem = [];
+      const maxLen = Math.max(A.length, B.length);
+      for (let i = 2; i < maxLen; i++) {
+        if (A[i] && B[i]) {
+          const place1 = i * 2 + 1, place2 = i * 2 + 2;
+          list.push(mk("C" + place1, "consolation", `Утешительный (${place1}–${place2} место)`, A[i], B[i]));
+        } else if (A[i] || B[i]) {
+          rem.push(A[i] || B[i]);
+        }
+      }
+      if (rem.length === 2) list.push(mk("CX", "consolation", "Утешительный матч", rem[0], rem[1]));
+      cat.playoffs = list;
+    } else if (gCount >= 3) {
+      const A = standings[0].rows, B = standings[1].rows, C = standings[2].rows;
+      // Rank 1st places to give top 2 a bye straight to SF
+      const firsts = [A[0], B[0], C[0]].filter(Boolean).sort((x, y) =>
+        (y.wins - x.wins) || ((y.gw - y.gl) - (x.gw - x.gl)) || ((y.pf - y.pa) - (x.pf - x.pa))
+      );
+      const seconds = [A[1], B[1], C[1]].filter(Boolean);
+      const thirds = [A[2], B[2], C[2]].filter(Boolean);
+      const fourths = [A[3], B[3], C[3]].filter(Boolean);
+
+      const list = [
+        // 1-6 places
+        mk("QF1", "playoff", "1/4 финала 1 (2-е места)", seconds[0], seconds[1]),
+        mk("QF2", "playoff", "1/4 финала 2 (3-е из 1-х – 2-е)", firsts[2], seconds[2]),
+        mk("SF1", "playoff", "Полуфинал 1 (1-й посев – Поб. QF2)", firsts[0], null),
+        mk("SF2", "playoff", "Полуфинал 2 (2-й посев – Поб. QF1)", firsts[1], null),
+        mk("F", "playoff", "Финал (1–2 место)", null, null),
+        mk("P3", "playoff", "Матч за 3–4 место", null, null),
+        mk("P5", "playoff", "Матч за 5–6 место", null, null)
+      ];
+      // Consolation 7-10 places
+      if (thirds.length >= 2 && fourths.length >= 1) {
+        list.push(
+          mk("CSF1", "consolation", "Утеш. полуфинал 1 (3-и/4-е)", thirds[0], fourths[0]),
+          mk("CSF2", "consolation", "Утеш. полуфинал 2 (3-и места)", thirds[1], thirds[2]),
+          mk("P7", "consolation", "Матч за 7–8 место", null, null),
+          mk("P9", "consolation", "Матч за 9–10 место", null, null)
+        );
+      }
+      cat.playoffs = list;
+    }
+
+    saveState();
+    renderAll();
+  }
+
+  function advancePlayoffs(cat) {
+    if (!cat.playoffs || !cat.playoffs.length) return;
+    const byCode = {};
+    cat.playoffs.forEach(m => byCode[m.code] = m);
+
+    const getWL = (code) => {
+      const m = byCode[code];
+      if (!m) return { w: null, l: null };
+      const r = matchWinner(m, cat.playoffFormat);
+      if (!r.finished) return { w: null, l: null };
+      return r.winner === 1
+        ? { w: { id: m.p1Id, name: m.p1Name }, l: { id: m.p2Id, name: m.p2Name } }
+        : { w: { id: m.p2Id, name: m.p2Name }, l: { id: m.p1Id, name: m.p1Name } };
+    };
+
+    const setSlot = (m, slot, pl) => {
+      if (!m || !pl) return;
+      if (slot === 1) { m.p1Id = pl.id; m.p1Name = pl.name; }
+      else { m.p2Id = pl.id; m.p2Name = pl.name; }
+    };
+
+    if (byCode.QF1 && byCode.QF2) {
+      const q1 = getWL("QF1"), q2 = getWL("QF2");
+      setSlot(byCode.SF1, 2, q2.w);
+      setSlot(byCode.SF2, 2, q1.w);
+      setSlot(byCode.P5, 1, q1.l);
+      setSlot(byCode.P5, 2, q2.l);
+    }
+    if (byCode.SF1 && byCode.SF2) {
+      const s1 = getWL("SF1"), s2 = getWL("SF2");
+      setSlot(byCode.F, 1, s1.w); setSlot(byCode.F, 2, s2.w);
+      setSlot(byCode.P3, 1, s1.l); setSlot(byCode.P3, 2, s2.l);
+    }
+    if (byCode.CSF1 && byCode.CSF2) {
+      const c1 = getWL("CSF1"), c2 = getWL("CSF2");
+      setSlot(byCode.P7, 1, c1.w); setSlot(byCode.P7, 2, c2.w);
+      setSlot(byCode.P9, 1, c1.l); setSlot(byCode.P9, 2, c2.l);
+    }
+  }
+
+  function findMatchRef(matchId) {
+    for (const cat of state.categories) {
+      for (const g of cat.groups) {
+        const m = g.matches.find(x => x.id === matchId);
+        if (m) return { cat, group: g, match: m, format: g.format, kind: "group", label: `${g.name}` };
+      }
+      const pm = cat.playoffs.find(x => x.id === matchId);
+      if (pm) return { cat, group: null, match: pm, format: cat.playoffFormat, kind: "playoff", label: pm.label };
     }
     return null;
   }
 
-  function computeGroupStandings(group) {
-    const map = {};
-    (group.players || []).forEach(p => {
-      map[p.id] = { id: p.id, name: p.name, club: p.club, games: 0, wins: 0, losses: 0, setsA: 0, setsB: 0, ptsA: 0, ptsB: 0 };
-    });
-    (group.matches || []).forEach(m => {
-      const res = computeMatchResult(m, group.format);
-      if (!res.winner || !map[m.p1] || !map[m.p2]) return;
-      map[m.p1].games++;
-      map[m.p2].games++;
-      map[m.p1].setsA += res.setsA; map[m.p1].setsB += res.setsB;
-      map[m.p2].setsA += res.setsB; map[m.p2].setsB += res.setsA;
-      map[m.p1].ptsA += res.ptsA; map[m.p1].ptsB += res.ptsB;
-      map[m.p2].ptsA += res.ptsB; map[m.p2].ptsB += res.ptsA;
-      if (res.winner === m.p1) { map[m.p1].wins++; map[m.p2].losses++; }
-      else { map[m.p2].wins++; map[m.p1].losses++; }
-    });
-    return Object.values(map).sort((a, b) =>
-      (b.wins - a.wins) ||
-      ((b.setsA - b.setsB) - (a.setsA - a.setsB)) ||
-      ((b.ptsA - b.ptsB) - (a.ptsA - a.ptsB)) ||
-      (b.ptsA - a.ptsA)
-    );
-  }
-
-  function advancePlayoffFinals(cat) {
-    if (!cat.playoff || cat.playoff.length < 4) return;
-    if (cat.groups && cat.groups.length === 3) {
-      const qf1 = cat.playoff.find(m => m.id === "PF_QF1");
-      const qf2 = cat.playoff.find(m => m.id === "PF_QF2");
-      const sf1 = cat.playoff.find(m => m.id === "PF_SF1");
-      const sf2 = cat.playoff.find(m => m.id === "PF_SF2");
-      const m5 = cat.playoff.find(m => m.id === "PF_5TH");
-      const m3 = cat.playoff.find(m => m.id === "PF_3RD");
-      const fin = cat.playoff.find(m => m.id === "PF_FIN");
-
-      const rQf1 = qf1 ? computeMatchResult(qf1, cat.playoffFormat) : { winner: null };
-      const rQf2 = qf2 ? computeMatchResult(qf2, cat.playoffFormat) : { winner: null };
-      if (rQf1.winner && sf1) sf1.p2 = rQf1.winner;
-      if (rQf2.winner && sf2) sf2.p2 = rQf2.winner;
-      if (rQf1.winner && rQf2.winner && m5) {
-        m5.p1 = rQf1.winner === qf1.p1 ? qf1.p2 : qf1.p1;
-        m5.p2 = rQf2.winner === qf2.p1 ? qf2.p2 : qf2.p1;
-      }
-
-      const r1 = sf1 ? computeMatchResult(sf1, cat.playoffFormat) : { winner: null };
-      const r2 = sf2 ? computeMatchResult(sf2, cat.playoffFormat) : { winner: null };
-      if (r1.winner && r2.winner) {
-        if (fin) { fin.p1 = r1.winner; fin.p2 = r2.winner; }
-        if (m3) {
-          m3.p1 = r1.winner === sf1.p1 ? sf1.p2 : sf1.p1;
-          m3.p2 = r2.winner === sf2.p1 ? sf2.p2 : sf2.p1;
-        }
-      }
-
-      // Продвижение в утешительной сетке (7–10 места)
-      const cSf1 = (cat.consolation || []).find(m => m.id === "CON_SF1");
-      const cSf2 = (cat.consolation || []).find(m => m.id === "CON_SF2");
-      const c78 = (cat.consolation || []).find(m => m.id === "CON_7_8");
-      const c910 = (cat.consolation || []).find(m => m.id === "CON_9_10");
-      if (cSf1 && cSf2 && c78 && c910) {
-        const rc1 = computeMatchResult(cSf1, cat.playoffFormat);
-        const rc2 = computeMatchResult(cSf2, cat.playoffFormat);
-        if (rc1.winner && rc2.winner) {
-          c78.p1 = rc1.winner;
-          c78.p2 = rc2.winner;
-          c910.p1 = rc1.winner === cSf1.p1 ? cSf1.p2 : cSf1.p1;
-          c910.p2 = rc2.winner === cSf2.p1 ? cSf2.p2 : cSf2.p1;
-        }
-      }
-      return;
-    }
-
-    const sf1 = cat.playoff.find(m => m.id === "PF_SF1");
-    const sf2 = cat.playoff.find(m => m.id === "PF_SF2");
-    const m3 = cat.playoff.find(m => m.id === "PF_3RD");
-    const fin = cat.playoff.find(m => m.id === "PF_FIN");
-    const r1 = computeMatchResult(sf1, cat.playoffFormat);
-    const r2 = computeMatchResult(sf2, cat.playoffFormat);
-    if (r1.winner && r2.winner) {
-      fin.p1 = r1.winner;
-      fin.p2 = r2.winner;
-      m3.p1 = r1.winner === sf1.p1 ? sf1.p2 : sf1.p1;
-      m3.p2 = r2.winner === sf2.p1 ? sf2.p2 : sf2.p1;
-    }
-  }
-
-  function collectAllMatches() {
-    const byCatGroup = {};
-    const byCatPlayoff = {};
-    const byCatCon = {};
-
-    PRELOADED_CATEGORIES.forEach(meta => {
-      const cat = state.categories[meta.id];
-      if (!cat) return;
-      byCatGroup[meta.id] = [];
-      byCatPlayoff[meta.id] = [];
-      byCatCon[meta.id] = [];
-
-      // Внутри категории чередуем группы (A1, B1, A2, B2...)
-      const groups = cat.groups || [];
-      const maxGMatches = Math.max(0, ...groups.map(g => (g.matches || []).length));
-      for (let i = 0; i < maxGMatches; i++) {
-        groups.forEach(g => {
-          const m = (g.matches || [])[i];
-          if (m) {
-            byCatGroup[meta.id].push({
-              cat, bucket: "group", group: g, match: m,
-              fmt: g.format,
-              stageLabel: `${cat.title} · ${g.name}`
-            });
+  function getInterleavedAllMatches() {
+    // Round-robin interleave across categories so games start evenly across all leagues
+    const buckets = state.categories.map(cat => {
+      const list = [];
+      const maxG = Math.max(0, ...cat.groups.map(g => g.matches.length));
+      for (let idx = 0; idx < maxG; idx++) {
+        cat.groups.forEach(g => {
+          if (g.matches[idx]) {
+            list.push({ cat, group: g, match: g.matches[idx], format: g.format, stage: g.name });
           }
         });
       }
-
-      (cat.playoff || []).forEach(m => {
-        byCatPlayoff[meta.id].push({
-          cat, bucket: "playoff", group: null, match: m,
-          fmt: cat.playoffFormat,
-          stageLabel: `${cat.title} · Плей-офф`
-        });
+      cat.playoffs.forEach(pm => {
+        list.push({ cat, group: null, match: pm, format: cat.playoffFormat, stage: pm.label });
       });
-
-      (cat.consolation || []).forEach(m => {
-        byCatCon[meta.id].push({
-          cat, bucket: "consolation", group: null, match: m,
-          fmt: cat.playoffFormat,
-          stageLabel: `${cat.title} · Утешит.`
-        });
-      });
+      return list;
     });
 
-    // Чередуем матчи равномерно между всеми категориями (round-robin)
-    const interleave = (bucketsMap) => {
-      const res = [];
-      const keys = Object.keys(bucketsMap);
-      const maxLen = Math.max(0, ...keys.map(k => bucketsMap[k].length));
-      for (let i = 0; i < maxLen; i++) {
-        keys.forEach(k => {
-          if (bucketsMap[k][i]) res.push(bucketsMap[k][i]);
-        });
+    const out = [];
+    let round = 0;
+    while (true) {
+      let added = false;
+      for (const b of buckets) {
+        if (b[round]) { out.push(b[round]); added = true; }
       }
-      return res;
-    };
-
-    return [
-      ...interleave(byCatGroup),
-      ...interleave(byCatPlayoff),
-      ...interleave(byCatCon)
-    ];
+      if (!added) break;
+      round++;
+    }
+    return out;
   }
 
-  // === РЕНДЕР ===
-  function applyRoleUI() {
-    document.body.classList.toggle("is-admin", isAdmin);
-    const rb = document.getElementById("roleBadge");
-    rb.textContent = isAdmin ? "👑 Организатор" : "👀 Режим зрителя";
-    rb.className = "status-badge " + (isAdmin ? "admin" : "");
-    document.getElementById("loginBtn").style.display = isAdmin ? "none" : "inline-flex";
+  function updateScoreValue(matchId, gameIdx, side, rawVal) {
+    if (!isAdmin) return;
+    const ref = findMatchRef(matchId);
+    if (!ref) return;
+    const { cat, match, format } = ref;
+    const info = getFormatInfo(format);
+    const val = rawVal === "" ? "" : Math.max(0, parseInt(rawVal, 10) || 0);
+    const otherSide = side === 0 ? 1 : 0;
+
+    match.scores[gameIdx][side] = val;
+    if (quickEntry && val !== "" && val < info.target && match.scores[gameIdx][otherSide] === "") {
+      match.scores[gameIdx][otherSide] = info.target;
+    }
+
+    const res = matchWinner(match, format);
+    if (res.finished) {
+      match.status = "done";
+    } else if (match.status === "done") {
+      match.status = match.court > 0 ? "playing" : "pending";
+    }
+
+    if (ref.kind === "playoff") advancePlayoffs(cat);
+    saveState();
     renderAll();
   }
 
-  function renderCategoryPills() {
-    const wrap = document.getElementById("catPills");
-    wrap.innerHTML = "";
-    PRELOADED_CATEGORIES.forEach(meta => {
-      const cat = state.categories[meta.id];
-      if (!cat) return;
-      const total = (cat.groups || []).reduce((acc, g) => acc + (g.players || []).length, 0);
-      const btn = document.createElement("button");
-      btn.className = `cat-pill ${cat.gender === "BS" ? "bs-pill" : "gs-pill"} ${cat.id === selectedCatId ? "active" : ""}`;
-      btn.innerHTML = `${esc(cat.title)} <span class="cnt">${total}</span>`;
-      btn.onclick = () => { selectedCatId = cat.id; renderAll(); };
-      wrap.appendChild(btn);
+  function renderMatchCardHTML(ref) {
+    const { match: m, format, label } = ref;
+    const info = getFormatInfo(format);
+    const res = matchWinner(m, format);
+    const stClass = m.status === "done" ? "done" : (m.status === "playing" ? "in-progress" : "");
+    const stBadge = m.status === "done"
+      ? `<span class="status-pill st-done">Завершён</span>`
+      : (m.status === "playing" ? `<span class="status-pill st-playing">Корт ${m.court || "?"}</span>` : `<span class="status-pill st-pending">Ожидает</span>`);
+
+    const makeInputs = (side) => {
+      let html = "";
+      for (let g = 0; g < info.games; g++) {
+        const dis = isAdmin ? "" : "disabled";
+        html += `<input type="number" min="0" max="99" class="g-input" data-mid="${m.id}" data-gi="${g}" data-side="${side}" value="${m.scores[g][side]}" ${dis} />`;
+      }
+      return html;
+    };
+
+    let courtOpts = `<option value="0">Без корта</option>`;
+    for (let c = 1; c <= state.courtsCount; c++) {
+      courtOpts += `<option value="${c}" ${m.court === c ? "selected" : ""}>Корт ${c}</option>`;
+    }
+
+    return `
+      <div class="match-card ${stClass}">
+        <div class="match-meta">
+          <span class="match-tag">${label} · ${info.label}</span>
+          ${stBadge}
+        </div>
+        <div class="score-line ${res.winner === 1 ? "winner" : ""}">
+          <span class="player-label">${m.p1Name}</span>
+          <div class="games-inputs">${makeInputs(0)}</div>
+        </div>
+        <div class="score-line ${res.winner === 2 ? "winner" : ""}">
+          <span class="player-label">${m.p2Name}</span>
+          <div class="games-inputs">${makeInputs(1)}</div>
+        </div>
+        <div class="match-ctrl admin-only">
+          <select data-act="court" data-mid="${m.id}">${courtOpts}</select>
+          <select data-act="status" data-mid="${m.id}">
+            <option value="pending" ${m.status === "pending" ? "selected" : ""}>Ожидает</option>
+            <option value="playing" ${m.status === "playing" ? "selected" : ""}>Идёт игра</option>
+            <option value="done" ${m.status === "done" ? "selected" : ""}>Завершён</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindMatchInputs(root) {
+    root.querySelectorAll(".g-input").forEach(inp => {
+      inp.addEventListener("change", (e) => {
+        updateScoreValue(inp.dataset.mid, Number(inp.dataset.gi), Number(inp.dataset.side), e.target.value);
+      });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") e.target.blur();
+      });
     });
-    document.getElementById("catSelectorCard").style.display = activeTab === "schedule" ? "none" : "block";
+    root.querySelectorAll('select[data-act="court"]').forEach(sel => {
+      sel.onchange = () => {
+        if (!isAdmin) return;
+        const ref = findMatchRef(sel.dataset.mid);
+        if (!ref) return;
+        const c = Number(sel.value);
+        ref.match.court = c;
+        if (c > 0 && ref.match.status === "pending") ref.match.status = "playing";
+        if (c === 0 && ref.match.status === "playing") ref.match.status = "pending";
+        saveState();
+        renderAll();
+      };
+    });
+    root.querySelectorAll('select[data-act="status"]').forEach(sel => {
+      sel.onchange = () => {
+        if (!isAdmin) return;
+        const ref = findMatchRef(sel.dataset.mid);
+        if (!ref) return;
+        ref.match.status = sel.value;
+        saveState();
+        renderAll();
+      };
+    });
   }
 
-  function renderFormatOptions(selected) {
-    return FORMATS.map(f => `<option value="${f.value}" ${f.value === selected ? "selected" : ""}>${f.label}</option>`).join("");
-  }
-
-  function renderClubOptions(selected) {
-    const has = CLUB_OPTIONS.includes(selected);
-    const opts = CLUB_OPTIONS.map(c => `<option value="${esc(c)}" ${c === selected ? "selected" : ""}>${esc(c)}</option>`).join("");
-    return has ? opts : `<option value="${esc(selected)}" selected>${esc(selected)}</option>` + opts;
+  function renderCatBar() {
+    const bar = document.getElementById("catBar");
+    bar.style.display = activeTab === "schedule" ? "none" : "flex";
+    bar.innerHTML = state.categories.map(c =>
+      `<button class="cat-pill ${c.id === activeCatId ? "active" : ""}" data-cid="${c.id}">${c.name}</button>`
+    ).join("");
+    bar.querySelectorAll(".cat-pill").forEach(btn => {
+      btn.onclick = () => { activeCatId = btn.dataset.cid; renderAll(); };
+    });
   }
 
   function renderTabGroups() {
-    const cat = getCategory();
-    if (!cat) return;
-    const total = (cat.groups || []).reduce((acc, g) => acc + (g.players || []).length, 0);
-    document.getElementById("groupsCatTitle").textContent = `${cat.title}`;
-    document.getElementById("groupsCatMeta").textContent =
-      `Участников: ${total} · Групп: ${cat.groups.length} · ` +
-      (cat.groups.length >= 2 ? "1–2 места выходят в плей-офф, остальные играют утешительные встречи." : "Круговой турнир внутри группы.");
+    const panel = document.getElementById("panel-groups");
+    const cat = getActiveCat();
+    const totalPlayers = cat.groups.reduce((s, g) => s + g.players.length, 0);
 
-    const container = document.getElementById("groupsContainer");
-    container.innerHTML = "";
-
-    (cat.groups || []).forEach((g, gIdx) => {
-      const card = document.createElement("div");
-      card.className = "group-card";
-
-      const head = document.createElement("div");
-      head.className = "group-card-head";
-      head.innerHTML = `
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          ${isAdmin
-            ? `<input type="text" class="group-name-input" data-gname="${g.id}" value="${esc(g.name)}" />`
-            : `<strong>${esc(g.name)}</strong>`}
-          <span class="badge badge-a">${g.players.length} уч.</span>
+    let html = `
+      <div class="card">
+        <h2>${cat.name}: ${totalPlayers} уч. · ${cat.groups.length} групп(ы)</h2>
+        <p class="muted">Добавляйте и удаляйте группы, переносите участников между группами и меняйте формат игр (15×3, 21×3, 1×30, 1×21, 1×15).</p>
+        <div class="toolbar admin-only">
+          <button class="btn btn-outline btn-sm" id="addG3">+ Группа (3 уч.)</button>
+          <button class="btn btn-outline btn-sm" id="addG4">+ Группа (4 уч.)</button>
+          <button class="btn btn-outline btn-sm" id="addG0">+ Пустая группа</button>
+          <button class="btn btn-outline btn-sm" id="shuffleCat">🎲 Случайная жеребьёвка</button>
+          <button class="btn btn-outline btn-sm" id="bulkAddBtn">📋 Загрузить списком</button>
+          <button class="btn btn-danger-outline btn-sm" id="resetCatScores">Сбросить счёт категории</button>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <select data-gfmt="${g.id}" ${isAdmin ? "" : "disabled"} style="width:auto;">${renderFormatOptions(g.format)}</select>
-          ${isAdmin ? `<button class="btn btn-outline btn-icon" style="color:var(--danger);" data-gdel="${g.id}" title="Удалить группу">✕</button>` : ""}
-        </div>
+      </div>
+      <div class="groups-grid">
+    `;
+
+    cat.groups.forEach((g) => {
+      const fmtOpts = FORMATS.map(f => `<option value="${f.value}" ${g.format === f.value ? "selected" : ""}>${f.label}</option>`).join("");
+      html += `
+        <div class="group-card">
+          <div class="group-head">
+            <span class="group-title">${g.name}</span>
+            <div class="group-controls">
+              <select class="g-fmt-sel" data-gid="${g.id}" ${isAdmin ? "" : "disabled"}>${fmtOpts}</select>
+              <span class="count-badge">${g.players.length} уч.</span>
+              <button class="btn btn-danger-outline btn-sm admin-only del-group-btn" data-gid="${g.id}" title="Удалить группу">✕</button>
+            </div>
+          </div>
       `;
-      card.appendChild(head);
 
-      const listDiv = document.createElement("div");
-      listDiv.style.display = "flex";
-      listDiv.style.flexDirection = "column";
-      listDiv.style.gap = "6px";
-
-      if (!g.players.length) {
-        listDiv.innerHTML = `<div class="muted" style="padding:6px;">Группа пуста</div>`;
-      } else {
-        g.players.forEach((p, pIdx) => {
-          const row = document.createElement("div");
-          row.className = "player-row";
-          if (isAdmin) {
-            const moveOpts = cat.groups.map(og =>
-              `<option value="${og.id}" ${og.id === g.id ? "selected" : ""}>${esc(og.name)}</option>`
-            ).join("");
-            row.innerHTML = `
-              <span class="player-idx">${pIdx + 1}.</span>
-              <input type="text" style="flex:1.4; min-width:120px;" data-pname="${p.id}" data-gid="${g.id}" value="${esc(p.name)}" />
-              <select style="flex:1; min-width:105px;" data-pclub="${p.id}" data-gid="${g.id}">${renderClubOptions(p.club)}</select>
-              ${cat.groups.length > 1 ? `<select style="width:auto;" title="Перенести в группу" data-pmove="${p.id}" data-gid="${g.id}">${moveOpts}</select>` : ""}
-              <button class="btn btn-outline btn-icon" style="color:var(--danger);" data-pdel="${p.id}" data-gid="${g.id}" title="Удалить">✕</button>
-            `;
-          } else {
-            row.innerHTML = `
-              <span class="player-idx">${pIdx + 1}.</span>
-              <strong style="flex:1;">${esc(p.name)}</strong>
-              <span class="club-tag">${esc(p.club)}</span>
-            `;
-          }
-          listDiv.appendChild(row);
-        });
-      }
-      card.appendChild(listDiv);
-
-      if (isAdmin) {
-        const addBox = document.createElement("div");
-        addBox.className = "add-in-group";
-        addBox.innerHTML = `
-          <input type="text" placeholder="Новый участник" data-addname="${g.id}" />
-          <select data-addclub="${g.id}">${renderClubOptions("СШОР")}</select>
-          <button class="btn btn-success btn-sm" data-addbtn="${g.id}">+ Добавить</button>
+      g.players.forEach((p, idx) => {
+        const moveOpts = cat.groups.map(tg =>
+          `<option value="${tg.id}" ${tg.id === g.id ? "selected" : ""}>${tg.name}</option>`
+        ).join("");
+        html += `
+          <div class="player-row">
+            <span class="player-idx">${idx + 1}</span>
+            <input type="text" class="pl-name-inp" data-gid="${g.id}" data-pid="${p.id}" value="${p.name.replace(/"/g, """)}" ${isAdmin ? "" : "disabled"} />
+            ${cat.groups.length > 1 && isAdmin ? `<select class="pl-move-sel" data-gid="${g.id}" data-pid="${p.id}" title="Перенести">${moveOpts}</select>` : ""}
+            <button class="btn btn-danger-outline btn-sm admin-only del-pl-btn" data-gid="${g.id}" data-pid="${p.id}">✕</button>
+          </div>
         `;
-        card.appendChild(addBox);
+      });
+
+      html += `
+          <div class="add-player-row admin-only">
+            <input type="text" class="new-pl-inp" data-gid="${g.id}" placeholder="ФИО (Клуб)" />
+            <button class="btn btn-primary btn-sm add-pl-btn" data-gid="${g.id}">+ Добавить</button>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div>`;
+    panel.innerHTML = html;
+
+    const nextGroupName = () => {
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      return "Группа " + (letters[cat.groups.length] || (cat.groups.length + 1));
+    };
+
+    const addEmptyGroup = (count) => {
+      const players = [];
+      for (let i = 1; i <= count; i++) players.push(makePlayer(`Участник ${i}`));
+      cat.groups.push({ id: uid("g"), name: nextGroupName(), format: "15x3", players, matches: buildRoundRobin(players) });
+      saveState(); renderAll();
+    };
+
+    const b3 = document.getElementById("addG3"); if (b3) b3.onclick = () => addEmptyGroup(3);
+    const b4 = document.getElementById("addG4"); if (b4) b4.onclick = () => addEmptyGroup(4);
+    const b0 = document.getElementById("addG0"); if (b0) b0.onclick = () => addEmptyGroup(0);
+
+    const sh = document.getElementById("shuffleCat");
+    if (sh) sh.onclick = () => {
+      if (!confirm("Перемешать всех участников между группами случайно?")) return;
+      const all = cat.groups.flatMap(g => g.players);
+      for (let i = all.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [all[i], all[j]] = [all[j], all[i]];
       }
+      cat.groups.forEach(g => g.players = []);
+      all.forEach((p, idx) => cat.groups[idx % cat.groups.length].players.push(p));
+      cat.groups.forEach(g => g.matches = buildRoundRobin(g.players));
+      cat.playoffs = [];
+      saveState(); renderAll();
+    };
 
-      container.appendChild(card);
-    });
+    const ba = document.getElementById("bulkAddBtn");
+    if (ba) ba.onclick = () => {
+      const sel = document.getElementById("bulkGroupSelect");
+      sel.innerHTML = cat.groups.map(g => `<option value="${g.id}">${g.name}</option>`).join("");
+      document.getElementById("bulkTextarea").value = "";
+      document.getElementById("bulkModal").classList.add("open");
+    };
 
-    if (isAdmin) {
-      container.querySelectorAll("[data-gname]").forEach(inp => {
-        inp.onchange = () => {
-          const g = cat.groups.find(x => x.id === inp.dataset.gname);
-          if (g) { g.name = inp.value.trim() || "Группа"; saveState(); renderAll(); }
-        };
-      });
-      container.querySelectorAll("[data-gfmt]").forEach(sel => {
-        sel.onchange = () => {
-          const g = cat.groups.find(x => x.id === sel.dataset.gfmt);
-          if (g) { g.format = sel.value; saveState(); renderAll(); showToast(`Формат «${g.name}»: ${sel.options[sel.selectedIndex].text}`); }
-        };
-      });
-      container.querySelectorAll("[data-gdel]").forEach(btn => {
-        btn.onclick = () => {
-          askConfirm("Удалить группу?", "Участники и матчи этой группы будут удалены.", () => {
-            cat.groups = cat.groups.filter(x => x.id !== btn.dataset.gdel);
-            rebuildPlayoffStructure(cat);
-            saveState(); renderAll();
-          });
-        };
-      });
-      container.querySelectorAll("[data-pname]").forEach(inp => {
-        inp.onchange = () => {
-          const g = cat.groups.find(x => x.id === inp.dataset.gid);
-          const p = g && g.players.find(x => x.id === inp.dataset.pname);
-          if (p) { p.name = inp.value.trim() || p.name; saveState(); }
-        };
-      });
-      container.querySelectorAll("[data-pclub]").forEach(sel => {
-        sel.onchange = () => {
-          const g = cat.groups.find(x => x.id === sel.dataset.gid);
-          const p = g && g.players.find(x => x.id === sel.dataset.pclub);
-          if (p) { p.club = sel.value; saveState(); }
-        };
-      });
-      container.querySelectorAll("[data-pmove]").forEach(sel => {
-        sel.onchange = () => {
-          const fromG = cat.groups.find(x => x.id === sel.dataset.gid);
-          const toG = cat.groups.find(x => x.id === sel.value);
-          if (!fromG || !toG || fromG.id === toG.id) return;
-          const idx = fromG.players.findIndex(x => x.id === sel.dataset.pmove);
-          if (idx === -1) return;
-          const [pl] = fromG.players.splice(idx, 1);
-          toG.players.push(pl);
-          rebuildGroupMatches(fromG);
-          rebuildGroupMatches(toG);
-          rebuildPlayoffStructure(cat);
-          saveState(); renderAll();
-          showToast(`${pl.name} перенесён в «${toG.name}»`);
-        };
-      });
-      container.querySelectorAll("[data-pdel]").forEach(btn => {
-        btn.onclick = () => {
-          const g = cat.groups.find(x => x.id === btn.dataset.gid);
-          if (!g) return;
-          g.players = g.players.filter(x => x.id !== btn.dataset.pdel);
-          rebuildGroupMatches(g);
-          rebuildPlayoffStructure(cat);
-          saveState(); renderAll();
-        };
-      });
-      container.querySelectorAll("[data-addbtn]").forEach(btn => {
-        const gid = btn.dataset.addbtn;
-        const doAdd = () => {
-          const g = cat.groups.find(x => x.id === gid);
-          const nameEl = container.querySelector(`[data-addname="${gid}"]`);
-          const clubEl = container.querySelector(`[data-addclub="${gid}"]`);
-          const name = nameEl.value.trim();
-          if (!g || !name) return;
-          g.players.push({ id: uid("p"), name, club: clubEl.value });
-          rebuildGroupMatches(g);
-          rebuildPlayoffStructure(cat);
-          saveState(); renderAll();
-          showToast(`Добавлен: ${name}`);
-        };
-        btn.onclick = doAdd;
-        const nameInput = container.querySelector(`[data-addname="${gid}"]`);
-        if (nameInput) nameInput.onkeydown = e => { if (e.key === "Enter") doAdd(); };
-      });
-    }
-  }
+    const rs = document.getElementById("resetCatScores");
+    if (rs) rs.onclick = () => {
+      if (!confirm(`Сбросить все очки и расписание в категории ${cat.name}?`)) return;
+      cat.groups.forEach(g => g.matches.forEach(m => { m.scores = emptyScores(); m.court = 0; m.status = "pending"; }));
+      cat.playoffs.forEach(m => { m.scores = emptyScores(); m.court = 0; m.status = "pending"; });
+      saveState(); renderAll();
+    };
 
-  function renderScoreInputsHtml(match, fmt, catId, bucket, gid) {
-    const setsCount = getFormatSets(fmt);
-    const sc = Array.isArray(match.scores) ? match.scores : emptyScores();
-    const dis = (!isAdmin || !match.p1 || !match.p2) ? "disabled" : "";
-    const pairsA = [], pairsB = [];
-    for (let i = 0; i < setsCount; i++) {
-      const s = sc[i] || { a: "", b: "" };
-      pairsA.push(`<input type="number" min="0" max="99" class="score-input" data-sc-cat="${catId}" data-sc-bucket="${bucket}" data-sc-gid="${gid || ""}" data-sc-mid="${match.id}" data-sc-set="${i}" data-sc-side="a" value="${s.a}" placeholder="0" ${dis} />`);
-      pairsB.push(`<input type="number" min="0" max="99" class="score-input" data-sc-cat="${catId}" data-sc-bucket="${bucket}" data-sc-gid="${gid || ""}" data-sc-mid="${match.id}" data-sc-set="${i}" data-sc-side="b" value="${s.b}" placeholder="0" ${dis} />`);
-    }
-    return { a: pairsA.join(""), b: pairsB.join("") };
-  }
-
-  function renderMatchCard(cat, match, fmt, bucket, gid) {
-    const p1 = findPlayer(cat, match.p1);
-    const p2 = findPlayer(cat, match.p2);
-    const res = computeMatchResult(match, fmt);
-    const statusCls = match.status === "playing" ? "status-playing" : (res.isFinished ? "status-done" : "");
-    const statusBadge = match.status === "playing"
-      ? `<span class="badge badge-warn">▶ Идёт игра</span>`
-      : (res.isFinished ? `<span class="badge badge-ok">✓ Завершён</span>` : `<span class="badge badge-gray">В очереди</span>`);
-    const sc = renderScoreInputsHtml(match, fmt, cat.id, bucket, gid);
-    const courtOpts = `<option value="">Без корта</option>` + Array.from({ length: state.courtsCount }, (_, i) => {
-      const v = String(i + 1);
-      return `<option value="${v}" ${String(match.court) === v ? "selected" : ""}>Корт ${v}</option>`;
-    }).join("");
-
-    return `
-      <div class="match-card ${statusCls}">
-        <div class="match-head">
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span class="badge badge-a">${esc(match.label)}</span>
-            ${match.court ? `<span class="badge badge-b">Корт ${esc(match.court)}</span>` : ""}
-          </div>
-          ${statusBadge}
-        </div>
-        <div class="match-row ${res.winner && res.winner === match.p1 ? "winner" : ""}">
-          <div class="player-info">
-            <span class="p-name">${p1 ? esc(p1.name) : "Ожидается"}</span>
-            ${p1 ? `<span class="p-club">${esc(p1.club)}</span>` : ""}
-          </div>
-          <div class="scores-wrap">${sc.a}</div>
-        </div>
-        <div class="match-row ${res.winner && res.winner === match.p2 ? "winner" : ""}">
-          <div class="player-info">
-            <span class="p-name">${p2 ? esc(p2.name) : "Ожидается"}</span>
-            ${p2 ? `<span class="p-club">${esc(p2.club)}</span>` : ""}
-          </div>
-          <div class="scores-wrap">${sc.b}</div>
-        </div>
-        ${isAdmin ? `
-          <div class="match-meta-controls">
-            <select style="width:auto;" data-meta-field="court" data-mc-cat="${cat.id}" data-mc-bucket="${bucket}" data-mc-gid="${gid || ""}" data-mc-mid="${match.id}">${courtOpts}</select>
-            <select style="width:auto;" data-meta-field="status" data-mc-cat="${cat.id}" data-mc-bucket="${bucket}" data-mc-gid="${gid || ""}" data-mc-mid="${match.id}">
-              <option value="queued" ${match.status === "queued" ? "selected" : ""}>В очереди</option>
-              <option value="playing" ${match.status === "playing" ? "selected" : ""}>Идёт игра</option>
-              <option value="done" ${match.status === "done" ? "selected" : ""}>Завершён</option>
-            </select>
-          </div>
-        ` : ""}
-      </div>
-    `;
-  }
-
-  function renderStandingsTableHtml(rows, highlightTop2) {
-    const body = rows.map((r, i) => {
-      const diff = r.ptsA - r.ptsB;
-      const diffCls = diff > 0 ? "diff-pos" : (diff < 0 ? "diff-neg" : "");
-      let cls = "";
-      let medal = i + 1;
-      if (i === 0) { cls = "top-1"; medal = "🥇 1"; }
-      else if (i === 1) { cls = "top-2"; medal = "🥈 2"; }
-      else if (i === 2 && !highlightTop2) { cls = "top-3"; medal = "🥉 3"; }
-      if (highlightTop2 && i < 2) cls += " qualify-row";
-      return `
-        <tr class="${cls}">
-          <td><strong>${medal}</strong></td>
-          <td><strong>${esc(r.name)}</strong></td>
-          <td><span class="club-tag">${esc(r.club)}</span></td>
-          <td>${r.games}</td>
-          <td><strong>${r.wins}</strong></td>
-          <td>${r.losses}</td>
-          <td>${r.setsA}:${r.setsB}</td>
-          <td>${r.ptsA}:${r.ptsB}</td>
-          <td class="${diffCls}">${diff > 0 ? "+" : ""}${diff}</td>
-        </tr>
-      `;
-    }).join("");
-    return `
-      <div class="table-wrap" style="margin-bottom:14px;">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th><th>Игрок</th><th>Клуб</th><th>И</th><th>В</th><th>П</th><th>Геймы</th><th>Очки</th><th>Разн.</th>
-            </tr>
-          </thead>
-          <tbody>${body || `<tr><td colspan="9" class="muted">Нет участников</td></tr>`}</tbody>
-        </table>
-      </div>
-    `;
-  }
-
-  function renderTabStage() {
-    const cat = getCategory();
-    const wrap = document.getElementById("stageContainer");
-    if (!cat) return;
-    const isMulti = cat.groups.length >= 2;
-    let html = renderQuickScoreBarHtml();
-
-    (cat.groups || []).forEach(g => {
-      const st = computeGroupStandings(g);
-      const cards = (g.matches || []).map(m => renderMatchCard(cat, m, g.format, "group", g.id)).join("");
-      html += `
-        <div class="card">
-          <div class="toolbar" style="margin-bottom:10px;">
-            <h2 style="margin-bottom:0;">${esc(g.name)} <span class="badge badge-a">${esc((FORMATS.find(f => f.value === g.format) || {}).label || g.format)}</span></h2>
-            ${isMulti ? `<span class="muted">Зелёная полоса — выход в плей-офф (1–2 места)</span>` : ""}
-          </div>
-          ${renderStandingsTableHtml(st, isMulti)}
-          <div class="matches-grid">${cards || `<div class="muted">Недостаточно участников для матчей.</div>`}</div>
-        </div>
-      `;
-    });
-
-    wrap.innerHTML = html;
-    bindMatchInputs(wrap);
-  }
-
-  function renderTabPlayoff() {
-    const cat = getCategory();
-    if (!cat) return;
-    const sel = document.getElementById("playoffFormatSelect");
-    sel.innerHTML = renderFormatOptions(cat.playoffFormat);
-    sel.disabled = !isAdmin;
-
-    const wrap = document.getElementById("playoffContainer");
-    if (cat.groups.length < 2) {
-      wrap.innerHTML = `<div class="card"><div class="muted">В категории «${esc(cat.title)}» одна группа (≤7 участников). Плей-офф формируется, когда созданы минимум 2 группы.</div></div>`;
-      return;
-    }
-
-    let html = renderQuickScoreBarHtml();
-    if (cat.playoff && cat.playoff.length) {
-      const pfTitle = cat.groups.length === 3 ? "🏆 Плей-офф (1–6 места)" : "🏆 Плей-офф (1–4 места)";
-      html += `<div class="card"><h2>${pfTitle}</h2><div class="matches-grid">${cat.playoff.map(m => renderMatchCard(cat, m, cat.playoffFormat, "playoff", "")).join("")}</div></div>`;
-    }
-    if (cat.consolation && cat.consolation.length) {
-      const conTitle = cat.groups.length === 3 ? "Утешительные игры (за 7–10 места)" : "Утешительные игры";
-      html += `<div class="card"><h2>${conTitle}</h2><div class="matches-grid">${cat.consolation.map(m => renderMatchCard(cat, m, cat.playoffFormat, "consolation", "")).join("")}</div></div>`;
-    }
-    wrap.innerHTML = html;
-    bindMatchInputs(wrap);
-  }
-
-  function renderTabResults() {
-    const cat = getCategory();
-    if (!cat) return;
-    document.getElementById("resultsTitle").textContent = `Итоги — ${cat.title}`;
-    const wrap = document.getElementById("resultsContainer");
-    const totalPlayers = cat.groups.reduce((a, g) => a + g.players.length, 0);
-
-    if (totalPlayers <= 1) {
-      const p = cat.groups[0] && cat.groups[0].players[0];
-      wrap.innerHTML = `
-        <div class="card">
-          <div class="winner-box">
-            <div class="emoji">🥇</div>
-            <h3>Победитель категории ${esc(cat.title)}</h3>
-            <p style="font-size:1.05rem; margin-top:6px;"><strong>${p ? esc(p.name) : "—"}</strong> ${p ? `(${esc(p.club)})` : ""}</p>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    let html = "";
-    if (cat.groups.length >= 2 && cat.playoff && cat.playoff.length >= 4) {
-      const fin = cat.playoff.find(m => m.id === "PF_FIN");
-      const m3 = cat.playoff.find(m => m.id === "PF_3RD");
-      const rFin = computeMatchResult(fin, cat.playoffFormat);
-      const r3 = computeMatchResult(m3, cat.playoffFormat);
-      const pName = (id) => {
-        const p = findPlayer(cat, id);
-        return p ? `${esc(p.name)} (${esc(p.club)})` : "Определяется";
+    panel.querySelectorAll(".g-fmt-sel").forEach(sel => {
+      sel.onchange = () => {
+        const g = cat.groups.find(x => x.id === sel.dataset.gid);
+        if (g) { g.format = sel.value; saveState(); renderAll(); }
       };
-      const w1 = rFin.winner ? pName(rFin.winner) : "Определяется";
-      const w2 = rFin.winner ? pName(rFin.winner === fin.p1 ? fin.p2 : fin.p1) : "Определяется";
-      const w3 = r3.winner ? pName(r3.winner) : "Определяется";
+    });
+    panel.querySelectorAll(".del-group-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (!confirm("Удалить эту группу вместе с её участниками и матчами?")) return;
+        cat.groups = cat.groups.filter(x => x.id !== btn.dataset.gid);
+        saveState(); renderAll();
+      };
+    });
+    panel.querySelectorAll(".pl-name-inp").forEach(inp => {
+      inp.onchange = () => {
+        const g = cat.groups.find(x => x.id === inp.dataset.gid);
+        const p = g && g.players.find(x => x.id === inp.dataset.pid);
+        if (p) {
+          p.name = inp.value.trim() || p.name;
+          g.matches.forEach(m => {
+            if (m.p1Id === p.id) m.p1Name = p.name;
+            if (m.p2Id === p.id) m.p2Name = p.name;
+          });
+          saveState(); renderAll();
+        }
+      };
+    });
+    panel.querySelectorAll(".pl-move-sel").forEach(sel => {
+      sel.onchange = () => {
+        const src = cat.groups.find(x => x.id === sel.dataset.gid);
+        const dst = cat.groups.find(x => x.id === sel.value);
+        if (!src || !dst || src.id === dst.id) return;
+        const idx = src.players.findIndex(x => x.id === sel.dataset.pid);
+        if (idx === -1) return;
+        const [pl] = src.players.splice(idx, 1);
+        dst.players.push(pl);
+        syncMatchesForGroup(src);
+        syncMatchesForGroup(dst);
+        saveState(); renderAll();
+      };
+    });
+    panel.querySelectorAll(".del-pl-btn").forEach(btn => {
+      btn.onclick = () => {
+        const g = cat.groups.find(x => x.id === btn.dataset.gid);
+        if (!g) return;
+        g.players = g.players.filter(x => x.id !== btn.dataset.pid);
+        syncMatchesForGroup(g);
+        saveState(); renderAll();
+      };
+    });
+    panel.querySelectorAll(".add-pl-btn").forEach(btn => {
+      btn.onclick = () => {
+        const g = cat.groups.find(x => x.id === btn.dataset.gid);
+        const inp = panel.querySelector(`.new-pl-inp[data-gid="${btn.dataset.gid}"]`);
+        const name = inp ? inp.value.trim() : "";
+        if (!g || !name) return;
+        g.players.push(makePlayer(name));
+        syncMatchesForGroup(g);
+        saveState(); renderAll();
+      };
+    });
+  }
+
+  function renderTabGroupMatches() {
+    const panel = document.getElementById("panel-groupMatches");
+    const cat = getActiveCat();
+
+    let html = `
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2>${cat.name} — Групповой этап</h2>
+            <p class="muted">При быстром вводе достаточно указать счёт проигравшего — победное очко подставится само.</p>
+          </div>
+          <label class="quick-bar admin-only">
+            <input type="checkbox" id="quickToggle1" ${quickEntry ? "checked" : ""} /> ⚡ Быстрый ввод
+          </label>
+        </div>
+      </div>
+    `;
+
+    cat.groups.forEach(g => {
+      const rows = computeGroupStandings(cat, g);
       html += `
         <div class="card">
-          <h2>🏅 Пьедестал</h2>
-          <div class="podium-grid">
-            <div class="podium-item p1"><div class="podium-place">🥇</div><div><div class="muted">1 место</div><strong>${w1}</strong></div></div>
-            <div class="podium-item p2"><div class="podium-place">🥈</div><div><div class="muted">2 место</div><strong>${w2}</strong></div></div>
-            <div class="podium-item p3"><div class="podium-place">🥉</div><div><div class="muted">3 место</div><strong>${w3}</strong></div></div>
+          <h3>${g.name} <span class="count-badge">${getFormatInfo(g.format).label}</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Участник</th><th>Игр</th><th>Поб.</th><th>Геймы</th><th>Очки</th><th>Разн.</th></tr>
+              </thead>
+              <tbody>
+                ${rows.map((r, i) => `
+                  <tr class="${i === 0 ? "pos-1" : (i === 1 ? "pos-2" : "")}">
+                    <td><strong>${i + 1}</strong></td>
+                    <td><strong>${r.name}</strong></td>
+                    <td>${r.games}</td>
+                    <td><strong>${r.wins}</strong></td>
+                    <td>${r.gw}:${r.gl}</td>
+                    <td>${r.pf}:${r.pa}</td>
+                    <td>${r.pf - r.pa > 0 ? "+" : ""}${r.pf - r.pa}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="matches-grid">
+            ${g.matches.length
+              ? g.matches.map(m => renderMatchCardHTML({ match: m, format: g.format, label: g.name })).join("")
+              : `<div class="muted">В группе пока недостаточно участников для игр.</div>`}
           </div>
         </div>
       `;
+    });
+
+    panel.innerHTML = html;
+    const qt = document.getElementById("quickToggle1");
+    if (qt) qt.onchange = () => { quickEntry = qt.checked; };
+    bindMatchInputs(panel);
+  }
+
+  function renderTabPlayoffs() {
+    const panel = document.getElementById("panel-playoffs");
+    const cat = getActiveCat();
+    const fmtOpts = FORMATS.map(f => `<option value="${f.value}" ${cat.playoffFormat === f.value ? "selected" : ""}>${f.label}</option>`).join("");
+
+    let html = `
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2>${cat.name} — Плей-офф и утешительные</h2>
+            <p class="muted">${cat.groups.length >= 3
+              ? "3 группы: 1–2 места играют плей-офф за 1–6 места, остальные — утешительные за 7–10 места."
+              : (cat.groups.length === 2
+                ? "2 группы: 1–2 места играют полуфиналы и финал, остальные — утешительные матчи."
+                : "В категории 1 группа — итоговые места определяются напрямую по круговой таблице.")}
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="playoffFmtSel" ${isAdmin ? "" : "disabled"}>${fmtOpts}</select>
+            <button class="btn btn-primary btn-sm admin-only" id="genPlayoffBtn">⚡ Заполнить по итогам групп</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (cat.playoffs.length) {
+      const main = cat.playoffs.filter(m => m.stage === "playoff");
+      const cons = cat.playoffs.filter(m => m.stage === "consolation");
+
+      if (main.length) {
+        html += `<div class="card"><h3>🏆 Основной плей-офф</h3><div class="matches-grid">${main.map(m => renderMatchCardHTML({ match: m, format: cat.playoffFormat, label: m.label })).join("")}</div></div>`;
+      }
+      if (cons.length) {
+        html += `<div class="card"><h3>🎯 Утешительные игры</h3><div class="matches-grid">${cons.map(m => renderMatchCardHTML({ match: m, format: cat.playoffFormat, label: m.label })).join("")}</div></div>`;
+      }
+    } else if (cat.groups.length >= 2) {
+      html += `<div class="card muted">Сетка плей-офф ещё не сформирована. ${isAdmin ? "Нажмите «⚡ Заполнить по итогам групп»." : "Ожидайте формирования сетки организатором."}</div>`;
     }
 
-    (cat.groups || []).forEach(g => {
-      html += `<div class="card"><h2>${esc(g.name)}</h2>${renderStandingsTableHtml(computeGroupStandings(g), cat.groups.length >= 2)}</div>`;
+    panel.innerHTML = html;
+    const pfs = document.getElementById("playoffFmtSel");
+    if (pfs) pfs.onchange = () => { cat.playoffFormat = pfs.value; saveState(); renderAll(); };
+    const gp = document.getElementById("genPlayoffBtn");
+    if (gp) gp.onclick = () => generatePlayoffs(cat);
+    bindMatchInputs(panel);
+  }
+
+  function renderTabStandings() {
+    const panel = document.getElementById("panel-standings");
+    const cat = getActiveCat();
+
+    // Collect combined rows across groups
+    let rows = [];
+    cat.groups.forEach(g => {
+      computeGroupStandings(cat, g).forEach(r => rows.push({ ...r, groupName: g.name }));
     });
-    wrap.innerHTML = html;
+    rows.sort((a, b) => (b.wins - a.wins) || ((b.gw - b.gl) - (a.gw - a.gl)) || ((b.pf - b.pa) - (a.pf - a.pa)));
+
+    panel.innerHTML = `
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+          <h2>${cat.name} — Итоговая таблица</h2>
+          <button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Экспорт CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Участник</th><th>Группа</th><th>Игр</th><th>Побед</th><th>Геймы</th><th>Очки</th><th>Разница</th></tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, i) => `
+                <tr class="${i === 0 ? "pos-1" : (i === 1 ? "pos-2" : (i === 2 ? "pos-3" : ""))}">
+                  <td><strong>${i === 0 ? "🥇 1" : (i === 1 ? "🥈 2" : (i === 2 ? "🥉 3" : i + 1))}</strong></td>
+                  <td><strong>${r.name}</strong></td>
+                  <td>${r.groupName}</td>
+                  <td>${r.games}</td>
+                  <td><strong>${r.wins}</strong></td>
+                  <td>${r.gw}:${r.gl}</td>
+                  <td>${r.pf}:${r.pa}</td>
+                  <td>${r.pf - r.pa > 0 ? "+" : ""}${r.pf - r.pa}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("exportCsvBtn").onclick = () => {
+      const lines = ["Место;Участник;Группа;Игры;Победы;Геймы;Очки;Разница"];
+      rows.forEach((r, i) => {
+        lines.push(`${i + 1};${r.name};${r.groupName};${r.games};${r.wins};${r.gw}:${r.gl};${r.pf}:${r.pa};${r.pf - r.pa}`);
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${cat.id}_results.csv`;
+      a.click();
+    };
   }
 
   function renderTabSchedule() {
-    document.getElementById("courtsCountSelect").value = String(state.courtsCount);
-    document.getElementById("courtsCountSelect").disabled = !isAdmin;
+    const panel = document.getElementById("panel-schedule");
+    const all = getInterleavedAllMatches();
+    const queue = all.filter(x => x.match.status === "pending" && x.match.p1Id && x.match.p2Id);
 
-    const all = collectAllMatches();
-    const readyQueue = all.filter(x => x.match.p1 && x.match.p2 && x.match.status === "queued");
-    const playingCount = all.filter(x => x.match.status === "playing").length;
-    const doneCount = all.filter(x => computeMatchResult(x.match, x.fmt).isFinished).length;
-
-    document.getElementById("scheduleStats").innerHTML = `
-      <span class="badge badge-gray">Всего: ${all.length}</span>
-      <span class="badge badge-warn">Идёт: ${playingCount}</span>
-      <span class="badge badge-ok">Готово: ${doneCount}</span>
-    `;
-
-    // Панель быстрого ввода на вкладке расписания
-    let qsWrap = document.getElementById("scheduleQuickScoreWrap");
-    if (!qsWrap) {
-      qsWrap = document.createElement("div");
-      qsWrap.id = "scheduleQuickScoreWrap";
-      const boardEl = document.getElementById("courtsBoard");
-      boardEl.parentNode.insertBefore(qsWrap, boardEl);
-    }
-    qsWrap.innerHTML = renderQuickScoreBarHtml();
-    bindQuickScoreToggles(qsWrap);
-
-    // Табло кортов
-    const board = document.getElementById("courtsBoard");
-    board.innerHTML = "";
+    // Courts occupancy board
+    let courtsHtml = "";
     for (let c = 1; c <= state.courtsCount; c++) {
-      const cStr = String(c);
-      const active = all.find(x => String(x.match.court) === cStr && x.match.status === "playing");
-      const card = document.createElement("div");
-      card.className = `court-card ${active ? "busy" : "free"}`;
-
-      if (active) {
-        const p1 = findPlayer(active.cat, active.match.p1);
-        const p2 = findPlayer(active.cat, active.match.p2);
-        const gid = active.group ? active.group.id : "";
-        const sc = renderScoreInputsHtml(active.match, active.fmt, active.cat.id, active.bucket, gid);
-        card.innerHTML = `
-          <div class="court-title">
-            <span>Корт ${c}</span>
-            <span class="badge badge-warn">Идёт игра</span>
+      const busyItem = all.find(x => x.match.status === "playing" && x.match.court === c);
+      if (busyItem) {
+        const { cat, match: m, format, stage } = busyItem;
+        const info = getFormatInfo(format);
+        const mkInputs = (side) => {
+          let s = "";
+          for (let g = 0; g < info.games; g++) {
+            s += `<input type="number" min="0" max="99" class="g-input" data-mid="${m.id}" data-gi="${g}" data-side="${side}" value="${m.scores[g][side]}" ${isAdmin ? "" : "disabled"} />`;
+          }
+          return s;
+        };
+        courtsHtml += `
+          <div class="court-card busy">
+            <div class="court-top">
+              <span class="court-num">Корт ${c}</span>
+              <span class="status-pill st-playing">Идёт игра</span>
+            </div>
+            <div class="muted"><strong>${cat.name}</strong> · ${stage} (${info.label})</div>
+            <div class="score-line">
+              <span class="player-label">${m.p1Name}</span>
+              <div class="games-inputs">${mkInputs(0)}</div>
+            </div>
+            <div class="score-line">
+              <span class="player-label">${m.p2Name}</span>
+              <div class="games-inputs">${mkInputs(1)}</div>
+            </div>
+            <button class="btn btn-success btn-sm admin-only finish-court-btn" data-mid="${m.id}">✓ Завершить и освободить</button>
           </div>
-          <div class="muted">${esc(active.stageLabel)} · ${esc(active.match.label)} (${esc((FORMATS.find(f => f.value === active.fmt) || {}).label || active.fmt)})</div>
-          <div class="match-row">
-            <div class="player-info"><span class="p-name">${p1 ? esc(p1.name) : "—"}</span></div>
-            <div class="scores-wrap">${sc.a}</div>
-          </div>
-          <div class="match-row">
-            <div class="player-info"><span class="p-name">${p2 ? esc(p2.name) : "—"}</span></div>
-            <div class="scores-wrap">${sc.b}</div>
-          </div>
-          ${isAdmin ? `<button class="btn btn-success btn-sm" data-finish-court="${c}" data-fc-cat="${active.cat.id}" data-fc-bucket="${active.bucket}" data-fc-gid="${gid}" data-fc-mid="${active.match.id}">✓ Завершить и освободить</button>` : ""}
         `;
       } else {
-        const qOpts = readyQueue.map(x => {
-          const p1 = findPlayer(x.cat, x.match.p1);
-          const p2 = findPlayer(x.cat, x.match.p2);
-          const val = `${x.cat.id}|${x.bucket}|${x.group ? x.group.id : ""}|${x.match.id}`;
-          return `<option value="${esc(val)}">${esc(x.cat.title)}: ${p1 ? esc(p1.name) : "?"} – ${p2 ? esc(p2.name) : "?"}</option>`;
-        }).join("");
-        card.innerHTML = `
-          <div class="court-title">
-            <span>Корт ${c}</span>
-            <span class="badge badge-ok">Свободен</span>
+        const qOpts = queue.slice(0, 25).map(q =>
+          `<option value="${q.match.id}">${q.cat.name} (${q.stage}): ${q.match.p1Name} — ${q.match.p2Name}</option>`
+        ).join("");
+        courtsHtml += `
+          <div class="court-card free">
+            <div class="court-top">
+              <span class="court-num">Корт ${c}</span>
+              <span class="status-pill st-done">Свободен</span>
+            </div>
+            <div class="muted">Ожидает назначения матча</div>
+            <div class="admin-only" style="flex-direction:column; gap:6px; width:100%;">
+              <select class="assign-sel" data-court="${c}" style="width:100%;">
+                <option value="">— Выбрать из очереди —</option>
+                ${qOpts}
+              </select>
+              <button class="btn btn-primary btn-sm assign-btn" data-court="${c}">▶ Назначить на корт</button>
+            </div>
           </div>
-          <div class="muted">Готовых матчей в очереди: ${readyQueue.length}</div>
-          ${isAdmin && readyQueue.length ? `
-            <select data-assign-sel="${c}" style="width:100%;">${qOpts}</select>
-            <button class="btn btn-primary btn-sm" data-assign-btn="${c}">▶ Назначить на корт</button>
-          ` : `<div class="muted">${readyQueue.length ? "Ожидает назначения организатором" : "Нет матчей в очереди"}</div>`}
         `;
       }
-      board.appendChild(card);
     }
 
-    bindMatchInputs(board);
-    board.querySelectorAll("[data-finish-court]").forEach(btn => {
-      btn.onclick = () => {
-        const m = findMatchRef(btn.dataset.fcCat, btn.dataset.fcBucket, btn.dataset.fcGid, btn.dataset.fcMid);
-        if (m) {
-          m.status = "done";
-          const cat = state.categories[btn.dataset.fcCat];
-          if (cat && btn.dataset.fcBucket === "playoff") advancePlayoffFinals(cat);
-          saveState(); renderAll();
-          showToast(`Корт ${btn.dataset.finishCourt} освобождён.`);
-        }
-      };
-    });
-    board.querySelectorAll("[data-assign-btn]").forEach(btn => {
-      btn.onclick = () => {
-        const c = btn.dataset.assignBtn;
-        const sel = board.querySelector(`[data-assign-sel="${c}"]`);
-        if (!sel || !sel.value) return;
-        const [catId, bucket, gid, mid] = sel.value.split("|");
-        const m = findMatchRef(catId, bucket, gid, mid);
-        if (m) {
-          m.court = String(c);
-          m.status = "playing";
-          saveState(); renderAll();
-          showToast(`Матч назначен на Корт ${c}`);
-        }
-      };
-    });
-
-    // Фильтры таблицы расписания
-    const catSel = document.getElementById("schedFilterCat");
-    const prevCat = catSel.value;
-    catSel.innerHTML = `<option value="ALL">Все категории</option>` +
-      PRELOADED_CATEGORIES.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join("");
-    catSel.value = prevCat || "ALL";
-
-    const courtSel = document.getElementById("schedFilterCourt");
-    const prevCourt = courtSel.value;
-    courtSel.innerHTML = `<option value="ALL">Все корты</option><option value="NONE">Без корта</option>` +
-      Array.from({ length: state.courtsCount }, (_, i) => `<option value="${i + 1}">Корт ${i + 1}</option>`).join("");
-    courtSel.value = prevCourt || "ALL";
-
-    const fCat = catSel.value;
-    const fCourt = courtSel.value;
-    const fStatus = document.getElementById("schedFilterStatus").value;
-    const fSearch = document.getElementById("schedSearchPlayer").value.trim().toLowerCase();
-
+    // Filtered schedule table
     const filtered = all.filter(x => {
-      if (fCat !== "ALL" && x.cat.id !== fCat) return false;
-      if (fCourt === "NONE" && x.match.court) return false;
-      if (fCourt !== "ALL" && fCourt !== "NONE" && String(x.match.court) !== fCourt) return false;
-      if (fStatus !== "ALL" && x.match.status !== fStatus) return false;
-      if (fSearch) {
-        const p1 = findPlayer(x.cat, x.match.p1);
-        const p2 = findPlayer(x.cat, x.match.p2);
-        const hay = `${p1 ? p1.name : ""} ${p2 ? p2.name : ""}`.toLowerCase();
-        if (!hay.includes(fSearch)) return false;
+      if (schFilterCat !== "all" && x.cat.id !== schFilterCat) return false;
+      if (schFilterCourt !== "all" && String(x.match.court) !== schFilterCourt) return false;
+      if (schFilterStatus !== "all" && x.match.status !== schFilterStatus) return false;
+      if (schSearch) {
+        const q = schSearch.toLowerCase();
+        if (!x.match.p1Name.toLowerCase().includes(q) && !x.match.p2Name.toLowerCase().includes(q)) return false;
       }
       return true;
     });
 
-    const tbody = document.getElementById("scheduleTableBody");
-    tbody.innerHTML = filtered.map(x => {
-      const p1 = findPlayer(x.cat, x.match.p1);
-      const p2 = findPlayer(x.cat, x.match.p2);
-      const gid = x.group ? x.group.id : "";
-      const courtOpts = `<option value="">—</option>` + Array.from({ length: state.courtsCount }, (_, i) =>
-        `<option value="${i + 1}" ${String(x.match.court) === String(i + 1) ? "selected" : ""}>${i + 1}</option>`
-      ).join("");
+    const catFilterOpts = state.categories.map(c => `<option value="${c.id}" ${schFilterCat === c.id ? "selected" : ""}>${c.name}</option>`).join("");
+    let courtFilterOpts = `<option value="0" ${schFilterCourt === "0" ? "selected" : ""}>Без корта</option>`;
+    for (let c = 1; c <= state.courtsCount; c++) {
+      courtFilterOpts += `<option value="${c}" ${schFilterCourt === String(c) ? "selected" : ""}>Корт ${c}</option>`;
+    }
+
+    const rowsHtml = filtered.map(x => {
+      const m = x.match;
+      const info = getFormatInfo(x.format);
+      let cOpts = `<option value="0">—</option>`;
+      for (let c = 1; c <= state.courtsCount; c++) {
+        cOpts += `<option value="${c}" ${m.court === c ? "selected" : ""}>Корт ${c}</option>`;
+      }
+      const mkScorePair = (g) => `
+        <span style="display:inline-flex; gap:3px; align-items:center; margin-right:4px;">
+          <input type="number" min="0" max="99" class="g-input" data-mid="${m.id}" data-gi="${g}" data-side="0" value="${m.scores[g][0]}" ${isAdmin ? "" : "disabled"} />:<input type="number" min="0" max="99" class="g-input" data-mid="${m.id}" data-gi="${g}" data-side="1" value="${m.scores[g][1]}" ${isAdmin ? "" : "disabled"} />
+        </span>
+      `;
+      let scoresHtml = "";
+      for (let g = 0; g < info.games; g++) scoresHtml += mkScorePair(g);
+
+      const stBadge = m.status === "done"
+        ? `<span class="status-pill st-done">Завершён</span>`
+        : (m.status === "playing" ? `<span class="status-pill st-playing">Идёт игра</span>` : `<span class="status-pill st-pending">Ожидает</span>`);
+
       return `
         <tr>
+          <td><strong>${x.cat.name}</strong><div class="muted">${x.stage}</div></td>
+          <td><strong>${m.p1Name}</strong><br/>vs <strong>${m.p2Name}</strong></td>
+          <td>${isAdmin ? `<select data-act="court" data-mid="${m.id}">${cOpts}</select>` : (m.court ? `Корт ${m.court}` : "—")}</td>
+          <td style="white-space:nowrap;">${scoresHtml}</td>
           <td>${isAdmin
-            ? `<select style="width:68px;" data-meta-field="court" data-mc-cat="${x.cat.id}" data-mc-bucket="${x.bucket}" data-mc-gid="${gid}" data-mc-mid="${x.match.id}">${courtOpts}</select>`
-            : (x.match.court ? `Корт ${esc(x.match.court)}` : "—")}</td>
-          <td><strong>${esc(x.cat.title)}</strong><div class="muted">${esc(x.group ? x.group.name : x.match.label)}</div></td>
-          <td>${p1 ? esc(p1.name) : "Ожидается"} — ${p2 ? esc(p2.name) : "Ожидается"}</td>
-          <td>${isAdmin
-            ? `<div class="scores-wrap" style="flex-direction:column; align-items:flex-start; gap:3px;">
-                <div style="display:flex; gap:3px; align-items:center;"><span class="muted" style="font-size:0.7rem; min-width:14px;">1:</span>${renderScoreInputsHtml(x.match, x.fmt, x.cat.id, x.bucket, gid).a}</div>
-                <div style="display:flex; gap:3px; align-items:center;"><span class="muted" style="font-size:0.7rem; min-width:14px;">2:</span>${renderScoreInputsHtml(x.match, x.fmt, x.cat.id, x.bucket, gid).b}</div>
-              </div>`
-            : `<strong>${formatScoreText(x.match, x.fmt)}</strong>`}</td>
-          <td>${isAdmin
-            ? `<select style="width:auto;" data-meta-field="status" data-mc-cat="${x.cat.id}" data-mc-bucket="${x.bucket}" data-mc-gid="${gid}" data-mc-mid="${x.match.id}">
-                <option value="queued" ${x.match.status === "queued" ? "selected" : ""}>В очереди</option>
-                <option value="playing" ${x.match.status === "playing" ? "selected" : ""}>Идёт игра</option>
-                <option value="done" ${x.match.status === "done" ? "selected" : ""}>Завершён</option>
-              </select>`
-            : (x.match.status === "playing"
-              ? `<span class="badge badge-warn">Идёт игра</span>`
-              : (computeMatchResult(x.match, x.fmt).isFinished
-                ? `<span class="badge badge-ok">Завершён</span>`
-                : `<span class="badge badge-gray">В очереди</span>`))}</td>
+            ? `<select data-act="status" data-mid="${m.id}">
+                <option value="pending" ${m.status === "pending" ? "selected" : ""}>Ожидает</option>
+                <option value="playing" ${m.status === "playing" ? "selected" : ""}>Идёт игра</option>
+                <option value="done" ${m.status === "done" ? "selected" : ""}>Завершён</option>
+               </select>`
+            : stBadge}
+          </td>
         </tr>
       `;
-    }).join("") || `<tr><td colspan="5" class="muted">Матчи не найдены</td></tr>`;
+    }).join("");
 
-    bindMatchInputs(tbody);
-  }
+    panel.innerHTML = `
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <h2>Занятость кортов</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <label class="muted">Кортов:</label>
+            <select id="courtsCountSel" ${isAdmin ? "" : "disabled"}>
+              ${[1,2,3,4,5,6,7,8].map(n => `<option value="${n}" ${state.courtsCount === n ? "selected" : ""}>${n}</option>`).join("")}
+            </select>
+            <button class="btn btn-accent btn-sm admin-only" id="autoFillCourtsBtn">⚖️ Заполнить корты равномерно</button>
+          </div>
+        </div>
+        <div class="courts-grid">${courtsHtml}</div>
+      </div>
 
-  function findMatchRef(catId, bucket, gid, mid) {
-    const cat = state.categories[catId];
-    if (!cat) return null;
-    if (bucket === "group") {
-      const g = (cat.groups || []).find(x => x.id === gid);
-      return g ? (g.matches || []).find(m => m.id === mid) : null;
-    }
-    if (bucket === "playoff") {
-      return (cat.playoff || []).find(m => m.id === mid) || null;
-    }
-    if (bucket === "consolation") {
-      return (cat.consolation || []).find(m => m.id === mid) || null;
-    }
-    return null;
-  }
+      <div class="card">
+        <h2>Общее расписание (чередование по всем лигам)</h2>
+        <div class="toolbar" style="margin-bottom:12px;">
+          <select id="fCat"><option value="all">Все категории</option>${catFilterOpts}</select>
+          <select id="fCourt"><option value="all">Все корты</option>${courtFilterOpts}</select>
+          <select id="fStatus">
+            <option value="all" ${schFilterStatus === "all" ? "selected" : ""}>Любой статус</option>
+            <option value="pending" ${schFilterStatus === "pending" ? "selected" : ""}>Ожидает</option>
+            <option value="playing" ${schFilterStatus === "playing" ? "selected" : ""}>Идёт игра</option>
+            <option value="done" ${schFilterStatus === "done" ? "selected" : ""}>Завершён</option>
+          </select>
+          <input type="text" id="fSearch" placeholder="Поиск по игроку…" value="${schSearch.replace(/"/g, """)}" style="min-width:180px;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Лига / Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт</th><th>Статус</th></tr>
+            </thead>
+            <tbody>${rowsHtml || `<tr><td colspan="5" class="muted">Матчей по выбранному фильтру нет.</td></tr>`}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
 
-  function findMatchFormat(catId, bucket, gid) {
-    const cat = state.categories[catId];
-    if (!cat) return "21x3";
-    if (bucket === "group") {
-      const g = (cat.groups || []).find(x => x.id === gid);
-      return g ? g.format : "15x3";
-    }
-    return cat.playoffFormat || "21x3";
-  }
+    const ccs = document.getElementById("courtsCountSel");
+    if (ccs) ccs.onchange = () => { state.courtsCount = Number(ccs.value); saveState(); renderAll(); };
 
-  function bindQuickScoreToggles(root) {
-    root.querySelectorAll(".quick-score-checkbox").forEach(cb => {
-      cb.onchange = () => {
-        quickScoreEnabled = cb.checked;
-        document.querySelectorAll(".quick-score-checkbox").forEach(other => {
-          other.checked = quickScoreEnabled;
-        });
-        showToast(quickScoreEnabled ? "⚡ Быстрый ввод включён" : "Быстрый ввод выключен");
+    const af = document.getElementById("autoFillCourtsBtn");
+    if (af) af.onclick = () => {
+      const busyCourts = new Set(all.filter(x => x.match.status === "playing" && x.match.court > 0).map(x => x.match.court));
+      const freeCourts = [];
+      for (let c = 1; c <= state.courtsCount; c++) if (!busyCourts.has(c)) freeCourts.push(c);
+      if (!freeCourts.length) { alert("Все корты уже заняты."); return; }
+
+      const usedCats = new Set(all.filter(x => x.match.status === "playing").map(x => x.cat.id));
+      let qIdx = 0;
+      for (const c of freeCourts) {
+        // Prefer a category not currently playing
+        let pick = queue.find(q => q.match.status === "pending" && !usedCats.has(q.cat.id));
+        if (!pick) pick = queue.find(q => q.match.status === "pending");
+        if (!pick) break;
+        pick.match.court = c;
+        pick.match.status = "playing";
+        usedCats.add(pick.cat.id);
+        qIdx++;
+      }
+      saveState(); renderAll();
+    };
+
+    panel.querySelectorAll(".assign-btn").forEach(btn => {
+      btn.onclick = () => {
+        const c = Number(btn.dataset.court);
+        const sel = panel.querySelector(`.assign-sel[data-court="${c}"]`);
+        const mid = sel ? sel.value : "";
+        if (!mid) return;
+        const ref = findMatchRef(mid);
+        if (!ref) return;
+        ref.match.court = c;
+        ref.match.status = "playing";
+        saveState(); renderAll();
       };
     });
-  }
 
-  function bindMatchInputs(root) {
-    if (!isAdmin) return;
-    bindQuickScoreToggles(root);
-    root.querySelectorAll("[data-sc-mid]").forEach(inp => {
-      const commitScore = () => {
-        const { scCat, scBucket, scGid, scMid, scSet, scSide } = inp.dataset;
-        const m = findMatchRef(scCat, scBucket, scGid, scMid);
-        if (!m) return;
-        if (!Array.isArray(m.scores)) m.scores = emptyScores();
-        const idx = Number(scSet);
-        if (!m.scores[idx]) m.scores[idx] = { a: "", b: "" };
-
-        const raw = inp.value.trim();
-        const val = raw === "" ? "" : Math.max(0, parseInt(raw, 10) || 0);
-        m.scores[idx][scSide] = val;
-
-        // Быстрый ввод: если введён счёт проигравшего (< target), а у соперника пусто — ставим target
-        if (quickScoreEnabled && val !== "") {
-          const fmt = findMatchFormat(scCat, scBucket, scGid);
-          const target = getFormatTargetScore(fmt);
-          const oppSide = scSide === "a" ? "b" : "a";
-          const oppVal = m.scores[idx][oppSide];
-          if (val < target && (oppVal === "" || oppVal === null || oppVal === undefined)) {
-            m.scores[idx][oppSide] = target;
-          }
-        }
-
-        const cat = state.categories[scCat];
-        if (cat && (scBucket === "playoff" || scBucket === "consolation")) advancePlayoffFinals(cat);
-        saveState();
-        renderAll();
-      };
-      inp.onchange = commitScore;
-      inp.onkeydown = (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          inp.blur();
-        }
+    panel.querySelectorAll(".finish-court-btn").forEach(btn => {
+      btn.onclick = () => {
+        const ref = findMatchRef(btn.dataset.mid);
+        if (!ref) return;
+        ref.match.status = "done";
+        saveState(); renderAll();
       };
     });
-    root.querySelectorAll("[data-meta-field]").forEach(el => {
-      el.onchange = () => {
-        const { metaField, mcCat, mcBucket, mcGid, mcMid } = el.dataset;
-        const m = findMatchRef(mcCat, mcBucket, mcGid, mcMid);
-        if (!m) return;
-        m[metaField] = el.value;
-        saveState();
-        renderAll();
-      };
-    });
+
+    document.getElementById("fCat").onchange = (e) => { schFilterCat = e.target.value; renderTabSchedule(); };
+    document.getElementById("fCourt").onchange = (e) => { schFilterCourt = e.target.value; renderTabSchedule(); };
+    document.getElementById("fStatus").onchange = (e) => { schFilterStatus = e.target.value; renderTabSchedule(); };
+    document.getElementById("fSearch").oninput = (e) => { schSearch = e.target.value; renderTabSchedule(); };
+
+    bindMatchInputs(panel);
   }
 
   function renderAll() {
-    renderCategoryPills();
+    document.body.classList.toggle("is-admin", isAdmin);
+    document.getElementById("roleBadge").textContent = isAdmin ? "👑 Организатор" : "👀 Режим зрителя";
+    document.getElementById("roleBadge").className = "status-badge " + (isAdmin ? "admin" : "");
+    document.getElementById("loginBtn").style.display = isAdmin ? "none" : "inline-flex";
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+
+    renderCatBar();
     if (activeTab === "groups") renderTabGroups();
-    else if (activeTab === "stage") renderTabStage();
-    else if (activeTab === "playoff") renderTabPlayoff();
-    else if (activeTab === "results") renderTabResults();
+    else if (activeTab === "groupMatches") renderTabGroupMatches();
+    else if (activeTab === "playoffs") renderTabPlayoffs();
+    else if (activeTab === "standings") renderTabStandings();
     else if (activeTab === "schedule") renderTabSchedule();
   }
 
-  // === ОБРАБОТЧИКИ СОБЫТИЙ ===
+  // Global events
   document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.onclick = () => {
-      activeTab = btn.dataset.tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${activeTab}`));
-      renderAll();
-    };
+    btn.onclick = () => { activeTab = btn.dataset.tab; renderAll(); };
   });
-
-  function addGroupWithSlots(slotsCount) {
-    const cat = getCategory();
-    if (!cat) return;
-    const letter = GROUP_LETTERS[cat.groups.length] || String(cat.groups.length + 1);
-    const players = [];
-    for (let i = 1; i <= slotsCount; i++) {
-      players.push({ id: uid("p"), name: `Игрок ${i}`, club: "СШОР" });
-    }
-    const grp = { id: uid("g"), name: `Группа ${letter}`, format: "15x3", players, matches: [] };
-    rebuildGroupMatches(grp);
-    cat.groups.push(grp);
-    rebuildPlayoffStructure(cat);
-    saveState(); renderAll();
-    showToast(`Добавлена ${grp.name}`);
-  }
-
-  document.getElementById("addGrp3Btn").onclick = () => addGroupWithSlots(3);
-  document.getElementById("addGrp4Btn").onclick = () => addGroupWithSlots(4);
-  document.getElementById("addGrpEmptyBtn").onclick = () => addGroupWithSlots(0);
-
-  document.getElementById("randomDrawBtn").onclick = () => {
-    const cat = getCategory();
-    if (!cat || !cat.groups.length) return;
-    const allPlayers = [];
-    cat.groups.forEach(g => g.players.forEach(p => allPlayers.push(p)));
-    if (allPlayers.length < 2) return;
-    for (let i = allPlayers.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [allPlayers[i], allPlayers[j]] = [allPlayers[j], allPlayers[i]];
-    }
-    cat.groups.forEach(g => { g.players = []; });
-    allPlayers.forEach((p, idx) => cat.groups[idx % cat.groups.length].players.push(p));
-    cat.groups.forEach(rebuildGroupMatches);
-    rebuildPlayoffStructure(cat);
-    saveState(); renderAll();
-    showToast("Жеребьёвка выполнена!");
-  };
-
-  document.getElementById("resetCatScoresBtn").onclick = () => {
-    const cat = getCategory();
-    if (!cat) return;
-    askConfirm("Сбросить счёт?", `Все результаты матчей в категории ${cat.title} будут очищены.`, () => {
-      cat.groups.forEach(g => g.matches.forEach(m => { m.scores = emptyScores(); m.status = "queued"; }));
-      (cat.playoff || []).forEach(m => { m.scores = emptyScores(); m.status = "queued"; });
-      (cat.consolation || []).forEach(m => { m.scores = emptyScores(); m.status = "queued"; });
-      saveState(); renderAll();
-      showToast("Счёт категории сброшен.");
-    });
-  };
-
-  document.getElementById("bulkLoadBtn").onclick = () => {
-    document.getElementById("bulkTextarea").value = "";
-    document.getElementById("bulkModal").classList.add("open");
-  };
-  document.getElementById("cancelBulkBtn").onclick = () => document.getElementById("bulkModal").classList.remove("open");
-  document.getElementById("confirmBulkBtn").onclick = () => {
-    const cat = getCategory();
-    const lines = document.getElementById("bulkTextarea").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-    if (!cat || !lines.length) return;
-    const players = lines.map(line => {
-      let name = line, club = "СШОР";
-      if (line.includes(",")) {
-        const parts = line.split(",");
-        name = parts[0].trim();
-        club = expandClub(parts.slice(1).join(","));
-      } else if (line.includes("(") && line.includes(")")) {
-        const m = line.match(/^(.*?)\((.*?)\)$/);
-        if (m) { name = m[1].trim(); club = expandClub(m[2]); }
-      }
-      return { id: uid("p"), name, club };
-    });
-    cat.groups = players.length > 7
-      ? [
-          { id: uid("g"), name: "Группа A", format: "15x3", players: [], matches: [] },
-          { id: uid("g"), name: "Группа B", format: "15x3", players: [], matches: [] }
-        ]
-      : [{ id: uid("g"), name: "Группа A", format: "15x3", players: [], matches: [] }];
-    players.forEach((p, idx) => cat.groups[idx % cat.groups.length].players.push(p));
-    cat.groups.forEach(rebuildGroupMatches);
-    rebuildPlayoffStructure(cat);
-    document.getElementById("bulkModal").classList.remove("open");
-    saveState(); renderAll();
-    showToast(`Загружено участников: ${players.length}`);
-  };
-
-  document.getElementById("playoffFormatSelect").onchange = (e) => {
-    const cat = getCategory();
-    if (!cat) return;
-    cat.playoffFormat = e.target.value;
-    saveState(); renderAll();
-  };
-
-  document.getElementById("autoFillPlayoffBtn").onclick = () => {
-    const cat = getCategory();
-    if (!cat || cat.groups.length < 2) return;
-
-    if (cat.groups.length === 3) {
-      const sts = cat.groups.map(g => computeGroupStandings(g));
-      const sortStats = (a, b) =>
-        (b.wins - a.wins) ||
-        ((b.setsA - b.setsB) - (a.setsA - a.setsB)) ||
-        ((b.ptsA - b.ptsB) - (a.ptsA - a.ptsB)) ||
-        (b.ptsA - a.ptsA);
-
-      const firsts = sts.map((s, idx) => s[0] ? { ...s[0], gIdx: idx } : null).filter(Boolean).sort(sortStats);
-      const seconds = sts.map((s, idx) => s[1] ? { ...s[1], gIdx: idx } : null).filter(Boolean).sort(sortStats);
-      const others = [];
-      sts.forEach(s => {
-        for (let r = 2; r < s.length; r++) others.push(s[r]);
-      });
-
-      rebuildPlayoffStructure(cat);
-      const qf1 = cat.playoff.find(m => m.id === "PF_QF1");
-      const qf2 = cat.playoff.find(m => m.id === "PF_QF2");
-      const sf1 = cat.playoff.find(m => m.id === "PF_SF1");
-      const sf2 = cat.playoff.find(m => m.id === "PF_SF2");
-
-      if (sf1 && firsts[0]) sf1.p1 = firsts[0].id;
-      if (sf2 && firsts[1]) sf2.p1 = firsts[1].id;
-      if (qf1 && firsts[2] && seconds[2]) { qf1.p1 = firsts[2].id; qf1.p2 = seconds[2].id; }
-      if (qf2 && seconds[0] && seconds[1]) { qf2.p1 = seconds[0].id; qf2.p2 = seconds[1].id; }
-
-      const cSf1 = (cat.consolation || []).find(m => m.id === "CON_SF1");
-      const cSf2 = (cat.consolation || []).find(m => m.id === "CON_SF2");
-      const c78 = (cat.consolation || []).find(m => m.id === "CON_7_8");
-      if (cSf1 && cSf2 && others.length >= 4) {
-        cSf1.p1 = others[0].id; cSf1.p2 = others[1].id;
-        cSf2.p1 = others[2].id; cSf2.p2 = others[3].id;
-      } else if (c78 && others.length >= 2) {
-        c78.p1 = others[0].id; c78.p2 = others[1].id;
-      }
-
-      advancePlayoffFinals(cat);
-      saveState(); renderAll();
-      showToast("Плей-офф (3 группы) и утешительные заполнены!");
-      return;
-    }
-
-    const stA = computeGroupStandings(cat.groups[0]);
-    const stB = computeGroupStandings(cat.groups[1]);
-    rebuildPlayoffStructure(cat);
-    const sf1 = cat.playoff.find(m => m.id === "PF_SF1");
-    const sf2 = cat.playoff.find(m => m.id === "PF_SF2");
-    if (sf1 && stA[0] && stB[1]) { sf1.p1 = stA[0].id; sf1.p2 = stB[1].id; }
-    if (sf2 && stB[0] && stA[1]) { sf2.p1 = stB[0].id; sf2.p2 = stA[1].id; }
-    (cat.consolation || []).forEach(cm => {
-      const m = cm.id.match(/^CON_(\d+)_/);
-      if (m) {
-        const rankIdx = Math.floor((parseInt(m[1], 10) + 1) / 2) - 1;
-        if (stA[rankIdx]) cm.p1 = stA[rankIdx].id;
-        if (stB[rankIdx]) cm.p2 = stB[rankIdx].id;
-      }
-    });
-    advancePlayoffFinals(cat);
-    saveState(); renderAll();
-    showToast("Плей-офф и утешительные заполнены!");
-  };
-
-  document.getElementById("courtsCountSelect").onchange = (e) => {
-    state.courtsCount = parseInt(e.target.value, 10) || 4;
-    saveState(); renderAll();
-  };
-
-  document.getElementById("autoAssignEvenBtn").onclick = () => {
-    const all = collectAllMatches();
-    const busyCourts = new Set();
-    const playingCats = new Set();
-    all.forEach(x => {
-      if (x.match.status === "playing" && x.match.court) {
-        busyCourts.add(String(x.match.court));
-        playingCats.add(x.cat.id);
-      }
-    });
-
-    const freeCourts = [];
-    for (let c = 1; c <= state.courtsCount; c++) {
-      if (!busyCourts.has(String(c))) freeCourts.push(String(c));
-    }
-    if (!freeCourts.length) {
-      showToast("Все корты сейчас заняты.");
-      return;
-    }
-
-    const ready = all.filter(x => x.match.p1 && x.match.p2 && x.match.status === "queued");
-    if (!ready.length) {
-      showToast("В очереди нет готовых матчей.");
-      return;
-    }
-
-    let assigned = 0;
-    const usedMatchIds = new Set();
-
-    // Сначала берём категории, которые ещё не играют на кортах
-    for (const court of freeCourts) {
-      const pick = ready.find(x => !usedMatchIds.has(x.match.id) && !playingCats.has(x.cat.id))
-        || ready.find(x => !usedMatchIds.has(x.match.id));
-      if (!pick) break;
-      pick.match.court = court;
-      pick.match.status = "playing";
-      usedMatchIds.add(pick.match.id);
-      playingCats.add(pick.cat.id);
-      assigned++;
-    }
-
-    saveState();
-    renderAll();
-    showToast(`Назначено матчей на свободные корты: ${assigned}`);
-  };
-
-  ["schedFilterCat", "schedFilterCourt", "schedFilterStatus"].forEach(id => {
-    document.getElementById(id).onchange = () => renderTabSchedule();
-  });
-  document.getElementById("schedSearchPlayer").oninput = () => renderTabSchedule();
-
-  document.getElementById("exportCsvBtn").onclick = () => {
-    const lines = ["Категория;Группа;Место;Игрок;Клуб;Игры;Победы;Поражения;Геймы_за;Геймы_против;Очки_за;Очки_против;Разница"];
-    PRELOADED_CATEGORIES.forEach(meta => {
-      const cat = state.categories[meta.id];
-      if (!cat) return;
-      (cat.groups || []).forEach(g => {
-        computeGroupStandings(g).forEach((r, i) => {
-          lines.push(`${cat.title};${g.name};${i + 1};${r.name};${r.club};${r.games};${r.wins};${r.losses};${r.setsA};${r.setsB};${r.ptsA};${r.ptsB};${r.ptsA - r.ptsB}`);
-        });
-      });
-    });
-    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "christmas_tver_2026_results.csv";
-    a.click();
-    showToast("CSV выгружен!");
-  };
 
   document.getElementById("copyViewerBtn").onclick = () => {
     const url = window.location.origin + window.location.pathname;
-    const tmp = document.createElement("input");
-    tmp.value = url;
-    document.body.appendChild(tmp);
-    tmp.select();
-    document.execCommand("copy");
-    document.body.removeChild(tmp);
-    showToast("Ссылка для зрителей скопирована!");
+    navigator.clipboard.writeText(url).then(() => alert("Ссылка для зрителей скопирована:\n" + url));
   };
 
   document.getElementById("loginBtn").onclick = () => {
@@ -2097,40 +1640,37 @@
     setTimeout(() => document.getElementById("pinInput").focus(), 50);
   };
   document.getElementById("cancelLoginBtn").onclick = () => document.getElementById("loginModal").classList.remove("open");
-  document.getElementById("pinInput").onkeydown = e => { if (e.key === "Enter") document.getElementById("confirmLoginBtn").click(); };
+  document.getElementById("pinInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") document.getElementById("confirmLoginBtn").click();
+  });
   document.getElementById("confirmLoginBtn").onclick = () => {
     if (document.getElementById("pinInput").value === ADMIN_PIN) {
       isAdmin = true;
       document.getElementById("loginModal").classList.remove("open");
-      applyRoleUI();
-      showToast("Вы вошли как организатор.");
+      renderAll();
     } else {
-      document.getElementById("pinError").textContent = "Неверный PIN-код";
+      document.getElementById("pinError").textContent = "Неверный код доступа";
     }
   };
-  document.getElementById("logoutBtn").onclick = () => {
-    isAdmin = false;
-    applyRoleUI();
-    showToast("Включён режим зрителя.");
+  document.getElementById("logoutBtn").onclick = () => { isAdmin = false; renderAll(); };
+
+  document.getElementById("cancelBulkBtn").onclick = () => document.getElementById("bulkModal").classList.remove("open");
+  document.getElementById("confirmBulkBtn").onclick = () => {
+    const cat = getActiveCat();
+    const gid = document.getElementById("bulkGroupSelect").value;
+    const g = cat.groups.find(x => x.id === gid);
+    const lines = document.getElementById("bulkTextarea").value.split("\n").map(s => s.trim()).filter(Boolean);
+    if (g && lines.length) {
+      lines.forEach(name => g.players.push(makePlayer(name)));
+      syncMatchesForGroup(g);
+      saveState();
+    }
+    document.getElementById("bulkModal").classList.remove("open");
+    renderAll();
   };
 
-  document.getElementById("confirmNoBtn").onclick = () => {
-    document.getElementById("confirmModal").classList.remove("open");
-    confirmCallback = null;
-  };
-  document.getElementById("confirmYesBtn").onclick = () => {
-    document.getElementById("confirmModal").classList.remove("open");
-    if (confirmCallback) confirmCallback();
-    confirmCallback = null;
-  };
-
-  // === СТАРТ ===
-  if (new URLSearchParams(window.location.search).get("admin") === ADMIN_PIN) {
-    isAdmin = true;
-  }
-  loadState();
-  initOptionalFirebase();
-  applyRoleUI();
+  renderAll();
+  initFirebase();
 </script>
 </body>
 </html>
