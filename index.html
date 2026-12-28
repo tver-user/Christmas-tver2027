@@ -149,7 +149,7 @@
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
     .btn-danger-outline { background: #fff; border: 1px solid #fecaca; color: #dc2626; }
-    .btn-danger-outline:hover:not(:disabled) { background: #fef2f2; }
+    .btn-danger-outline:hover:not(:disabled) { background: #fef2e2; }
     .btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
     .btn-glass:hover:not(:disabled) { background: rgba(255, 255, 255, 0.26); }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
@@ -375,6 +375,7 @@
   let schFilterCourt = "all";
   let schFilterStatus = "all";
   let schSearch = "";
+  let schHideDone = false;
 
   function uid(prefix) {
     return (prefix || "id") + "_" + Math.random().toString(36).slice(2, 9);
@@ -1502,7 +1503,10 @@
             '<div class="muted"><strong>' + busyItem.cat.name + '</strong> · ' + busyItem.stage + ' (' + info.label + ')</div>' +
             '<div class="score-line"><span class="player-label">' + m.p1Name + '</span><div class="games-inputs">' + mkInputs(0) + '</div></div>' +
             '<div class="score-line"><span class="player-label">' + m.p2Name + '</span><div class="games-inputs">' + mkInputs(1) + '</div></div>' +
-            '<button class="btn btn-success btn-sm admin-only finish-court-btn" data-mid="' + m.id + '">✓ Завершить и освободить</button>' +
+            '<div class="admin-only" style="display:flex; gap:6px; flex-wrap:wrap; width:100%;">' +
+              '<button class="btn btn-success btn-sm finish-court-btn" data-mid="' + m.id + '" style="flex:1;">✓ Завершить</button>' +
+              '<button class="btn btn-danger-outline btn-sm cancel-court-btn" data-mid="' + m.id + '" title="Вернуть матч в очередь">↩ Отменить вызов</button>' +
+            '</div>' +
           '</div>';
       } else {
         const qOpts = queue.slice(0, 25).map(function (q) {
@@ -1521,6 +1525,7 @@
     }
 
     const filtered = all.filter(function (x) {
+      if (schHideDone && x.match.status === "done") return false;
       if (schFilterCat !== "all" && x.cat.id !== schFilterCat) return false;
       if (schFilterCourt !== "all" && String(x.match.court) !== schFilterCourt) return false;
       if (schFilterStatus !== "all" && x.match.status !== schFilterStatus) return false;
@@ -1606,6 +1611,9 @@
             '<option value="done"' + (schFilterStatus === "done" ? " selected" : "") + '>Завершён</option>' +
           '</select>' +
           '<input type="text" id="fSearch" placeholder="Поиск по игроку…" value="' + escapeAttr(schSearch) + '" style="min-width:180px;" />' +
+          '<label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer; padding:6px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:8px;">' +
+            '<input type="checkbox" id="fHideDone"' + (schHideDone ? " checked" : "") + ' /> Скрыть завершённые матчи' +
+          '</label>' +
         '</div>' +
         '<div class="table-wrap">' +
           '<table>' +
@@ -1691,10 +1699,25 @@
       };
     });
 
+    panel.querySelectorAll(".cancel-court-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        const ref = findMatchRef(btn.dataset.mid);
+        if (!ref) return;
+        if (!confirm("Отменить вызов на корт? Матч вернётся в очередь, а введённый счёт на этом корте будет сброшен.")) return;
+        ref.match.court = 0;
+        ref.match.status = "pending";
+        ref.match.scores = emptyScores();
+        if (ref.kind === "playoff") advancePlayoffs(ref.cat);
+        saveState();
+        renderAll();
+      };
+    });
+
     document.getElementById("fCat").onchange = function (e) { schFilterCat = e.target.value; renderTabSchedule(); };
     document.getElementById("fCourt").onchange = function (e) { schFilterCourt = e.target.value; renderTabSchedule(); };
     document.getElementById("fStatus").onchange = function (e) { schFilterStatus = e.target.value; renderTabSchedule(); };
     document.getElementById("fSearch").oninput = function (e) { schSearch = e.target.value; renderTabSchedule(); };
+    document.getElementById("fHideDone").onchange = function (e) { schHideDone = e.target.checked; renderTabSchedule(); };
 
     bindMatchInputs(panel);
   }
