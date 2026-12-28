@@ -609,11 +609,12 @@
   }
 
   function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    return String(str || "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """)
+      .replace(/'/g, "'");
   }
 
   function getFormatInfo(fmt) {
@@ -2219,7 +2220,7 @@
           '</select>'
         : stBadge;
 
-      let queueCourtOpts = "";
+      let queueCourtOpts = '<option value="">—</option>';
       for (let c = 1; c <= state.courtsCount; c++) queueCourtOpts += '<option value="' + c + '">К' + c + '</option>';
 
       const queueAction = (isAdminRole() && m.status === "pending")
@@ -2351,7 +2352,12 @@
       btn.onclick = function () {
         const mid = btn.dataset.mid;
         const sel = panel.querySelector('.row-q-court[data-mid="' + mid + '"]');
-        if (sel) enqueueMatchToCourt(mid, Number(sel.value));
+        const courtNum = sel ? Number(sel.value) : 0;
+        if (!courtNum) {
+          alert("Выберите корт в списке рядом с кнопкой «📌».");
+          return;
+        }
+        enqueueMatchToCourt(mid, courtNum);
       };
     });
 
