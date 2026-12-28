@@ -226,18 +226,23 @@
     .pos-2 { background: #f0fdf4 !important; }
     .pos-3 { background: #fff7ed !important; }
 
-    .schedule-table { font-size: 0.79rem; }
-    .schedule-table th, .schedule-table td { padding: 7px 8px; vertical-align: middle; }
+    /* Оптимизированное общее расписание (чтобы влезали все колонки до «Действия») */
+    .schedule-table { font-size: 0.76rem; table-layout: auto; }
+    .schedule-table th, .schedule-table td { padding: 6px 6px; vertical-align: middle; }
+    .schedule-table th { font-size: 0.69rem; }
     .schedule-pair {
       white-space: nowrap;
       font-weight: 600;
-      font-size: 0.79rem;
+      font-size: 0.76rem;
       color: var(--text);
+      max-width: 295px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .schedule-pair .vs-sep {
       color: var(--muted);
       font-weight: 500;
-      margin: 0 5px;
+      margin: 0 3px;
     }
     .schedule-pair.pair-playing {
       background: #fef3c7 !important;
@@ -251,10 +256,10 @@
     }
     .pair-state-badge {
       display: inline-block;
-      margin-left: 6px;
-      padding: 1px 6px;
+      margin-left: 5px;
+      padding: 1px 5px;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
       vertical-align: middle;
     }
@@ -268,47 +273,47 @@
     }
     .schedule-stage {
       white-space: nowrap;
-      font-size: 0.77rem;
+      font-size: 0.73rem;
       color: #334155;
       font-weight: 500;
     }
     .schedule-table select {
-      padding: 4px 6px;
-      font-size: 0.76rem;
+      padding: 3px 4px;
+      font-size: 0.73rem;
     }
 
     .sets-row {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 3px;
       flex-wrap: nowrap;
     }
     .set-box {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px 4px;
+      border-radius: 6px;
+      padding: 1px 3px;
     }
     .set-box .set-colon {
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       line-height: 1;
       user-select: none;
     }
     .set-input {
-      width: 31px !important;
-      height: 24px;
-      padding: 0 2px !important;
+      width: 26px !important;
+      height: 22px;
+      padding: 0 1px !important;
       border: none !important;
       background: transparent !important;
       box-shadow: none !important;
       text-align: center;
       font-weight: 700;
-      font-size: 0.78rem !important;
+      font-size: 0.74rem !important;
       border-radius: 4px !important;
       -moz-appearance: textfield;
     }
@@ -662,11 +667,12 @@
   }
 
   function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    return String(str || "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """)
+      .replace(/'/g, "'");
   }
 
   function getFormatInfo(fmt) {
@@ -2251,7 +2257,7 @@
       const info = getFormatInfo(x.format);
       let cOpts = '<option value="0">—</option>';
       for (let c = 1; c <= state.courtsCount; c++) {
-        cOpts += '<option value="' + c + '"' + (m.court === c ? " selected" : "") + '>Корт ' + c + '</option>';
+        cOpts += '<option value="' + c + '"' + (m.court === c ? " selected" : "") + '>К' + c + '</option>';
       }
 
       let setsHtml = '<div class="sets-row">';
@@ -2267,16 +2273,16 @@
       setsHtml += '</div>';
 
       const stBadge = m.status === "done"
-        ? '<span class="status-pill st-done">Завершён</span>'
+        ? '<span class="status-pill st-done">Готово</span>'
         : (m.status === "playing"
-          ? '<span class="status-pill st-playing">Идёт игра</span>'
-          : '<span class="status-pill st-pending">Ожидает</span>');
+          ? '<span class="status-pill st-playing">Игра</span>'
+          : '<span class="status-pill st-pending">Ждёт</span>');
 
       const stCell = isAdminRole()
         ? '<select data-act="status" data-mid="' + m.id + '">' +
-            '<option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ожидает</option>' +
-            '<option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Идёт игра</option>' +
-            '<option value="done"' + (m.status === "done" ? " selected" : "") + '>Завершён</option>' +
+            '<option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ждёт</option>' +
+            '<option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Игра</option>' +
+            '<option value="done"' + (m.status === "done" ? " selected" : "") + '>Готово</option>' +
           '</select>'
         : stBadge;
 
@@ -2284,9 +2290,9 @@
       for (let c = 1; c <= state.courtsCount; c++) queueCourtOpts += '<option value="' + c + '">К' + c + '</option>';
 
       const queueAction = (isAdminRole() && m.status === "pending")
-        ? '<span class="admin-only" style="gap:3px; align-items:center;">' +
-            '<select class="row-q-court" data-mid="' + m.id + '" style="padding:3px 4px; font-size:0.74rem;">' + queueCourtOpts + '</select>' +
-            '<button class="btn btn-outline btn-sm row-q-btn" data-mid="' + m.id + '" title="Поставить в очередь корта">📌</button>' +
+        ? '<span class="admin-only" style="gap:2px; align-items:center;">' +
+            '<select class="row-q-court" data-mid="' + m.id + '" style="padding:2px 3px; font-size:0.71rem;">' + queueCourtOpts + '</select>' +
+            '<button class="btn btn-outline btn-sm row-q-btn" data-mid="' + m.id + '" title="Поставить в очередь корта" style="padding:2px 5px;">📌</button>' +
           '</span>'
         : "";
 
@@ -2295,22 +2301,24 @@
       let stateBadge = "";
       if (m.status === "playing") {
         pairCls += " pair-playing";
-        stateBadge = '<span class="pair-state-badge">ИГРАЮТ' + (m.court ? " · К" + m.court : "") + '</span>';
+        stateBadge = '<span class="pair-state-badge" title="Идёт игра">К' + (m.court || "?") + '</span>';
       } else if (m.status === "pending" && qInfo) {
         pairCls += " pair-queued";
-        stateBadge = '<span class="pair-state-badge">ОЧЕРЕДЬ · К' + qInfo.court + ' #' + qInfo.pos + '</span>';
+        stateBadge = '<span class="pair-state-badge" title="В очереди на корт">К' + qInfo.court + '#' + qInfo.pos + '</span>';
       }
+
+      const fullPairTitle = formatPlayerDisplay(m.p1Name, false) + " — " + formatPlayerDisplay(m.p2Name, false);
 
       return '<tr>' +
         '<td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td>' +
         '<td class="schedule-stage">' + x.stage + '</td>' +
-        '<td class="' + pairCls + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td>' +
-        '<td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "Корт " + m.court : "—")) + '</td>' +
+        '<td class="' + pairCls + '" title="' + escapeAttr(fullPairTitle) + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td>' +
+        '<td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td>' +
         '<td style="white-space:nowrap;">' + setsHtml + '</td>' +
         '<td style="white-space:nowrap;">' + stCell + '</td>' +
-        '<td style="white-space:nowrap; display:flex; gap:4px; align-items:center;">' +
+        '<td style="white-space:nowrap; display:flex; gap:3px; align-items:center;">' +
           queueAction +
-          '<button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" title="Печать протокола">🖨</button>' +
+          '<button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" title="Печать протокола" style="padding:2px 6px;">🖨</button>' +
         '</td>' +
       '</tr>';
     }).join("");
@@ -2353,7 +2361,7 @@
         '</div>' +
         '<div class="table-wrap">' +
           '<table class="schedule-table">' +
-            '<thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт по партиям</th><th>Статус</th><th>Действия</th></tr></thead>' +
+            '<thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт</th><th>Статус</th><th>Действия</th></tr></thead>' +
             '<tbody>' + (rowsHtml || '<tr><td colspan="7" class="muted">Матчей по выбранному фильтру нет.</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
