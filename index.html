@@ -296,8 +296,8 @@
   <button class="tab-btn active" data-tab="groups">1. Участники и группы</button>
   <button class="tab-btn" data-tab="groupMatches">2. Групповой этап</button>
   <button class="tab-btn" data-tab="playoffs">3. Плей-офф и утешительные</button>
-  <button class="tab-btn" data-tab="standings">4. Итоги</button>
-  <button class="tab-btn" data-tab="schedule">5. Расписание и корты</button>
+  <button class="tab-btn" data-tab="schedule">4. Расписание и корты</button>
+  <button class="tab-btn" data-tab="standings">5. Итоги</button>
 </div>
 
 <div class="cat-bar" id="catBar"></div>
@@ -305,8 +305,8 @@
 <section id="panel-groups" class="panel active"></section>
 <section id="panel-groupMatches" class="panel"></section>
 <section id="panel-playoffs" class="panel"></section>
-<section id="panel-standings" class="panel"></section>
 <section id="panel-schedule" class="panel"></section>
+<section id="panel-standings" class="panel"></section>
 
 <div class="modal-bg" id="loginModal">
   <div class="modal">
@@ -1759,8 +1759,8 @@
     if (activeTab === "groups") renderTabGroups();
     else if (activeTab === "groupMatches") renderTabGroupMatches();
     else if (activeTab === "playoffs") renderTabPlayoffs();
-    else if (activeTab === "standings") renderTabStandings();
     else if (activeTab === "schedule") renderTabSchedule();
+    else if (activeTab === "standings") renderTabStandings();
   }
 
   document.querySelectorAll(".tab-btn").forEach(function (btn) {
