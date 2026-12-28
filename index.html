@@ -308,15 +308,25 @@
     .match-ctrl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 4px; border-top: 1px dashed var(--border); }
     .match-ctrl select { padding: 4px 6px; font-size: 0.76rem; }
 
-    .courts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 14px; margin-top: 12px; }
+    /* Фиксированная строка с кортами при прокрутке расписания */
+    .courts-sticky-card {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.32), 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .courts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
     .court-card {
-      border-radius: 14px; padding: 14px; border: 2px solid var(--border);
-      background: #fff; display: flex; flex-direction: column; gap: 8px;
+      border-radius: 12px; padding: 10px 12px; border: 2px solid var(--border);
+      background: #fff; display: flex; flex-direction: column; gap: 6px;
     }
     .court-card.free { border-color: #86efac; background: #f0fdf4; }
     .court-card.busy { border-color: #fbbf24; background: #fffbeb; }
     .court-top { display: flex; justify-content: space-between; align-items: center; }
-    .court-num { font-size: 1rem; font-weight: 800; }
+    .court-num { font-size: 0.92rem; font-weight: 800; }
 
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
@@ -339,6 +349,8 @@
       header h1 { font-size: 1.05rem; }
       .tabs { border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; }
       .tab-btn { min-width: 0; font-size: 0.78rem; padding: 8px 6px; white-space: normal; }
+      .courts-sticky-card { top: 6px; padding: 12px; }
+      .courts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     }
   </style>
 </head>
@@ -1683,7 +1695,7 @@
     }).join("");
 
     panel.innerHTML = '' +
-      '<div class="card">' +
+      '<div class="card courts-sticky-card">' +
         '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">' +
           '<h2>Занятость кортов</h2>' +
           '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
