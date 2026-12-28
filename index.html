@@ -409,6 +409,12 @@
       .btn-sm { padding: 6px 8px; font-size: 0.75rem; }
       .sb-grid { grid-template-columns: 1fr; }
     }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; max-width: none !important; }
+      header, .tabs, .cat-bar, .modal-bg, .toolbar, .admin-only { display: none !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; }
+    }
   </style>
 </head>
 <body>
@@ -473,8 +479,7 @@
   <div class="modal">
     <h3>📋 Загрузить списком</h3>
     <p class="muted" style="margin-bottom:8px;">По одному участнику на строку (например: Иванов Иван (СШОР)):</p>
-    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)
-Петров Пётр (Клуб "Булат")"></textarea>
+    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)&#10;Петров Пётр (Клуб &quot;Булат&quot;)"></textarea>
     <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
       <label class="muted">Добавить в группу:</label>
       <select id="bulkGroupSelect" style="flex:1;"></select>
@@ -552,6 +557,14 @@
   function formatPlayerDisplay(name, showClub) {
     if (showClub) return String(name || "").trim();
     return stripClub(name);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function getFormatInfo(fmt) {
@@ -1201,6 +1214,77 @@
     return null;
   }
 
+  function printMatchProtocol(matchId) {
+    const ref = findMatchRef(matchId);
+    if (!ref) return;
+    const m = ref.match;
+    const info = getFormatInfo(ref.format);
+    const res = matchWinner(m, ref.format);
+    const statusText = m.status === "done" ? "Завершён" : (m.status === "playing" ? "Идёт игра" : "Ожидает");
+    const courtText = m.court ? ("Корт " + m.court) : "Не назначен";
+    const nowText = new Date().toLocaleString("ru-RU");
+
+    let headerCols = "<th>Участник / Команда</th>";
+    for (let g = 0; g < info.games; g++) {
+      headerCols += "<th>Партия " + (g + 1) + "</th>";
+    }
+    headerCols += "<th>Геймы</th><th>Итог</th>";
+
+    function rowCells(name, side, isWinner) {
+      let tds = "<td><strong>" + escapeHtml(formatPlayerDisplay(name, true)) + "</strong></td>";
+      for (let g = 0; g < info.games; g++) {
+        const v = m.scores[g][side];
+        tds += "<td>" + (v === "" ? "—" : escapeHtml(v)) + "</td>";
+      }
+      const gw = side === 0 ? res.w1 : res.w2;
+      tds += "<td><strong>" + gw + "</strong></td>";
+      tds += "<td>" + (res.finished ? (isWinner ? "Победа" : "Поражение") : "—") + "</td>";
+      return "<tr>" + tds + "</tr>";
+    }
+
+    const html = '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" />' +
+      '<title>Протокол матча — ' + escapeHtml(ref.cat.name) + '</title>' +
+      '<style>' +
+      'body{font-family:Inter,Arial,sans-serif;color:#0f172a;padding:28px;max-width:820px;margin:0 auto;}' +
+      'h1{font-size:18px;margin-bottom:4px;}' +
+      '.meta{color:#475569;font-size:13px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:14px;}' +
+      'table{width:100%;border-collapse:collapse;margin-bottom:22px;}' +
+      'th,td{border:1px solid #334155;padding:9px 10px;text-align:left;font-size:13px;}' +
+      'th{background:#f1f5f9;}' +
+      '.signs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;font-size:13px;}' +
+      '.line{border-bottom:1px solid #0f172a;height:26px;margin-bottom:6px;}' +
+      '@media print{body{padding:10px;}}' +
+      '</style></head><body>' +
+      '<h1>ПРОТОКОЛ МАТЧА — X ПЕРВЕНСТВО ТВ.ОБЛ. «РОЖДЕСТВО в Твери»</h1>' +
+      '<div class="meta">' +
+        '<span><strong>Категория:</strong> ' + escapeHtml(ref.cat.name) + '</span>' +
+        '<span><strong>Стадия:</strong> ' + escapeHtml(ref.label) + '</span>' +
+        '<span><strong>Формат:</strong> ' + escapeHtml(info.label) + '</span>' +
+        '<span><strong>Площадка:</strong> ' + escapeHtml(courtText) + '</span>' +
+        '<span><strong>Статус:</strong> ' + escapeHtml(statusText) + '</span>' +
+        '<span><strong>Дата печати:</strong> ' + escapeHtml(nowText) + '</span>' +
+      '</div>' +
+      '<table><thead><tr>' + headerCols + '</tr></thead><tbody>' +
+        rowCells(m.p1Name, 0, res.winner === 1) +
+        rowCells(m.p2Name, 1, res.winner === 2) +
+      '</tbody></table>' +
+      '<div class="signs">' +
+        '<div><div class="line"></div><div>Главный судья / Судья на корте</div></div>' +
+        '<div><div class="line"></div><div>Подписи участников / Капитанов</div></div>' +
+      '</div>' +
+      '<script>window.onload=function(){window.print();};<\/script>' +
+      '</body></html>';
+
+    const win = window.open("", "_blank", "width=860,height=640");
+    if (!win) {
+      alert("Разрешите всплывающие окна в браузере, чтобы открыть протокол для печати.");
+      return;
+    }
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+
   function getInterleavedAllMatches() {
     const buckets = state.categories.map(function (cat) {
       const list = [];
@@ -1315,7 +1399,10 @@
           '<h3>🏸 Корт ' + scoreboardCourt + ' — Онлайн-табло</h3>' +
           '<div class="muted" style="color:#94a3b8;">' + busy.cat.name + ' · ' + busy.stage + ' · Формат ' + info.label + ' (до ' + info.target + ')</div>' +
         '</div>' +
-        '<button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button>' +
+        '<div style="display:flex; gap:6px;">' +
+          '<button class="btn btn-glass btn-sm" id="sbPrintBtn">🖨 Протокол</button>' +
+          '<button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button>' +
+        '</div>' +
       '</div>' +
       '<div class="sb-games-bar">' + gameTabs + '</div>' +
       '<div class="sb-grid">' +
@@ -1344,6 +1431,7 @@
         '</div>' +
       '</div>';
 
+    document.getElementById("sbPrintBtn").onclick = function () { printMatchProtocol(m.id); };
     document.getElementById("sbCloseBtn").onclick = closeScoreboard;
     box.querySelectorAll(".sb-game-btn").forEach(function (btn) {
       btn.onclick = function () {
@@ -1423,7 +1511,10 @@
       '<div class="match-card ' + stClass + '">' +
         '<div class="match-meta">' +
           '<span class="match-tag">' + ref.label + ' · ' + info.label + '</span>' +
-          stBadge +
+          '<div style="display:flex; gap:6px; align-items:center;">' +
+            '<button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" title="Печать протокола матча">🖨 Протокол</button>' +
+            stBadge +
+          '</div>' +
         '</div>' +
         '<div class="score-line ' + (res.winner === 1 ? "winner" : "") + '">' +
           '<span class="player-label">' + formatPlayerDisplay(m.p1Name, false) + '</span>' +
@@ -1445,6 +1536,12 @@
   }
 
   function bindMatchInputs(root) {
+    root.querySelectorAll(".print-match-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        printMatchProtocol(btn.dataset.mid);
+      };
+    });
+
     root.querySelectorAll(".g-input, .set-input").forEach(function (inp) {
       inp.addEventListener("change", function (e) {
         updateScoreValue(inp.dataset.mid, Number(inp.dataset.gi), Number(inp.dataset.side), e.target.value);
@@ -1985,6 +2082,7 @@
         '<td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "Корт " + m.court : "—")) + '</td>' +
         '<td style="white-space:nowrap;">' + setsHtml + '</td>' +
         '<td style="white-space:nowrap;">' + stCell + '</td>' +
+        '<td style="white-space:nowrap;"><button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" title="Печать протокола">🖨</button></td>' +
       '</tr>';
     }).join("");
 
@@ -2022,8 +2120,8 @@
         '</div>' +
         '<div class="table-wrap">' +
           '<table class="schedule-table">' +
-            '<thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт по партиям</th><th>Статус</th></tr></thead>' +
-            '<tbody>' + (rowsHtml || '<tr><td colspan="6" class="muted">Матчей по выбранному фильтру нет.</td></tr>') + '</tbody>' +
+            '<thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт по партиям</th><th>Статус</th><th>Протокол</th></tr></thead>' +
+            '<tbody>' + (rowsHtml || '<tr><td colspan="7" class="muted">Матчей по выбранному фильтру нет.</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
       '</div>';
@@ -2144,7 +2242,6 @@
       roleBadge.textContent = "👑 Организатор";
       roleBadge.className = "status-badge admin";
     } else if (isRefereeRole()) {
-      roleBadge.textContent = "Whistle Помощник судьи".replace("Whistle ", " whistles ".replace(" whistles ", " whistles ").replace(" whistles ", " whistles ").replace(" whistles ", "  whistles ").replace(" whistles ", " whistles "));
       roleBadge.textContent = "📣 Помощник судьи";
       roleBadge.className = "status-badge referee";
     } else {
