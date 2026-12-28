@@ -351,6 +351,53 @@
     .court-assign-box { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
     .court-assign-box select { width: 100%; max-width: 100%; font-size: 0.78rem; }
 
+    .court-queue-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .court-queue-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .court-queue-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 0.74rem;
+    }
+    .court-queue-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .queue-add-row {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+    }
+    .queue-add-row select {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.74rem;
+      padding: 4px 6px;
+    }
+
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
       backdrop-filter: blur(4px); display: none; align-items: center;
@@ -392,7 +439,8 @@
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
     body.is-admin .court-actions.admin-only,
-    body.is-admin .court-assign-box.admin-only { display: flex !important; }
+    body.is-admin .court-assign-box.admin-only,
+    body.is-admin .court-queue-box.admin-only { display: flex !important; }
 
     @media (max-width: 640px) {
       body { padding: 12px 10px 40px; }
@@ -479,7 +527,8 @@
   <div class="modal">
     <h3>📋 Загрузить списком</h3>
     <p class="muted" style="margin-bottom:8px;">По одному участнику на строку (например: Иванов Иван (СШОР)):</p>
-    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)&#10;Петров Пётр (Клуб &quot;Булат&quot;)"></textarea>
+    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)
+Петров Пётр (Клуб "Булат")"></textarea>
     <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
       <label class="muted">Добавить в группу:</label>
       <select id="bulkGroupSelect" style="flex:1;"></select>
@@ -561,10 +610,10 @@
 
   function escapeHtml(str) {
     return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
   }
 
   function getFormatInfo(fmt) {
@@ -766,12 +815,17 @@
         playoffs: []
       }
     ];
-    return { courtsCount: 4, categories: categories };
+    return { courtsCount: 4, courtQueues: {}, categories: categories };
   }
 
   function normalizeState(st) {
     if (!st || typeof st !== "object") return buildInitialState();
     if (!st.courtsCount || st.courtsCount < 1) st.courtsCount = 4;
+    if (!st.courtQueues || typeof st.courtQueues !== "object") st.courtQueues = {};
+    for (let c = 1; c <= st.courtsCount; c++) {
+      const key = String(c);
+      if (!Array.isArray(st.courtQueues[key])) st.courtQueues[key] = [];
+    }
     if (!Array.isArray(st.categories)) st.categories = [];
     st.categories.forEach(function (cat) {
       if (!cat.playoffFormat) cat.playoffFormat = "15x3";
@@ -818,6 +872,31 @@
   }
 
   let state = loadLocal();
+
+  function getCourtQueueIds(courtNum) {
+    const key = String(courtNum);
+    if (!Array.isArray(state.courtQueues[key])) state.courtQueues[key] = [];
+    return state.courtQueues[key];
+  }
+
+  function removeMatchFromAllQueues(matchId) {
+    Object.keys(state.courtQueues).forEach(function (k) {
+      if (Array.isArray(state.courtQueues[k])) {
+        state.courtQueues[k] = state.courtQueues[k].filter(function (id) { return id !== matchId; });
+      }
+    });
+  }
+
+  function enqueueMatchToCourt(matchId, courtNum) {
+    if (!isAdminRole() || !matchId || !courtNum) return;
+    const ref = findMatchRef(matchId);
+    if (!ref || ref.match.status === "done") return;
+    removeMatchFromAllQueues(matchId);
+    const q = getCourtQueueIds(courtNum);
+    q.push(matchId);
+    saveState();
+    renderAll();
+  }
 
   function saveState() {
     saveLocalOnly(state);
@@ -875,8 +954,10 @@
 
   function resetAllTournamentResults() {
     if (!isAdminRole()) return;
-    if (!confirm("Сбросить ВСЕ результаты, корты и статусы матчей во всех категориях турнира?")) return;
+    if (!confirm("Сбросить ВСЕ результаты, корты, очереди и статусы матчей во всех категориях турнира?")) return;
     if (!confirm("Подтвердите ещё раз: действие нельзя отменить. Обнулить весь турнир?")) return;
+    state.courtQueues = {};
+    for (let c = 1; c <= state.courtsCount; c++) state.courtQueues[String(c)] = [];
     state.categories.forEach(function (cat) {
       cat.groups.forEach(function (g) {
         g.matches.forEach(function (m) {
@@ -1337,6 +1418,7 @@
     const res = matchWinner(ref.match, ref.format);
     if (res.finished) {
       ref.match.status = "done";
+      removeMatchFromAllQueues(matchId);
     } else if (ref.match.status === "done") {
       ref.match.status = ref.match.court > 0 ? "playing" : "pending";
     }
@@ -1475,6 +1557,7 @@
     document.getElementById("sbFinishBtn").onclick = function () {
       if (!canScore()) return;
       m.status = "done";
+      removeMatchFromAllQueues(m.id);
       if (busy.kind === "playoff") advancePlayoffs(busy.cat);
       saveState();
       closeScoreboard();
@@ -1558,8 +1641,12 @@
         if (!ref) return;
         const c = Number(sel.value);
         ref.match.court = c;
-        if (c > 0 && ref.match.status === "pending") ref.match.status = "playing";
-        if (c === 0 && ref.match.status === "playing") ref.match.status = "pending";
+        if (c > 0) {
+          removeMatchFromAllQueues(ref.match.id);
+          if (ref.match.status === "pending") ref.match.status = "playing";
+        } else if (ref.match.status === "playing") {
+          ref.match.status = "pending";
+        }
         saveState();
         renderAll();
       };
@@ -1571,6 +1658,9 @@
         const ref = findMatchRef(sel.dataset.mid);
         if (!ref) return;
         ref.match.status = sel.value;
+        if (sel.value === "done" || sel.value === "playing") {
+          removeMatchFromAllQueues(ref.match.id);
+        }
         saveState();
         renderAll();
       };
@@ -1713,9 +1803,19 @@
     if (rs) rs.onclick = function () {
       if (!confirm("Сбросить все очки и расписание в категории " + cat.name + "?")) return;
       cat.groups.forEach(function (g) {
-        g.matches.forEach(function (m) { m.scores = emptyScores(); m.court = 0; m.status = "pending"; });
+        g.matches.forEach(function (m) {
+          removeMatchFromAllQueues(m.id);
+          m.scores = emptyScores();
+          m.court = 0;
+          m.status = "pending";
+        });
       });
-      cat.playoffs.forEach(function (m) { m.scores = emptyScores(); m.court = 0; m.status = "pending"; });
+      cat.playoffs.forEach(function (m) {
+        removeMatchFromAllQueues(m.id);
+        m.scores = emptyScores();
+        m.court = 0;
+        m.status = "pending";
+      });
       saveState();
       renderAll();
     };
@@ -1730,6 +1830,8 @@
     panel.querySelectorAll(".del-group-btn").forEach(function (btn) {
       btn.onclick = function () {
         if (!confirm("Удалить эту группу вместе с её участниками и матчами?")) return;
+        const g = cat.groups.find(function (x) { return x.id === btn.dataset.gid; });
+        if (g) g.matches.forEach(function (m) { removeMatchFromAllQueues(m.id); });
         cat.groups = cat.groups.filter(function (x) { return x.id !== btn.dataset.gid; });
         saveState();
         renderAll();
@@ -1978,6 +2080,44 @@
     const all = getInterleavedAllMatches();
     const queue = all.filter(function (x) { return x.match.status === "pending" && x.match.p1Id && x.match.p2Id; });
 
+    function buildQueueBoxHTML(courtNum) {
+      const rawIds = getCourtQueueIds(courtNum);
+      const validIds = rawIds.filter(function (id) {
+        const r = findMatchRef(id);
+        return r && r.match.status === "pending";
+      });
+      if (validIds.length !== rawIds.length) state.courtQueues[String(courtNum)] = validIds;
+
+      const itemsHtml = validIds.length
+        ? validIds.map(function (id, idx) {
+            const r = findMatchRef(id);
+            const label = r.cat.name + ": " + formatPlayerDisplay(r.match.p1Name, false) + " — " + formatPlayerDisplay(r.match.p2Name, false);
+            return '' +
+              '<div class="court-queue-item">' +
+                '<span class="court-queue-label" title="' + escapeAttr(label) + '">' + (idx + 1) + '. ' + escapeHtml(label) + '</span>' +
+                '<button class="btn btn-outline btn-sm q-up-btn" data-court="' + courtNum + '" data-idx="' + idx + '" title="Выше"' + (idx === 0 ? " disabled" : "") + '>▲</button>' +
+                '<button class="btn btn-outline btn-sm q-down-btn" data-court="' + courtNum + '" data-idx="' + idx + '" title="Ниже"' + (idx === validIds.length - 1 ? " disabled" : "") + '>▼</button>' +
+                '<button class="btn btn-primary btn-sm q-start-btn" data-court="' + courtNum + '" data-mid="' + id + '" title="Запустить на корт">▶</button>' +
+                '<button class="btn btn-danger-outline btn-sm q-del-btn" data-court="' + courtNum + '" data-idx="' + idx + '" title="Убрать из очереди">✕</button>' +
+              '</div>';
+          }).join("")
+        : '<div class="muted" style="font-size:0.74rem;">Очередь корта пуста</div>';
+
+      const availOpts = queue.filter(function (q) { return !validIds.includes(q.match.id); }).slice(0, 40).map(function (q) {
+        return '<option value="' + q.match.id + '">' + q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name, false) + ' — ' + formatPlayerDisplay(q.match.p2Name, false) + '</option>';
+      }).join("");
+
+      return '' +
+        '<div class="court-queue-box admin-only">' +
+          '<div class="court-queue-title"><span>📌 Очередь корта ' + courtNum + '</span><span>' + validIds.length + '</span></div>' +
+          itemsHtml +
+          '<div class="queue-add-row">' +
+            '<select class="q-add-sel" data-court="' + courtNum + '"><option value="">— Выбрать игру в очередь —</option>' + availOpts + '</select>' +
+            '<button class="btn btn-outline btn-sm q-add-btn" data-court="' + courtNum + '">+ В очередь</button>' +
+          '</div>' +
+        '</div>';
+    }
+
     let courtsHtml = "";
     for (let c = 1; c <= state.courtsCount; c++) {
       const busyItem = all.find(function (x) { return x.match.status === "playing" && x.match.court === c; });
@@ -2003,19 +2143,23 @@
               '<button class="btn btn-success btn-sm finish-court-btn" data-mid="' + m.id + '">✓ Завершить</button>' +
               '<button class="btn btn-danger-outline btn-sm cancel-court-btn" data-mid="' + m.id + '" title="Вернуть матч в очередь">↩ Отменить вызов</button>' +
             '</div>' +
+            buildQueueBoxHTML(c) +
           '</div>';
       } else {
+        const qIds = getCourtQueueIds(c);
+        const firstQueued = qIds.map(findMatchRef).find(function (r) { return r && r.match.status === "pending"; });
         const qOpts = queue.slice(0, 25).map(function (q) {
           return '<option value="' + q.match.id + '">' + q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name, false) + ' — ' + formatPlayerDisplay(q.match.p2Name, false) + '</option>';
         }).join("");
         courtsHtml += '' +
           '<div class="court-card free">' +
             '<div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-done">Свободен</span></div>' +
-            '<div class="muted">Ожидает назначения матча</div>' +
+            '<div class="muted">' + (firstQueued ? ('Следующий в очереди: <strong>' + escapeHtml(formatPlayerDisplay(firstQueued.match.p1Name, false) + ' — ' + formatPlayerDisplay(firstQueued.match.p2Name, false)) + '</strong>') : 'Ожидает назначения матча') + '</div>' +
             '<div class="court-assign-box admin-only">' +
-              '<select class="assign-sel" data-court="' + c + '"><option value="">— Авто (следующий из очереди) —</option>' + qOpts + '</select>' +
+              '<select class="assign-sel" data-court="' + c + '"><option value="">— Авто (очередь корта / общий) —</option>' + qOpts + '</select>' +
               '<button class="btn btn-primary btn-sm assign-btn" data-court="' + c + '">▶ Назначить на корт</button>' +
             '</div>' +
+            buildQueueBoxHTML(c) +
           '</div>';
       }
     }
@@ -2075,6 +2219,16 @@
           '</select>'
         : stBadge;
 
+      let queueCourtOpts = "";
+      for (let c = 1; c <= state.courtsCount; c++) queueCourtOpts += '<option value="' + c + '">К' + c + '</option>';
+
+      const queueAction = (isAdminRole() && m.status === "pending")
+        ? '<span class="admin-only" style="gap:3px; align-items:center;">' +
+            '<select class="row-q-court" data-mid="' + m.id + '" style="padding:3px 4px; font-size:0.74rem;">' + queueCourtOpts + '</select>' +
+            '<button class="btn btn-outline btn-sm row-q-btn" data-mid="' + m.id + '" title="Поставить в очередь корта">📌</button>' +
+          '</span>'
+        : "";
+
       return '<tr>' +
         '<td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td>' +
         '<td class="schedule-stage">' + x.stage + '</td>' +
@@ -2082,7 +2236,10 @@
         '<td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "Корт " + m.court : "—")) + '</td>' +
         '<td style="white-space:nowrap;">' + setsHtml + '</td>' +
         '<td style="white-space:nowrap;">' + stCell + '</td>' +
-        '<td style="white-space:nowrap;"><button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" title="Печать протокола">🖨</button></td>' +
+        '<td style="white-space:nowrap; display:flex; gap:4px; align-items:center;">' +
+          queueAction +
+          '<button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" title="Печать протокола">🖨</button>' +
+        '</td>' +
       '</tr>';
     }).join("");
 
@@ -2093,7 +2250,7 @@
     panel.innerHTML = '' +
       '<div class="card courts-card">' +
         '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">' +
-          '<h2>Занятость кортов</h2>' +
+          '<h2>Занятость кортов и очереди</h2>' +
           '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
             '<label class="muted">Кортов:</label>' +
             '<select id="courtsCountSel"' + (isAdminRole() ? "" : " disabled") + '>' + courtCounts + '</select>' +
@@ -2120,7 +2277,7 @@
         '</div>' +
         '<div class="table-wrap">' +
           '<table class="schedule-table">' +
-            '<thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт по партиям</th><th>Статус</th><th>Протокол</th></tr></thead>' +
+            '<thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт по партиям</th><th>Статус</th><th>Действия</th></tr></thead>' +
             '<tbody>' + (rowsHtml || '<tr><td colspan="7" class="muted">Матчей по выбранному фильтру нет.</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
@@ -2129,14 +2286,77 @@
     if (canScore()) {
       panel.querySelectorAll(".court-card.busy.clickable").forEach(function (card) {
         card.addEventListener("click", function (e) {
-          if (e.target.closest("input, select, button")) return;
+          if (e.target.closest("input, select, button, .court-queue-box")) return;
           openScoreboard(Number(card.dataset.court));
         });
       });
     }
 
+    panel.querySelectorAll(".q-add-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        const c = Number(btn.dataset.court);
+        const sel = panel.querySelector('.q-add-sel[data-court="' + c + '"]');
+        if (sel && sel.value) enqueueMatchToCourt(sel.value, c);
+      };
+    });
+
+    panel.querySelectorAll(".q-up-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        const q = getCourtQueueIds(Number(btn.dataset.court));
+        const idx = Number(btn.dataset.idx);
+        if (idx > 0) {
+          const tmp = q[idx - 1]; q[idx - 1] = q[idx]; q[idx] = tmp;
+          saveState(); renderAll();
+        }
+      };
+    });
+
+    panel.querySelectorAll(".q-down-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        const q = getCourtQueueIds(Number(btn.dataset.court));
+        const idx = Number(btn.dataset.idx);
+        if (idx < q.length - 1) {
+          const tmp = q[idx + 1]; q[idx + 1] = q[idx]; q[idx] = tmp;
+          saveState(); renderAll();
+        }
+      };
+    });
+
+    panel.querySelectorAll(".q-del-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        const q = getCourtQueueIds(Number(btn.dataset.court));
+        const idx = Number(btn.dataset.idx);
+        q.splice(idx, 1);
+        saveState(); renderAll();
+      };
+    });
+
+    panel.querySelectorAll(".q-start-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        const c = Number(btn.dataset.court);
+        const mid = btn.dataset.mid;
+        const ref = findMatchRef(mid);
+        if (!ref) return;
+        const busy = all.find(function (x) { return x.match.status === "playing" && x.match.court === c; });
+        if (busy && !confirm("На Корте " + c + " уже идёт игра. Завершить её и запустить выбранный матч из очереди?")) return;
+        if (busy) busy.match.status = "done";
+        removeMatchFromAllQueues(mid);
+        ref.match.court = c;
+        ref.match.status = "playing";
+        saveState(); renderAll();
+      };
+    });
+
+    panel.querySelectorAll(".row-q-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        const mid = btn.dataset.mid;
+        const sel = panel.querySelector('.row-q-court[data-mid="' + mid + '"]');
+        if (sel) enqueueMatchToCourt(mid, Number(sel.value));
+      };
+    });
+
     const ccs = document.getElementById("courtsCountSel");
-    if (ccs) ccs.onchange = function () { state.courtsCount = Number(ccs.value); saveState(); renderAll(); };
+    if (ccs) ccs.onchange = function () { state.courtsCount = Number(ccs.value); normalizeState(state); saveState(); renderAll(); };
 
     const af = document.getElementById("autoFillCourtsBtn");
     if (af) af.onclick = function () {
@@ -2157,9 +2377,20 @@
         if (x.match.status === "playing") usedCats[x.cat.id] = true;
       });
       freeCourts.forEach(function (c) {
-        let pick = queue.find(function (q) { return q.match.status === "pending" && !usedCats[q.cat.id]; });
+        const qIds = getCourtQueueIds(c);
+        let pick = null;
+        while (qIds.length) {
+          const nextId = qIds.shift();
+          const r = findMatchRef(nextId);
+          if (r && r.match.status === "pending") {
+            pick = { cat: r.cat, match: r.match };
+            break;
+          }
+        }
+        if (!pick) pick = queue.find(function (q) { return q.match.status === "pending" && !usedCats[q.cat.id]; });
         if (!pick) pick = queue.find(function (q) { return q.match.status === "pending"; });
         if (!pick) return;
+        removeMatchFromAllQueues(pick.match.id);
         pick.match.court = c;
         pick.match.status = "playing";
         usedCats[pick.cat.id] = true;
@@ -2173,6 +2404,18 @@
         const c = Number(btn.dataset.court);
         const sel = panel.querySelector('.assign-sel[data-court="' + c + '"]');
         let mid = sel ? sel.value : "";
+
+        if (!mid) {
+          const qIds = getCourtQueueIds(c);
+          while (qIds.length) {
+            const candidateId = qIds.shift();
+            const r = findMatchRef(candidateId);
+            if (r && r.match.status === "pending") {
+              mid = candidateId;
+              break;
+            }
+          }
+        }
 
         if (!mid) {
           const usedCats = {};
@@ -2194,6 +2437,7 @@
 
         const ref = findMatchRef(mid);
         if (!ref) return;
+        removeMatchFromAllQueues(mid);
         ref.match.court = c;
         ref.match.status = "playing";
         saveState();
@@ -2206,6 +2450,7 @@
         const ref = findMatchRef(btn.dataset.mid);
         if (!ref) return;
         ref.match.status = "done";
+        removeMatchFromAllQueues(ref.match.id);
         if (ref.kind === "playoff") advancePlayoffs(ref.cat);
         saveState();
         renderAll();
