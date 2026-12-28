@@ -239,6 +239,33 @@
       font-weight: 500;
       margin: 0 5px;
     }
+    .schedule-pair.pair-playing {
+      background: #fef3c7 !important;
+      color: #78350f !important;
+      border-left: 3px solid #f59e0b;
+    }
+    .schedule-pair.pair-queued {
+      background: #dbeafe !important;
+      color: #1e3a8a !important;
+      border-left: 3px solid #2563eb;
+    }
+    .pair-state-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .pair-playing .pair-state-badge {
+      background: #f59e0b;
+      color: #fff;
+    }
+    .pair-queued .pair-state-badge {
+      background: #2563eb;
+      color: #fff;
+    }
     .schedule-stage {
       white-space: nowrap;
       font-size: 0.77rem;
@@ -397,6 +424,32 @@
       font-size: 0.74rem;
       padding: 4px 6px;
     }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+    }
+    .legend-dot.playing { background: #f59e0b; }
+    .legend-dot.queued { background: #2563eb; }
 
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
@@ -609,11 +662,12 @@
   }
 
   function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    return String(str || "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """)
+      .replace(/'/g, "'");
   }
 
   function getFormatInfo(fmt) {
@@ -2080,6 +2134,14 @@
     const all = getInterleavedAllMatches();
     const queue = all.filter(function (x) { return x.match.status === "pending" && x.match.p1Id && x.match.p2Id; });
 
+    const queuedMap = {};
+    for (let c = 1; c <= state.courtsCount; c++) {
+      const qIds = getCourtQueueIds(c);
+      qIds.forEach(function (mid, idx) {
+        if (!queuedMap[mid]) queuedMap[mid] = { court: c, pos: idx + 1 };
+      });
+    }
+
     function buildQueueBoxHTML(courtNum) {
       const rawIds = getCourtQueueIds(courtNum);
       const validIds = rawIds.filter(function (id) {
@@ -2229,10 +2291,21 @@
           '</span>'
         : "";
 
+      const qInfo = queuedMap[m.id];
+      let pairCls = "schedule-pair";
+      let stateBadge = "";
+      if (m.status === "playing") {
+        pairCls += " pair-playing";
+        stateBadge = '<span class="pair-state-badge">ИГРАЮТ' + (m.court ? " · К" + m.court : "") + '</span>';
+      } else if (m.status === "pending" && qInfo) {
+        pairCls += " pair-queued";
+        stateBadge = '<span class="pair-state-badge">ОЧЕРЕДЬ · К' + qInfo.court + ' #' + qInfo.pos + '</span>';
+      }
+
       return '<tr>' +
         '<td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td>' +
         '<td class="schedule-stage">' + x.stage + '</td>' +
-        '<td class="schedule-pair">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + '</td>' +
+        '<td class="' + pairCls + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td>' +
         '<td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "Корт " + m.court : "—")) + '</td>' +
         '<td style="white-space:nowrap;">' + setsHtml + '</td>' +
         '<td style="white-space:nowrap;">' + stCell + '</td>' +
@@ -2261,6 +2334,10 @@
       '</div>' +
       '<div class="card">' +
         '<h2>Общее расписание (чередование по всем лигам)</h2>' +
+        '<div class="legend-bar">' +
+          '<span class="legend-chip"><span class="legend-dot playing"></span>Играют сейчас</span>' +
+          '<span class="legend-chip"><span class="legend-dot queued"></span>В очереди на корт</span>' +
+        '</div>' +
         '<div class="toolbar" style="margin-bottom:12px;">' +
           '<select id="fCat"><option value="all">Все категории</option>' + catFilterOpts + '</select>' +
           '<select id="fCourt"><option value="all">Все корты</option>' + courtFilterOpts + '</select>' +
