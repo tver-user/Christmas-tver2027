@@ -68,7 +68,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .brand-title { display: flex; align-items: center; gap: 12px; }
+    .brand-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-icon {
       width: 46px; height: 46px; border-radius: 12px;
       background: rgba(255, 255, 255, 0.15);
@@ -76,7 +76,7 @@
       font-size: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.22);
       flex-shrink: 0;
     }
-    header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
     .badges-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
     .status-badge {
       font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; font-weight: 600;
@@ -143,13 +143,13 @@
     }
     .card h2 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.01em; }
     .card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 10px; }
-    .muted { color: var(--muted); font-size: 0.84rem; line-height: 1.4; }
+    .muted { color: var(--muted); font-size: 0.84rem; line-height: 1.4; overflow-wrap: anywhere; }
 
     .btn {
       padding: 8px 14px; border: none; border-radius: var(--radius-sm);
       cursor: pointer; font-weight: 600; font-size: 0.86rem; transition: all 0.15s ease;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      white-space: nowrap;
+      white-space: nowrap; max-width: 100%;
     }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -295,13 +295,13 @@
     .matches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
     .match-card {
       background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 8px; min-width: 0;
     }
     .match-card.in-progress { border-color: var(--warning); background: #fffbeb; }
     .match-card.done { border-color: #86efac; background: #f0fdf4; }
     .match-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.75rem; }
     .match-tag { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
-    .status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; white-space: nowrap; }
+    .status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; white-space: nowrap; flex-shrink: 0; }
     .st-pending { background: #e2e8f0; color: #334155; }
     .st-playing { background: var(--warning-bg); color: #92400e; }
     .st-done { background: var(--success-bg); color: #166534; }
@@ -309,35 +309,40 @@
     .score-line {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
+      min-width: 0;
     }
     .score-line.winner { border-color: #22c55e; background: #f0fdf4; }
-    .player-label { font-weight: 600; font-size: 0.85rem; line-height: 1.25; flex: 1; min-width: 0; }
+    .player-label {
+      font-weight: 600; font-size: 0.85rem; line-height: 1.25;
+      flex: 1; min-width: 0; overflow-wrap: anywhere;
+    }
     .games-inputs { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
     .g-input {
       width: 44px !important; padding: 5px 3px !important; text-align: center;
       font-weight: 800; font-size: 0.92rem !important; border-radius: 6px !important;
     }
     .match-ctrl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 4px; border-top: 1px dashed var(--border); }
-    .match-ctrl select { padding: 4px 6px; font-size: 0.76rem; }
+    .match-ctrl select { padding: 4px 6px; font-size: 0.76rem; max-width: 100%; }
 
-    .courts-sticky-card {
-      position: sticky;
-      top: 10px;
-      z-index: 40;
+    .courts-card {
       background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(15, 118, 110, 0.28);
       box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.32), 0 2px 8px rgba(15, 23, 42, 0.12);
     }
-    .courts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+    .courts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
     .court-card {
       border-radius: 12px; padding: 10px 12px; border: 2px solid var(--border);
-      background: #fff; display: flex; flex-direction: column; gap: 6px;
+      background: #fff; display: flex; flex-direction: column; gap: 6px; min-width: 0;
     }
     .court-card.free { border-color: #86efac; background: #f0fdf4; }
     .court-card.busy { border-color: #fbbf24; background: #fffbeb; }
-    .court-top { display: flex; justify-content: space-between; align-items: center; }
+    .court-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .court-num { font-size: 0.92rem; font-weight: 800; }
+    .court-actions { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; }
+    .court-actions .btn { flex: 1 1 110px; min-width: 0; }
+    .court-assign-box { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
+    .court-assign-box select { width: 100%; max-width: 100%; font-size: 0.78rem; }
 
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
@@ -354,14 +359,22 @@
 
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
+    body.is-admin .court-actions.admin-only,
+    body.is-admin .court-assign-box.admin-only { display: flex !important; }
 
     @media (max-width: 640px) {
-      header { padding: 16px; }
-      header h1 { font-size: 1.05rem; }
+      body { padding: 12px 10px 40px; }
+      header { padding: 14px; }
+      header h1 { font-size: 1.02rem; }
       .tabs { border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; }
       .tab-btn { min-width: 0; font-size: 0.78rem; padding: 8px 6px; white-space: normal; }
-      .courts-sticky-card { top: 6px; padding: 12px; }
-      .courts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .courts-card { padding: 12px; }
+      .courts-grid { grid-template-columns: 1fr; gap: 8px; }
+      .court-card { padding: 10px; gap: 6px; }
+      .score-line { padding: 5px 7px; gap: 6px; }
+      .player-label { font-size: 0.8rem; }
+      .g-input { width: 38px !important; padding: 4px 2px !important; font-size: 0.84rem !important; }
+      .btn-sm { padding: 6px 8px; font-size: 0.75rem; }
     }
   </style>
 </head>
@@ -418,7 +431,8 @@
   <div class="modal">
     <h3>📋 Загрузить списком</h3>
     <p class="muted" style="margin-bottom:8px;">По одному участнику на строку (например: Иванов Иван (СШОР)):</p>
-    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)&#10;Петров Пётр (Клуб &quot;Булат&quot;)"></textarea>
+    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)
+Петров Пётр (Клуб "Булат")"></textarea>
     <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
       <label class="muted">Добавить в группу:</label>
       <select id="bulkGroupSelect" style="flex:1;"></select>
@@ -1634,8 +1648,8 @@
             '<div class="muted"><strong>' + busyItem.cat.name + '</strong> · ' + busyItem.stage + ' (' + info.label + ')</div>' +
             '<div class="score-line"><span class="player-label">' + formatPlayerDisplay(m.p1Name, false) + '</span><div class="games-inputs">' + mkInputs(0) + '</div></div>' +
             '<div class="score-line"><span class="player-label">' + formatPlayerDisplay(m.p2Name, false) + '</span><div class="games-inputs">' + mkInputs(1) + '</div></div>' +
-            '<div class="admin-only" style="display:flex; gap:6px; flex-wrap:wrap; width:100%;">' +
-              '<button class="btn btn-success btn-sm finish-court-btn" data-mid="' + m.id + '" style="flex:1;">✓ Завершить</button>' +
+            '<div class="court-actions admin-only">' +
+              '<button class="btn btn-success btn-sm finish-court-btn" data-mid="' + m.id + '">✓ Завершить</button>' +
               '<button class="btn btn-danger-outline btn-sm cancel-court-btn" data-mid="' + m.id + '" title="Вернуть матч в очередь">↩ Отменить вызов</button>' +
             '</div>' +
           '</div>';
@@ -1647,8 +1661,8 @@
           '<div class="court-card free">' +
             '<div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-done">Свободен</span></div>' +
             '<div class="muted">Ожидает назначения матча</div>' +
-            '<div class="admin-only" style="flex-direction:column; gap:6px; width:100%;">' +
-              '<select class="assign-sel" data-court="' + c + '" style="width:100%;"><option value="">— Авто (следующий из очереди) —</option>' + qOpts + '</select>' +
+            '<div class="court-assign-box admin-only">' +
+              '<select class="assign-sel" data-court="' + c + '"><option value="">— Авто (следующий из очереди) —</option>' + qOpts + '</select>' +
               '<button class="btn btn-primary btn-sm assign-btn" data-court="' + c + '">▶ Назначить на корт</button>' +
             '</div>' +
           '</div>';
@@ -1725,7 +1739,7 @@
     }).join("");
 
     panel.innerHTML = '' +
-      '<div class="card courts-sticky-card">' +
+      '<div class="card courts-card">' +
         '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">' +
           '<h2>Занятость кортов</h2>' +
           '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
