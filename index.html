@@ -210,6 +210,76 @@
     .pos-2 { background: #f0fdf4 !important; }
     .pos-3 { background: #fff7ed !important; }
 
+    /* Компактное расписание */
+    .schedule-table { font-size: 0.79rem; }
+    .schedule-table th, .schedule-table td { padding: 7px 8px; vertical-align: middle; }
+    .schedule-pair {
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 0.79rem;
+      color: var(--text);
+    }
+    .schedule-pair .vs-sep {
+      color: var(--muted);
+      font-weight: 500;
+      margin: 0 5px;
+    }
+    .schedule-stage {
+      white-space: nowrap;
+      font-size: 0.77rem;
+      color: #334155;
+      font-weight: 500;
+    }
+    .schedule-table select {
+      padding: 4px 6px;
+      font-size: 0.76rem;
+    }
+
+    .sets-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+    .set-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px 4px;
+    }
+    .set-box .set-colon {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.74rem;
+      line-height: 1;
+      user-select: none;
+    }
+    .set-input {
+      width: 31px !important;
+      height: 24px;
+      padding: 0 2px !important;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.78rem !important;
+      border-radius: 4px !important;
+      -moz-appearance: textfield;
+    }
+    .set-input::-webkit-outer-spin-button,
+    .set-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .set-input:focus {
+      background: #fff !important;
+      outline: 1.5px solid var(--primary) !important;
+    }
+
     .matches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
     .match-card {
       background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
@@ -219,7 +289,7 @@
     .match-card.done { border-color: #86efac; background: #f0fdf4; }
     .match-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.75rem; }
     .match-tag { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
-    .status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
+    .status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; white-space: nowrap; }
     .st-pending { background: #e2e8f0; color: #334155; }
     .st-playing { background: var(--warning-bg); color: #92400e; }
     .st-done { background: var(--success-bg); color: #166534; }
@@ -1067,7 +1137,7 @@
   }
 
   function bindMatchInputs(root) {
-    root.querySelectorAll(".g-input").forEach(function (inp) {
+    root.querySelectorAll(".g-input, .set-input").forEach(function (inp) {
       inp.addEventListener("change", function (e) {
         updateScoreValue(inp.dataset.mid, Number(inp.dataset.gi), Number(inp.dataset.side), e.target.value);
       });
@@ -1571,14 +1641,19 @@
       for (let c = 1; c <= state.courtsCount; c++) {
         cOpts += '<option value="' + c + '"' + (m.court === c ? " selected" : "") + '>Корт ' + c + '</option>';
       }
-      let scoresHtml = "";
+
+      let setsHtml = '<div class="sets-row">';
       for (let g = 0; g < info.games; g++) {
         const dis = isAdmin ? "" : " disabled";
-        scoresHtml += '<span style="display:inline-flex; gap:3px; align-items:center; margin-right:4px;">' +
-          '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="0" value="' + m.scores[g][0] + '"' + dis + ' />:' +
-          '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="1" value="' + m.scores[g][1] + '"' + dis + ' />' +
+        setsHtml += '' +
+          '<span class="set-box" title="Партия ' + (g + 1) + '">' +
+            '<input type="number" min="0" max="99" class="set-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="0" value="' + m.scores[g][0] + '"' + dis + ' />' +
+            '<span class="set-colon">:</span>' +
+            '<input type="number" min="0" max="99" class="set-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="1" value="' + m.scores[g][1] + '"' + dis + ' />' +
           '</span>';
       }
+      setsHtml += '</div>';
+
       const stBadge = m.status === "done"
         ? '<span class="status-pill st-done">Завершён</span>'
         : (m.status === "playing"
@@ -1594,11 +1669,12 @@
         : stBadge;
 
       return '<tr>' +
-        '<td><strong>' + x.cat.name + '</strong><div class="muted">' + x.stage + '</div></td>' +
-        '<td><strong>' + formatPlayerDisplay(m.p1Name, false) + '</strong><br/>vs <strong>' + formatPlayerDisplay(m.p2Name, false) + '</strong></td>' +
-        '<td>' + (isAdmin ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "Корт " + m.court : "—")) + '</td>' +
-        '<td style="white-space:nowrap;">' + scoresHtml + '</td>' +
-        '<td>' + stCell + '</td>' +
+        '<td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td>' +
+        '<td class="schedule-stage">' + x.stage + '</td>' +
+        '<td class="schedule-pair">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + '</td>' +
+        '<td style="white-space:nowrap;">' + (isAdmin ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "Корт " + m.court : "—")) + '</td>' +
+        '<td style="white-space:nowrap;">' + setsHtml + '</td>' +
+        '<td style="white-space:nowrap;">' + stCell + '</td>' +
       '</tr>';
     }).join("");
 
@@ -1635,9 +1711,9 @@
           '</label>' +
         '</div>' +
         '<div class="table-wrap">' +
-          '<table>' +
-            '<thead><tr><th>Лига / Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт</th><th>Статус</th></tr></thead>' +
-            '<tbody>' + (rowsHtml || '<tr><td colspan="5" class="muted">Матчей по выбранному фильтру нет.</td></tr>') + '</tbody>' +
+          '<table class="schedule-table">' +
+            '<thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт по партиям</th><th>Статус</th></tr></thead>' +
+            '<tbody>' + (rowsHtml || '<tr><td colspan="6" class="muted">Матчей по выбранному фильтру нет.</td></tr>') + '</tbody>' +
           '</table>' +
         '</div>' +
       '</div>';
