@@ -87,6 +87,7 @@
     .status-badge.online { background: rgba(16, 185, 129, 0.24); color: #d1fae5; border-color: rgba(52, 211, 153, 0.5); }
     .status-badge.local { background: rgba(245, 158, 11, 0.24); color: #fef3c7; border-color: rgba(251, 191, 36, 0.5); }
     .status-badge.admin { background: rgba(59, 130, 246, 0.35); color: #eff6ff; border-color: rgba(147, 197, 253, 0.6); }
+    .status-badge.referee { background: rgba(16, 185, 129, 0.32); color: #ecfdf5; border-color: rgba(110, 231, 183, 0.65); }
     .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .counter-pill {
       font-size: 0.8rem;
@@ -163,6 +164,8 @@
     .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
     .btn-danger-outline { background: #fff; border: 1px solid #fecaca; color: #dc2626; }
     .btn-danger-outline:hover:not(:disabled) { background: #fef2f2; }
+    .btn-danger-glass { background: rgba(239, 68, 68, 0.22); color: #fee2e2; border: 1px solid rgba(252, 165, 165, 0.45); }
+    .btn-danger-glass:hover:not(:disabled) { background: rgba(239, 68, 68, 0.36); }
     .btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
     .btn-glass:hover:not(:disabled) { background: rgba(255, 255, 255, 0.26); }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
@@ -334,28 +337,57 @@
     .court-card {
       border-radius: 12px; padding: 10px 12px; border: 2px solid var(--border);
       background: #fff; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
+    .court-card.clickable { cursor: pointer; }
+    .court-card.clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12); }
     .court-card.free { border-color: #86efac; background: #f0fdf4; }
     .court-card.busy { border-color: #fbbf24; background: #fffbeb; }
     .court-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .court-num { font-size: 0.92rem; font-weight: 800; }
+    .court-hint { font-size: 0.74rem; color: #92400e; font-weight: 600; }
     .court-actions { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; }
     .court-actions .btn { flex: 1 1 110px; min-width: 0; }
     .court-assign-box { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
     .court-assign-box select { width: 100%; max-width: 100%; font-size: 0.78rem; }
 
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
       backdrop-filter: blur(4px); display: none; align-items: center;
       justify-content: center; z-index: 200; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
       background: #fff; padding: 22px; border-radius: 16px;
-      width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      width: 100%; max-width: 420px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      max-height: 92vh; overflow-y: auto;
     }
+    .modal.scoreboard-modal { max-width: 640px; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.16); }
     .modal h3 { font-size: 1.12rem; margin-bottom: 10px; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .sb-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .sb-games-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sb-game-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08); color: #e2e8f0; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .sb-game-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .sb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sb-player-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .sb-player-name { font-size: 1rem; font-weight: 700; text-align: center; min-height: 2.4em; display: flex; align-items: center; }
+    .sb-score { font-size: 3.1rem; font-weight: 800; line-height: 1; color: #5eead4; font-variant-numeric: tabular-nums; }
+    .sb-ctrl-row { display: flex; gap: 8px; width: 100%; }
+    .sb-plus { flex: 2; padding: 14px; font-size: 1.25rem; font-weight: 800; border-radius: 12px; }
+    .sb-minus { flex: 1; padding: 14px; font-size: 1.1rem; font-weight: 800; border-radius: 12px; }
+    .sb-sets-summary {
+      margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); font-size: 0.86rem; color: #cbd5e1;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
 
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
@@ -375,6 +407,7 @@
       .player-label { font-size: 0.8rem; }
       .g-input { width: 38px !important; padding: 4px 2px !important; font-size: 0.84rem !important; }
       .btn-sm { padding: 6px 8px; font-size: 0.75rem; }
+      .sb-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -387,15 +420,19 @@
       <h1>X ПЕРВЕНСТВО ТВ.ОБЛ. «РОЖДЕСТВО в Твери»</h1>
       <div class="badges-row">
         <span id="syncStatus" class="status-badge local">Подключение…</span>
-        <span id="roleBadge" class="status-badge">👀 Режим зрителя</span>
+        <span id="roleBadge" class="status-badge">👀 Зритель</span>
       </div>
     </div>
   </div>
   <div class="header-actions">
+    <button class="btn btn-glass btn-sm admin-only" id="exportJsonBtn" title="Скачать полный бэкап турнира в JSON">📤 Экспорт JSON</button>
+    <button class="btn btn-glass btn-sm admin-only" id="importJsonBtn" title="Загрузить данные турнира из JSON">📥 Импорт JSON</button>
+    <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
     <button class="btn btn-glass btn-sm admin-only" id="copyViewerBtn">🔗 Ссылка зрителям</button>
+    <button class="btn btn-danger-glass btn-sm admin-only" id="resetAllBtn" title="Сбросить все результаты, корты и статусы во всех категориях">🗑 Сбросить весь турнир</button>
     <span id="matchesCounter" class="counter-pill" title="Сыграно матчей / всего матчей в турнире">🏸 0 / 0</span>
-    <button class="btn btn-glass btn-sm" id="loginBtn">🔑 Организатор</button>
-    <button class="btn btn-glass btn-sm admin-only" id="logoutBtn">Выйти</button>
+    <button class="btn btn-glass btn-sm" id="loginBtn">🔑 Вход (судья / орг.)</button>
+    <button class="btn btn-glass btn-sm" id="logoutBtn" style="display:none;">Выйти</button>
   </div>
 </header>
 
@@ -417,7 +454,8 @@
 
 <div class="modal-bg" id="loginModal">
   <div class="modal">
-    <h3>🔑 Вход организатора</h3>
+    <h3>🔑 Вход по роли</h3>
+    <p class="muted" style="margin-bottom:10px;">Введите код помощника судьи (онлайн-табло кортов) или организатора (главного судьи).</p>
     <input type="password" id="pinInput" placeholder="Введите код доступа" autocomplete="off" style="width:100%;" />
     <div id="pinError" style="color:var(--danger); font-size:0.84rem; margin-top:6px;"></div>
     <div class="modal-actions">
@@ -425,6 +463,10 @@
       <button class="btn btn-primary" id="confirmLoginBtn">Войти</button>
     </div>
   </div>
+</div>
+
+<div class="modal-bg" id="scoreboardModal">
+  <div class="modal scoreboard-modal" id="scoreboardContent"></div>
 </div>
 
 <div class="modal-bg" id="bulkModal">
@@ -461,6 +503,7 @@
   const DB_PATH = "tournaments/christmas-tver-2026";
   const STORAGE_KEY = "christmas_tver_2026_v3";
   const ADMIN_PIN = "1109";
+  const REFEREE_PIN = "2209";
 
   const FORMATS = [
     { value: "15x3", label: "15×3", games: 3, target: 15 },
@@ -470,13 +513,24 @@
     { value: "1x15", label: "1×15", games: 1, target: 15 }
   ];
 
-  let isAdmin = new URLSearchParams(window.location.search).get("admin") === ADMIN_PIN;
-  let activeTab = "groups";
+  const urlParams = new URLSearchParams(window.location.search);
+  let role = "viewer";
+  if (urlParams.get("admin") === ADMIN_PIN) role = "admin";
+  else if (urlParams.get("ref") === REFEREE_PIN) role = "referee";
+
+  function isAdminRole() { return role === "admin"; }
+  function isRefereeRole() { return role === "referee"; }
+  function canScore() { return role === "admin" || role === "referee"; }
+
+  let activeTab = role === "referee" ? "schedule" : "groups";
   let activeCatId = "bs_2016_2018";
   let quickEntry = true;
   let fbDb = null;
   let isFirebaseActive = false;
   let ignoreRemoteOnce = false;
+
+  let scoreboardCourt = null;
+  let scoreboardGameIdx = 0;
 
   let schFilterCat = "all";
   let schFilterCourt = "all";
@@ -703,7 +757,9 @@
   }
 
   function normalizeState(st) {
+    if (!st || typeof st !== "object") return buildInitialState();
     if (!st.courtsCount || st.courtsCount < 1) st.courtsCount = 4;
+    if (!Array.isArray(st.categories)) st.categories = [];
     st.categories.forEach(function (cat) {
       if (!cat.playoffFormat) cat.playoffFormat = "15x3";
       if (!Array.isArray(cat.groups)) cat.groups = [];
@@ -752,7 +808,7 @@
 
   function saveState() {
     saveLocalOnly(state);
-    if (isFirebaseActive && fbDb && isAdmin) {
+    if (isFirebaseActive && fbDb && canScore()) {
       ignoreRemoteOnce = true;
       fbDb.ref(DB_PATH).set(state).catch(function (err) {
         console.error("Firebase save error:", err);
@@ -761,6 +817,69 @@
         statusEl.className = "status-badge local";
       });
     }
+  }
+
+  function exportTournamentJson() {
+    if (!isAdminRole()) return;
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      app: "christmas-tver-2026",
+      data: state
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+    const a = document.createElement("a");
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = URL.createObjectURL(blob);
+    a.download = "tournament_backup_" + dateStr + ".json";
+    a.click();
+  }
+
+  function importTournamentJson(file) {
+    if (!isAdminRole() || !file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        const parsed = JSON.parse(String(ev.target.result || ""));
+        const candidate = (parsed && parsed.data && Array.isArray(parsed.data.categories))
+          ? parsed.data
+          : parsed;
+        if (!candidate || !Array.isArray(candidate.categories) || !candidate.categories.length) {
+          alert("Неверный формат JSON: не найден массив categories.");
+          return;
+        }
+        if (!confirm("Импортировать данные турнира из файла? Текущие результаты и составы будут перезаписаны.")) return;
+        state = normalizeState(candidate);
+        activeCatId = state.categories[0].id;
+        saveState();
+        renderAll();
+        alert("Данные турнира успешно импортированы.");
+      } catch (err) {
+        alert("Ошибка чтения JSON: " + err.message);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetAllTournamentResults() {
+    if (!isAdminRole()) return;
+    if (!confirm("Сбросить ВСЕ результаты, корты и статусы матчей во всех категориях турнира?")) return;
+    if (!confirm("Подтвердите ещё раз: действие нельзя отменить. Обнулить весь турнир?")) return;
+    state.categories.forEach(function (cat) {
+      cat.groups.forEach(function (g) {
+        g.matches.forEach(function (m) {
+          m.scores = emptyScores();
+          m.court = 0;
+          m.status = "pending";
+        });
+      });
+      cat.playoffs.forEach(function (m) {
+        m.scores = emptyScores();
+        m.court = 0;
+        m.status = "pending";
+      });
+    });
+    saveState();
+    renderAll();
   }
 
   function initFirebase() {
@@ -802,7 +921,8 @@
             state = normalizeState(val);
             saveLocalOnly(state);
             renderAll();
-          } else if (isAdmin) {
+            if (scoreboardCourt !== null) renderScoreboardModal();
+          } else if (isAdminRole()) {
             saveState();
           }
         },
@@ -1118,7 +1238,7 @@
   }
 
   function updateScoreValue(matchId, gameIdx, side, rawVal) {
-    if (!isAdmin) return;
+    if (!canScore()) return;
     const ref = findMatchRef(matchId);
     if (!ref) return;
     const info = getFormatInfo(ref.format);
@@ -1142,6 +1262,138 @@
     renderAll();
   }
 
+  function openScoreboard(courtNum) {
+    const all = getInterleavedAllMatches();
+    const busy = all.find(function (x) { return x.match.status === "playing" && x.match.court === courtNum; });
+    if (!busy) return;
+    scoreboardCourt = courtNum;
+    scoreboardGameIdx = 0;
+    renderScoreboardModal();
+    document.getElementById("scoreboardModal").classList.add("open");
+  }
+
+  function closeScoreboard() {
+    scoreboardCourt = null;
+    document.getElementById("scoreboardModal").classList.remove("open");
+  }
+
+  function renderScoreboardModal() {
+    const box = document.getElementById("scoreboardContent");
+    if (!box || scoreboardCourt === null) return;
+    const all = getInterleavedAllMatches();
+    const busy = all.find(function (x) { return x.match.status === "playing" && x.match.court === scoreboardCourt; });
+    if (!busy) {
+      box.innerHTML = '' +
+        '<div class="sb-top"><h3>Корт ' + scoreboardCourt + '</h3><button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button></div>' +
+        '<p class="muted" style="color:#cbd5e1;">На этом корте сейчас нет активного матча.</p>';
+      document.getElementById("sbCloseBtn").onclick = closeScoreboard;
+      return;
+    }
+
+    const m = busy.match;
+    const info = getFormatInfo(busy.format);
+    if (scoreboardGameIdx >= info.games) scoreboardGameIdx = 0;
+    const res = matchWinner(m, busy.format);
+
+    const cur1 = m.scores[scoreboardGameIdx][0] === "" ? 0 : Number(m.scores[scoreboardGameIdx][0]);
+    const cur2 = m.scores[scoreboardGameIdx][1] === "" ? 0 : Number(m.scores[scoreboardGameIdx][1]);
+
+    let gameTabs = "";
+    for (let g = 0; g < info.games; g++) {
+      const s1 = m.scores[g][0] === "" ? "0" : m.scores[g][0];
+      const s2 = m.scores[g][1] === "" ? "0" : m.scores[g][1];
+      gameTabs += '<button class="sb-game-btn' + (g === scoreboardGameIdx ? " active" : "") + '" data-gi="' + g + '">Партия ' + (g + 1) + ' (' + s1 + ':' + s2 + ')</button>';
+    }
+
+    const setsSummary = Array.from({ length: info.games }, function (_, g) {
+      return (m.scores[g][0] === "" ? "0" : m.scores[g][0]) + ":" + (m.scores[g][1] === "" ? "0" : m.scores[g][1]);
+    }).join(" · ");
+
+    box.innerHTML = '' +
+      '<div class="sb-top">' +
+        '<div>' +
+          '<h3>🏸 Корт ' + scoreboardCourt + ' — Онлайн-табло</h3>' +
+          '<div class="muted" style="color:#94a3b8;">' + busy.cat.name + ' · ' + busy.stage + ' · Формат ' + info.label + ' (до ' + info.target + ')</div>' +
+        '</div>' +
+        '<button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button>' +
+      '</div>' +
+      '<div class="sb-games-bar">' + gameTabs + '</div>' +
+      '<div class="sb-grid">' +
+        '<div class="sb-player-card">' +
+          '<div class="sb-player-name">' + formatPlayerDisplay(m.p1Name, false) + '</div>' +
+          '<div class="sb-score">' + cur1 + '</div>' +
+          '<div class="sb-ctrl-row">' +
+            '<button class="btn btn-outline sb-minus" id="sbMinus0">−1</button>' +
+            '<button class="btn btn-success sb-plus" id="sbPlus0">+1</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sb-player-card">' +
+          '<div class="sb-player-name">' + formatPlayerDisplay(m.p2Name, false) + '</div>' +
+          '<div class="sb-score">' + cur2 + '</div>' +
+          '<div class="sb-ctrl-row">' +
+            '<button class="btn btn-outline sb-minus" id="sbMinus1">−1</button>' +
+            '<button class="btn btn-success sb-plus" id="sbPlus1">+1</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sb-sets-summary">' +
+        '<span>Счёт по партиям: <strong>' + setsSummary + '</strong> (геймы ' + res.w1 + ':' + res.w2 + ')</span>' +
+        '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+          '<button class="btn btn-danger-outline btn-sm" id="sbResetGameBtn">Сбросить партию</button>' +
+          '<button class="btn btn-accent btn-sm" id="sbFinishBtn">✓ Завершить матч</button>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById("sbCloseBtn").onclick = closeScoreboard;
+    box.querySelectorAll(".sb-game-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        scoreboardGameIdx = Number(btn.dataset.gi);
+        renderScoreboardModal();
+      };
+    });
+
+    function stepScore(side, delta) {
+      if (!canScore()) return;
+      const cur = m.scores[scoreboardGameIdx][side] === "" ? 0 : Number(m.scores[scoreboardGameIdx][side]);
+      const next = Math.max(0, cur + delta);
+      m.scores[scoreboardGameIdx][side] = next;
+      const r = matchWinner(m, busy.format);
+      if (r.finished && info.games > 1 && scoreboardGameIdx + 1 < info.games) {
+        const nextEmpty = m.scores[scoreboardGameIdx + 1][0] === "" && m.scores[scoreboardGameIdx + 1][1] === "";
+        if (nextEmpty && (r.w1 < 2 && r.w2 < 2)) {
+          scoreboardGameIdx++;
+        }
+      }
+      saveState();
+      renderAll();
+      renderScoreboardModal();
+    }
+
+    document.getElementById("sbPlus0").onclick = function () { stepScore(0, 1); };
+    document.getElementById("sbMinus0").onclick = function () { stepScore(0, -1); };
+    document.getElementById("sbPlus1").onclick = function () { stepScore(1, 1); };
+    document.getElementById("sbMinus1").onclick = function () { stepScore(1, -1); };
+
+    document.getElementById("sbResetGameBtn").onclick = function () {
+      if (!canScore()) return;
+      m.scores[scoreboardGameIdx] = ["", ""];
+      if (m.status === "done") m.status = "playing";
+      if (busy.kind === "playoff") advancePlayoffs(busy.cat);
+      saveState();
+      renderAll();
+      renderScoreboardModal();
+    };
+
+    document.getElementById("sbFinishBtn").onclick = function () {
+      if (!canScore()) return;
+      m.status = "done";
+      if (busy.kind === "playoff") advancePlayoffs(busy.cat);
+      saveState();
+      closeScoreboard();
+      renderAll();
+    };
+  }
+
   function renderMatchCardHTML(ref) {
     const m = ref.match;
     const info = getFormatInfo(ref.format);
@@ -1156,7 +1408,7 @@
     function makeInputs(side) {
       let html = "";
       for (let g = 0; g < info.games; g++) {
-        const dis = isAdmin ? "" : "disabled";
+        const dis = canScore() ? "" : "disabled";
         html += '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="' + side + '" value="' + m.scores[g][side] + '" ' + dis + ' />';
       }
       return html;
@@ -1204,7 +1456,7 @@
 
     root.querySelectorAll('select[data-act="court"]').forEach(function (sel) {
       sel.onchange = function () {
-        if (!isAdmin) return;
+        if (!isAdminRole()) return;
         const ref = findMatchRef(sel.dataset.mid);
         if (!ref) return;
         const c = Number(sel.value);
@@ -1218,7 +1470,7 @@
 
     root.querySelectorAll('select[data-act="status"]').forEach(function (sel) {
       sel.onchange = function () {
-        if (!isAdmin) return;
+        if (!isAdminRole()) return;
         const ref = findMatchRef(sel.dataset.mid);
         if (!ref) return;
         ref.match.status = sel.value;
@@ -1272,7 +1524,7 @@
           '<div class="group-head">' +
             '<span class="group-title">' + g.name + '</span>' +
             '<div class="group-controls">' +
-              '<select class="g-fmt-sel" data-gid="' + g.id + '"' + (isAdmin ? "" : " disabled") + '>' + fmtOpts + '</select>' +
+              '<select class="g-fmt-sel" data-gid="' + g.id + '"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select>' +
               '<span class="count-badge">' + g.players.length + ' уч.</span>' +
               '<button class="btn btn-danger-outline btn-sm admin-only del-group-btn" data-gid="' + g.id + '" title="Удалить группу">✕</button>' +
             '</div>' +
@@ -1286,8 +1538,8 @@
         html += '' +
           '<div class="player-row">' +
             '<span class="player-idx">' + (idx + 1) + '</span>' +
-            '<input type="text" class="pl-name-inp" data-gid="' + g.id + '" data-pid="' + p.id + '" value="' + escapeAttr(formatPlayerDisplay(p.name, false)) + '"' + (isAdmin ? "" : " disabled") + ' />' +
-            (cat.groups.length > 1 && isAdmin
+            '<input type="text" class="pl-name-inp" data-gid="' + g.id + '" data-pid="' + p.id + '" value="' + escapeAttr(formatPlayerDisplay(p.name, false)) + '"' + (isAdminRole() ? "" : " disabled") + ' />' +
+            (cat.groups.length > 1 && isAdminRole()
               ? '<select class="pl-move-sel" data-gid="' + g.id + '" data-pid="' + p.id + '" title="Перенести">' + moveOpts + '</select>'
               : "") +
             '<button class="btn btn-danger-outline btn-sm admin-only del-pl-btn" data-gid="' + g.id + '" data-pid="' + p.id + '">✕</button>' +
@@ -1527,7 +1779,7 @@
         '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">' +
           '<div><h2>' + cat.name + ' — Плей-офф и утешительные</h2><p class="muted">' + desc + '</p></div>' +
           '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
-            '<select id="playoffFmtSel"' + (isAdmin ? "" : " disabled") + '>' + fmtOpts + '</select>' +
+            '<select id="playoffFmtSel"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select>' +
             '<button class="btn btn-primary btn-sm admin-only" id="genPlayoffBtn">⚡ Заполнить по итогам групп</button>' +
           '</div>' +
         '</div>' +
@@ -1553,7 +1805,7 @@
       }
     } else if (cat.groups.length >= 2) {
       html += '<div class="card muted">Сетка плей-офф ещё не сформирована. ' +
-        (isAdmin ? "Нажмите «⚡ Заполнить по итогам групп»." : "Ожидайте формирования сетки организатором.") +
+        (isAdminRole() ? "Нажмите «⚡ Заполнить по итогам групп»." : "Ожидайте формирования сетки организатором.") +
         '</div>';
     }
 
@@ -1638,14 +1890,16 @@
         function mkInputs(side) {
           let s = "";
           for (let g = 0; g < info.games; g++) {
-            s += '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="' + side + '" value="' + m.scores[g][side] + '"' + (isAdmin ? "" : " disabled") + ' />';
+            s += '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="' + side + '" value="' + m.scores[g][side] + '"' + (canScore() ? "" : " disabled") + ' />';
           }
           return s;
         }
+        const clickableCls = canScore() ? " clickable" : "";
         courtsHtml += '' +
-          '<div class="court-card busy">' +
+          '<div class="court-card busy' + clickableCls + '" data-court="' + c + '">' +
             '<div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-playing">Идёт игра</span></div>' +
             '<div class="muted"><strong>' + busyItem.cat.name + '</strong> · ' + busyItem.stage + ' (' + info.label + ')</div>' +
+            (canScore() ? '<div class="court-hint">Нажмите на корт, чтобы открыть табло</div>' : '') +
             '<div class="score-line"><span class="player-label">' + formatPlayerDisplay(m.p1Name, false) + '</span><div class="games-inputs">' + mkInputs(0) + '</div></div>' +
             '<div class="score-line"><span class="player-label">' + formatPlayerDisplay(m.p2Name, false) + '</span><div class="games-inputs">' + mkInputs(1) + '</div></div>' +
             '<div class="court-actions admin-only">' +
@@ -1700,7 +1954,7 @@
 
       let setsHtml = '<div class="sets-row">';
       for (let g = 0; g < info.games; g++) {
-        const dis = isAdmin ? "" : " disabled";
+        const dis = canScore() ? "" : " disabled";
         setsHtml += '' +
           '<span class="set-box" title="Партия ' + (g + 1) + '">' +
             '<input type="number" min="0" max="99" class="set-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="0" value="' + m.scores[g][0] + '"' + dis + ' />' +
@@ -1716,7 +1970,7 @@
           ? '<span class="status-pill st-playing">Идёт игра</span>'
           : '<span class="status-pill st-pending">Ожидает</span>');
 
-      const stCell = isAdmin
+      const stCell = isAdminRole()
         ? '<select data-act="status" data-mid="' + m.id + '">' +
             '<option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ожидает</option>' +
             '<option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Идёт игра</option>' +
@@ -1728,7 +1982,7 @@
         '<td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td>' +
         '<td class="schedule-stage">' + x.stage + '</td>' +
         '<td class="schedule-pair">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + '</td>' +
-        '<td style="white-space:nowrap;">' + (isAdmin ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "Корт " + m.court : "—")) + '</td>' +
+        '<td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "Корт " + m.court : "—")) + '</td>' +
         '<td style="white-space:nowrap;">' + setsHtml + '</td>' +
         '<td style="white-space:nowrap;">' + stCell + '</td>' +
       '</tr>';
@@ -1744,7 +1998,7 @@
           '<h2>Занятость кортов</h2>' +
           '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
             '<label class="muted">Кортов:</label>' +
-            '<select id="courtsCountSel"' + (isAdmin ? "" : " disabled") + '>' + courtCounts + '</select>' +
+            '<select id="courtsCountSel"' + (isAdminRole() ? "" : " disabled") + '>' + courtCounts + '</select>' +
             '<button class="btn btn-accent btn-sm admin-only" id="autoFillCourtsBtn">⚖️ Заполнить корты равномерно</button>' +
           '</div>' +
         '</div>' +
@@ -1773,6 +2027,15 @@
           '</table>' +
         '</div>' +
       '</div>';
+
+    if (canScore()) {
+      panel.querySelectorAll(".court-card.busy.clickable").forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("input, select, button")) return;
+          openScoreboard(Number(card.dataset.court));
+        });
+      });
+    }
 
     const ccs = document.getElementById("courtsCountSel");
     if (ccs) ccs.onchange = function () { state.courtsCount = Number(ccs.value); saveState(); renderAll(); };
@@ -1845,6 +2108,7 @@
         const ref = findMatchRef(btn.dataset.mid);
         if (!ref) return;
         ref.match.status = "done";
+        if (ref.kind === "playoff") advancePlayoffs(ref.cat);
         saveState();
         renderAll();
       };
@@ -1874,11 +2138,21 @@
   }
 
   function renderAll() {
-    document.body.classList.toggle("is-admin", isAdmin);
+    document.body.classList.toggle("is-admin", isAdminRole());
     const roleBadge = document.getElementById("roleBadge");
-    roleBadge.textContent = isAdmin ? "👑 Организатор" : "👀 Режим зрителя";
-    roleBadge.className = "status-badge " + (isAdmin ? "admin" : "");
-    document.getElementById("loginBtn").style.display = isAdmin ? "none" : "inline-flex";
+    if (isAdminRole()) {
+      roleBadge.textContent = "👑 Организатор";
+      roleBadge.className = "status-badge admin";
+    } else if (isRefereeRole()) {
+      roleBadge.textContent = "Whistle Помощник судьи".replace("Whistle ", " whistles ".replace(" whistles ", " whistles ").replace(" whistles ", " whistles ").replace(" whistles ", "  whistles ").replace(" whistles ", " whistles "));
+      roleBadge.textContent = "📣 Помощник судьи";
+      roleBadge.className = "status-badge referee";
+    } else {
+      roleBadge.textContent = "👀 Зритель";
+      roleBadge.className = "status-badge";
+    }
+    document.getElementById("loginBtn").style.display = role === "viewer" ? "inline-flex" : "none";
+    document.getElementById("logoutBtn").style.display = role === "viewer" ? "none" : "inline-flex";
     updateMatchesCounter();
 
     document.querySelectorAll(".tab-btn").forEach(function (b) {
@@ -1903,12 +2177,24 @@
     };
   });
 
+  document.getElementById("exportJsonBtn").onclick = exportTournamentJson;
+  document.getElementById("importJsonBtn").onclick = function () {
+    document.getElementById("importJsonInput").click();
+  };
+  document.getElementById("importJsonInput").onchange = function (e) {
+    const file = e.target.files && e.target.files[0];
+    if (file) importTournamentJson(file);
+    e.target.value = "";
+  };
+
   document.getElementById("copyViewerBtn").onclick = function () {
     const url = window.location.origin + window.location.pathname;
     navigator.clipboard.writeText(url).then(function () {
       alert("Ссылка для зрителей скопирована:\n" + url);
     });
   };
+
+  document.getElementById("resetAllBtn").onclick = resetAllTournamentResults;
 
   document.getElementById("loginBtn").onclick = function () {
     document.getElementById("pinInput").value = "";
@@ -1923,8 +2209,14 @@
     if (e.key === "Enter") document.getElementById("confirmLoginBtn").click();
   });
   document.getElementById("confirmLoginBtn").onclick = function () {
-    if (document.getElementById("pinInput").value === ADMIN_PIN) {
-      isAdmin = true;
+    const val = document.getElementById("pinInput").value.trim();
+    if (val === ADMIN_PIN) {
+      role = "admin";
+      document.getElementById("loginModal").classList.remove("open");
+      renderAll();
+    } else if (val === REFEREE_PIN) {
+      role = "referee";
+      activeTab = "schedule";
       document.getElementById("loginModal").classList.remove("open");
       renderAll();
     } else {
@@ -1932,9 +2224,14 @@
     }
   };
   document.getElementById("logoutBtn").onclick = function () {
-    isAdmin = false;
+    role = "viewer";
+    closeScoreboard();
     renderAll();
   };
+
+  document.getElementById("scoreboardModal").addEventListener("click", function (e) {
+    if (e.target.id === "scoreboardModal") closeScoreboard();
+  });
 
   document.getElementById("cancelBulkBtn").onclick = function () {
     document.getElementById("bulkModal").classList.remove("open");
