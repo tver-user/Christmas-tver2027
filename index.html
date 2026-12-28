@@ -1513,7 +1513,7 @@
             '<div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-done">Свободен</span></div>' +
             '<div class="muted">Ожидает назначения матча</div>' +
             '<div class="admin-only" style="flex-direction:column; gap:6px; width:100%;">' +
-              '<select class="assign-sel" data-court="' + c + '" style="width:100%;"><option value="">— Выбрать из очереди —</option>' + qOpts + '</select>' +
+              '<select class="assign-sel" data-court="' + c + '" style="width:100%;"><option value="">— Авто (следующий из очереди) —</option>' + qOpts + '</select>' +
               '<button class="btn btn-primary btn-sm assign-btn" data-court="' + c + '">▶ Назначить на корт</button>' +
             '</div>' +
           '</div>';
@@ -1652,8 +1652,26 @@
       btn.onclick = function () {
         const c = Number(btn.dataset.court);
         const sel = panel.querySelector('.assign-sel[data-court="' + c + '"]');
-        const mid = sel ? sel.value : "";
-        if (!mid) return;
+        let mid = sel ? sel.value : "";
+
+        if (!mid) {
+          const usedCats = {};
+          all.forEach(function (x) {
+            if (x.match.status === "playing") usedCats[x.cat.id] = true;
+          });
+          let pick = queue.find(function (q) {
+            return q.match.status === "pending" && !usedCats[q.cat.id];
+          });
+          if (!pick) {
+            pick = queue.find(function (q) { return q.match.status === "pending"; });
+          }
+          if (!pick) {
+            alert("В очереди больше нет матчей, готовых к назначению.");
+            return;
+          }
+          mid = pick.match.id;
+        }
+
         const ref = findMatchRef(mid);
         if (!ref) return;
         ref.match.court = c;
