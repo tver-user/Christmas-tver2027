@@ -231,22 +231,6 @@
     .cat-stat.done { background: var(--success-bg); color: #166534; }
     .cat-pill.active .cat-stat { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
-    .club-toggle-btn {
-      flex-shrink: 0;
-      padding: 6px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-secondary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
-      transition: all 0.15s ease;
-    }
-    .club-toggle-btn:hover { background: #f1f5f9; }
-    .club-toggle-btn.active { background: var(--primary-soft); border-color: #99f6e4; color: var(--primary); }
-
     /* === Панели и карточки === */
     .panel { display: none; animation: fadeIn 0.2s ease; }
     .panel.active { display: block; }
@@ -308,7 +292,7 @@
       font-size: 0.82rem; font-weight: 700; color: #065f46; cursor: pointer;
     }
 
-    /* === Вкладка: Регистрация участников === */
+    /* === Вкладка: Реестр игроков === */
     .reg-form-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -671,10 +655,10 @@
     }
     .player-row:hover { border-color: var(--border-strong); }
     .player-idx { width: 22px; font-weight: 800; font-size: 0.8rem; color: var(--muted); text-align: center; flex-shrink: 0; }
-    .player-row input { flex: 1; min-width: 0; padding: 6px 8px; font-size: 0.85rem; }
+    .player-name-text { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 2px; }
     .player-row select { width: auto; padding: 5px 6px; font-size: 0.76rem; }
-    .add-player-row { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .add-player-row input { flex: 1; min-width: 0; }
+    .add-player-row { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); align-items: center; }
+    .add-player-row select { flex: 1; min-width: 0; font-size: 0.82rem; }
 
     /* === Таблицы (Итоги и расписание) === */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
@@ -925,7 +909,8 @@
     body.is-admin .admin-only { display: inline-flex !important; }
     body.is-admin .court-actions.admin-only,
     body.is-admin .court-assign-box.admin-only,
-    body.is-admin .court-queue-box.admin-only { display: flex !important; }
+    body.is-admin .court-queue-box.admin-only,
+    body.is-admin .add-player-row.admin-only { display: flex !important; }
 
     .staff-only { display: none !important; }
     body.is-staff .staff-only { display: inline-flex !important; }
@@ -999,7 +984,7 @@
 </header>
 
 <div class="tabs">
-  <button class="tab-btn admin-only" data-tab="registry">📝 Регистрация участников</button>
+  <button class="tab-btn admin-only" data-tab="registry">🗂 Реестр игроков</button>
   <button class="tab-btn active" data-tab="groups">👥 Участники и группы</button>
   <button class="tab-btn" data-tab="groupMatches">📊 Групповой этап</button>
   <button class="tab-btn" data-tab="playoffs">🏆 Плей-офф</button>
@@ -1009,7 +994,6 @@
 
 <div class="cat-bar-wrap" id="catBarWrap">
   <div class="cat-bar" id="catBar"></div>
-  <button type="button" class="club-toggle-btn" id="clubToggleBtn" title="Показать или скрыть клубы/города рядом с именами">🏢 Клубы</button>
 </div>
 
 <section id="panel-registry" class="panel"></section>
@@ -1040,21 +1024,8 @@
   <div class="modal scoreboard-modal" id="scoreboardContent"></div>
 </div>
 
-<div class="modal-bg" id="bulkModal">
-  <div class="modal">
-    <h3>📋 Загрузить списком</h3>
-    <p class="muted" style="margin-bottom:8px;">По одному участнику на строку (например: Иванов Иван (СШОР)):</p>
-    <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)
-Петров Пётр (Клуб "Булат")"></textarea>
-    <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
-      <label class="muted">Добавить в группу:</label>
-      <select id="bulkGroupSelect" style="flex:1;"></select>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-outline" id="cancelBulkBtn">Отмена</button>
-      <button class="btn btn-primary" id="confirmBulkBtn">Добавить</button>
-    </div>
-  </div>
+<div class="modal-bg" id="assignRegModal">
+  <div class="modal" id="assignRegModalContent"></div>
 </div>
 
 <div class="toast-container" id="toastContainer"></div>
@@ -1078,7 +1049,6 @@
   const REGISTRY_DB_PATH = "tournaments/players-registry";
   const STORAGE_KEY = "christmas_tver_2026_v3";
   const REGISTRY_STORAGE_KEY = "badminton_players_registry_v1";
-  const CLUB_PREF_KEY = "christmas_tver_show_clubs";
   const ADMIN_PIN = "1109";
   const REFEREE_PIN = "2209";
 
@@ -1104,7 +1074,6 @@
   let activeTab = role === "referee" ? "schedule" : "groups";
   let activeCatId = "bs_2016_2018";
   let quickEntry = true;
-  let showClubsGlobal = localStorage.getItem(CLUB_PREF_KEY) === "1";
   let fbDb = null;
   let isFirebaseActive = false;
   let ignoreRemoteOnce = false;
@@ -1115,7 +1084,7 @@
   let editingMatchId = null;
 
   let regEditingId = null;
-  let regFilterLeague = "all";
+  let regFilterStatus = "all";
   let regSearch = "";
 
   let schFilterCat = "all";
@@ -1143,17 +1112,15 @@
     return (prefix || "id") + "_" + Math.random().toString(36).slice(2, 9);
   }
 
-  function stripClub(name) {
+  function stripParens(name) {
     return String(name || "")
       .replace(/\s*\([^)]*\)/g, "")
       .replace(/\s+/g, " ")
       .trim();
   }
 
-  function formatPlayerDisplay(name, forceClub) {
-    const show = typeof forceClub === "boolean" ? forceClub : showClubsGlobal;
-    if (show) return String(name || "").trim();
-    return stripClub(name);
+  function formatPlayerDisplay(name) {
+    return stripParens(name);
   }
 
   function formatBirthDateRu(iso) {
@@ -1231,22 +1198,9 @@ function escapeAttr(str) {
         name: "BS 2016-2018",
         playoffFormat: "15x3",
         groups: [
-          makeGroup("Группа A", [
-            "Поташихин Илья (СШОР)",
-            'Кузьминов Григ. (Клуб "Булат")',
-            "Макаров Павел (СШОР)",
-            "Петров Андрей (СШОР)"
-          ], "15x3"),
-          makeGroup("Группа B", [
-            'Ребенок Тим (Клуб "Булат")',
-            "Орлов Матвей (СШОР)",
-            'Радыгин Павел (Клуб "Булат")'
-          ], "15x3"),
-          makeGroup("Группа C", [
-            "Чесноков Всев. (СШОР)",
-            "Дозоров Миша (СШОР)",
-            "Королев Марк (СШОР)"
-          ], "15x3")
+          makeGroup("Группа A", [], "15x3"),
+          makeGroup("Группа B", [], "15x3"),
+          makeGroup("Группа C", [], "15x3")
         ],
         playoffs: []
       },
@@ -1254,14 +1208,7 @@ function escapeAttr(str) {
         id: "gs_2017_2018",
         name: "GS 2017-2018",
         playoffFormat: "15x3",
-        groups: [
-          makeGroup("Группа A", [
-            "Егорова Вика (СШОР)",
-            "Гришенкова А. (Вязьма)",
-            "Тихонова Таня (СШОР)",
-            'Комягина Полина (Клуб "Булат")'
-          ], "15x3")
-        ],
+        groups: [makeGroup("Группа A", [], "15x3")],
         playoffs: []
       },
       {
@@ -1269,20 +1216,8 @@ function escapeAttr(str) {
         name: "BS 2015-2016",
         playoffFormat: "15x3",
         groups: [
-          makeGroup("Группа A", [
-            "Маталов Марк (СШОР)",
-            "Шамаров Кир. (СШОР) 🚩",
-            "Остроухов Дм. (СШОР)",
-            "Палков Алексей (СШОР)",
-            "Герасимов Е. (Одинцово) 🚩"
-          ], "15x3"),
-          makeGroup("Группа B", [
-            'Желтов Конст. (Клуб "Булат")',
-            "Поташихин Арт. (СШОР)",
-            'Александров Д. (Клуб "Булат")',
-            "Моисеев Андр (СШОР)",
-            'Красильник С. (Клуб "Булат")'
-          ], "15x3")
+          makeGroup("Группа A", [], "15x3"),
+          makeGroup("Группа B", [], "15x3")
         ],
         playoffs: []
       },
@@ -1290,94 +1225,49 @@ function escapeAttr(str) {
         id: "gs_2015_2016",
         name: "GS 2015-2016",
         playoffFormat: "15x3",
-        groups: [
-          makeGroup("Группа A", [
-            "Остроухова Да. (СШОР)",
-            "Мавреева Ес. (СШОР)",
-            "Иванова Арина (СШОР)",
-            "Крий Ева (Одинцово) 🚩",
-            "Горелова Таисия (СШОР)",
-            'Густова Вера (Клуб "Булат")'
-          ], "15x3")
-        ],
+        groups: [makeGroup("Группа A", [], "15x3")],
         playoffs: []
       },
       {
         id: "bs_2013_2014",
         name: "BS 2013-2014",
         playoffFormat: "15x3",
-        groups: [
-          makeGroup("Группа A", [
-            "Остренков Иван (СШОР)",
-            "Фурсов Марк (СШОР)",
-            'Серёгин Лев (Клуб "Булат")',
-            'Ребенок Мирон (Клуб "Булат")',
-            "Долганов Алекс (СШОР)"
-          ], "15x3")
-        ],
+        groups: [makeGroup("Группа A", [], "15x3")],
         playoffs: []
       },
       {
         id: "gs_2013_2014",
         name: "GS 2013-2014",
         playoffFormat: "15x3",
-        groups: [
-          makeGroup("Группа A", [
-            "Мазненкова М. (СШОР)",
-            "Хонина Екатер. (СШОР)",
-            'Хилько Дарья (Клуб "Булат")',
-            'Новикова Алён (Клуб "Юрьев")'
-          ], "15x3")
-        ],
+        groups: [makeGroup("Группа A", [], "15x3")],
         playoffs: []
       },
       {
         id: "bs_2011_2012",
         name: "BS 2011-2012",
         playoffFormat: "15x3",
-        groups: [
-          makeGroup("Группа A", [
-            'Кузьминов Ю. (Клуб "Булат")',
-            "Блинков Роман (СШОР)",
-            "Горшков Глеб (СШОР)",
-            'Кукуть Демид (Клуб "Юрьев")',
-            'Мищихин Конст. (Клуб "Булат")'
-          ], "15x3")
-        ],
+        groups: [makeGroup("Группа A", [], "15x3")],
         playoffs: []
       },
       {
         id: "gs_2011_2012",
         name: "GS 2011-2012",
         playoffFormat: "15x3",
-        groups: [
-          makeGroup("Группа A", [
-            "Горелова Софья (СШОР)",
-            "Мирахмедова Е (СШОР)",
-            "Валитова Лин (СШОР)",
-            'Панасенкова И. (Клуб "Юрьев")',
-            'Баданина Анна (Клуб "Булат")',
-            'Морозова Евг (Клуб "Булат")'
-          ], "15x3")
-        ],
+        groups: [makeGroup("Группа A", [], "15x3")],
         playoffs: []
       },
       {
         id: "bs_2007_2010",
         name: "BS 2007-2010",
         playoffFormat: "15x3",
-        groups: [
-          makeGroup("Группа A", ["Гаврилов Кир. (СШОР)"], "15x3")
-        ],
+        groups: [makeGroup("Группа A", [], "15x3")],
         playoffs: []
       },
       {
         id: "gs_2007_2010",
         name: "GS 2007-2010",
         playoffFormat: "15x3",
-        groups: [
-          makeGroup("Группа A", ["Гришенкова Д. (Вязьма)"], "15x3")
-        ],
+        groups: [makeGroup("Группа A", [], "15x3")],
         playoffs: []
       }
     ];
@@ -1435,7 +1325,7 @@ function escapeAttr(str) {
     return init;
   }
 
-  /* === Отдельная база регистрации участников (переиспользуется в других турнирах) === */
+  /* === Общий реестр игроков (переиспользуется во всех турнирах) === */
   function loadRegistryLocal() {
     try {
       const raw = localStorage.getItem(REGISTRY_STORAGE_KEY);
@@ -1465,9 +1355,7 @@ function escapeAttr(str) {
   }
 
   function formatRegistryDisplayName(rec) {
-    const fio = [rec.lastName, rec.firstName].filter(Boolean).join(" ").trim() || rec.lastName || rec.firstName || "Без имени";
-    const org = (rec.club || rec.city || "").trim();
-    return org ? (fio + " (" + org + ")") : fio;
+    return [rec.lastName, rec.firstName].filter(Boolean).join(" ").trim() || rec.lastName || rec.firstName || "Без имени";
   }
 
   function findPlayerInTournamentByRegId(regId) {
@@ -1482,50 +1370,69 @@ function escapeAttr(str) {
     return null;
   }
 
-  function upsertRegistryPlayerIntoGroup(rec, targetGroupId) {
-    const cat = state.categories.find(function (c) { return c.id === rec.leagueId; });
-    if (!cat || !cat.groups.length) return false;
-    const newName = formatRegistryDisplayName(rec);
-    const existing = findPlayerInTournamentByRegId(rec.id);
-
-    if (existing) {
-      const targetGroup = targetGroupId
-        ? cat.groups.find(function (g) { return g.id === targetGroupId; })
-        : (existing.cat.id === cat.id ? existing.group : cat.groups[0]);
-
-      if (existing.group.id === targetGroup.id) {
-        existing.player.name = newName;
-        existing.group.matches.forEach(function (m) {
-          if (m.p1Id === existing.player.id) m.p1Name = newName;
-          if (m.p2Id === existing.player.id) m.p2Name = newName;
-        });
-        existing.cat.playoffs.forEach(function (m) {
-          if (m.p1Id === existing.player.id) m.p1Name = newName;
-          if (m.p2Id === existing.player.id) m.p2Name = newName;
-        });
-      } else {
-        existing.group.players = existing.group.players.filter(function (x) { return x.id !== existing.player.id; });
-        syncMatchesForGroup(existing.group);
-        existing.player.name = newName;
-        targetGroup.players.push(existing.player);
-        syncMatchesForGroup(targetGroup);
+  function findPlayersInTournamentByRegId(regId) {
+    const out = [];
+    for (let i = 0; i < state.categories.length; i++) {
+      const cat = state.categories[i];
+      for (let j = 0; j < cat.groups.length; j++) {
+        const g = cat.groups[j];
+        const p = g.players.find(function (x) { return x.regId === regId; });
+        if (p) out.push({ cat: cat, group: g, player: p });
       }
-      saveState();
-      return true;
     }
+    return out;
+  }
 
-    const group = (targetGroupId && cat.groups.find(function (g) { return g.id === targetGroupId; })) || cat.groups[0];
-    // Проверка на дубль по имени в той же категории
-    const normNew = stripClub(newName).toLowerCase();
-    for (let j = 0; j < cat.groups.length; j++) {
-      const dup = cat.groups[j].players.find(function (p) { return stripClub(p.name).toLowerCase() === normNew; });
-      if (dup) {
-        dup.regId = rec.id;
-        dup.name = newName;
-        cat.groups[j].matches.forEach(function (m) {
-          if (m.p1Id === dup.id) m.p1Name = newName;
-          if (m.p2Id === dup.id) m.p2Name = newName;
+  function syncPlayerNameAcrossTournament(regId, newName) {
+    let changed = false;
+    state.categories.forEach(function (cat) {
+      cat.groups.forEach(function (g) {
+        g.players.forEach(function (p) {
+          if (p.regId === regId && p.name !== newName) {
+            p.name = newName;
+            changed = true;
+            g.matches.forEach(function (m) {
+              if (m.p1Id === p.id) m.p1Name = newName;
+              if (m.p2Id === p.id) m.p2Name = newName;
+            });
+            cat.playoffs.forEach(function (m) {
+              if (m.p1Id === p.id) m.p1Name = newName;
+              if (m.p2Id === p.id) m.p2Name = newName;
+            });
+          }
         });
+      });
+    });
+    if (changed) saveState();
+  }
+
+  function addRegistryPlayerToGroup(rec, catId, groupId) {
+    const cat = state.categories.find(function (c) { return c.id === catId; });
+    if (!cat || !cat.groups.length) return false;
+    const group = (groupId && cat.groups.find(function (g) { return g.id === groupId; })) || cat.groups[0];
+    const newName = formatRegistryDisplayName(rec);
+
+    // Если игрок уже есть в этой категории — переносим в целевую группу (если нужно) и обновляем имя
+    for (let j = 0; j < cat.groups.length; j++) {
+      const g = cat.groups[j];
+      const existing = g.players.find(function (p) { return p.regId === rec.id; });
+      if (existing) {
+        existing.name = newName;
+        if (g.id === group.id) {
+          g.matches.forEach(function (m) {
+            if (m.p1Id === existing.id) m.p1Name = newName;
+            if (m.p2Id === existing.id) m.p2Name = newName;
+          });
+          cat.playoffs.forEach(function (m) {
+            if (m.p1Id === existing.id) m.p1Name = newName;
+            if (m.p2Id === existing.id) m.p2Name = newName;
+          });
+        } else {
+          g.players = g.players.filter(function (x) { return x.id !== existing.id; });
+          syncMatchesForGroup(g);
+          group.players.push(existing);
+          syncMatchesForGroup(group);
+        }
         saveState();
         return true;
       }
@@ -1547,9 +1454,9 @@ function escapeAttr(str) {
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "players_registry_" + new Date().toISOString().slice(0, 10) + ".json";
+    a.download = "players_base_" + new Date().toISOString().slice(0, 10) + ".json";
     a.click();
-    showToast("База участников экспортирована", "success");
+    showToast("Реестр игроков экспортирован", "success");
   }
 
   function importRegistryJson(file) {
@@ -1560,7 +1467,7 @@ function escapeAttr(str) {
         const parsed = JSON.parse(String(ev.target.result || ""));
         const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.registry) ? parsed.registry : null);
         if (!list) {
-          alert("Неверный формат файла: ожидается JSON со списком участников.");
+          alert("Неверный формат файла: ожидается JSON со списком игроков.");
           return;
         }
         if (!confirm("Импортировать " + list.length + " записей? Существующие записи будут дополнены/обновлены по ID.")) return;
@@ -1572,19 +1479,17 @@ function escapeAttr(str) {
           map[id] = {
             id: id,
             city: String(item.city || "").trim(),
-            club: String(item.club || "").trim(),
             lastName: String(item.lastName || "").trim(),
             firstName: String(item.firstName || "").trim(),
             middleName: String(item.middleName || "").trim(),
             birthDate: String(item.birthDate || "").trim(),
-            rank: RANKS.includes(item.rank) ? item.rank : "",
-            leagueId: String(item.leagueId || "").trim()
+            rank: RANKS.includes(item.rank) ? item.rank : ""
           };
         });
         registry = Object.values(map);
         saveRegistry();
         renderAll();
-        showToast("Импортировано записей: " + list.length, "success");
+        showToast("Импортировано игроков: " + list.length, "success");
       } catch (err) {
         alert("Ошибка чтения JSON: " + err.message);
       }
@@ -1652,15 +1557,11 @@ function escapeAttr(str) {
   }
 
   function parsePlayerForWord(rawName) {
-    const cleaned = String(rawName || "").replace(/🚩/g, "").replace(/\s+/g, " ").trim();
-    const clubMatch = cleaned.match(/\(([^)]+)\)/);
-    const club = clubMatch ? clubMatch[1].trim() : "";
-    const fio = cleaned.replace(/\s*\([^)]*\)/g, "").trim();
-    const parts = fio.split(/\s+/).filter(Boolean);
+    const cleaned = String(rawName || "").replace(/🚩/g, "").replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+    const parts = cleaned.split(/\s+/).filter(Boolean);
     return {
-      full: fio || cleaned,
+      full: cleaned,
       city: "",
-      club: club,
       lastName: parts[0] || "",
       firstName: parts[1] || "",
       middleName: parts.slice(2).join(" ") || "",
@@ -1748,14 +1649,12 @@ function escapeAttr(str) {
       return;
     }
 
-    // 1. Список участников (приоритет — данные из "Регистрации участников", без лиги!)
     const regById = {};
     registry.forEach(function (r) { regById[r.id] = r; });
 
     const seen = {};
     const participants = [];
 
-    // Сначала берём участников, которые есть в группах выбранных категорий
     cats.forEach(function (cat) {
       cat.groups.forEach(function (g) {
         g.players.forEach(function (p) {
@@ -1764,9 +1663,8 @@ function escapeAttr(str) {
             const key = "reg|" + rec.id;
             if (!seen[key]) {
               seen[key] = true;
-              const cityClub = p.city || '';
               participants.push({
-                cityClub: cityClub || "Тверь",
+                city: rec.city || "",
                 lastName: rec.lastName || "",
                 firstName: rec.firstName || "",
                 middleName: rec.middleName || "",
@@ -1776,11 +1674,11 @@ function escapeAttr(str) {
             }
           } else {
             const parsed = parsePlayerForWord(p.name);
-            const key = "raw|" + (parsed.full + "|" + parsed.club).toLowerCase();
+            const key = "raw|" + parsed.full.toLowerCase();
             if (!seen[key] && parsed.full) {
               seen[key] = true;
               participants.push({
-                cityClub: parsed.club || "Тверь",
+                city: "",
                 lastName: parsed.lastName,
                 firstName: parsed.firstName,
                 middleName: parsed.middleName,
@@ -1793,24 +1691,6 @@ function escapeAttr(str) {
       });
     });
 
-    // Добавляем также тех из "Регистрации участников", кто подходит по фильтру, если ещё не попал
-    registry.forEach(function (rec) {
-      if (onlyCatId && rec.leagueId !== onlyCatId) return;
-      const key = "reg|" + rec.id;
-      if (!seen[key]) {
-        seen[key] = true;
-        const cityClub = [rec.city, rec.club].filter(Boolean).join(" / ");
-        participants.push({
-          cityClub: cityClub || "Тверь",
-          lastName: rec.lastName || "",
-          firstName: rec.firstName || "",
-          middleName: rec.middleName || "",
-          birthDate: formatBirthDateRu(rec.birthDate),
-          rank: rec.rank || ""
-        });
-      }
-    });
-
     participants.sort(function (a, b) {
       return a.lastName.localeCompare(b.lastName, "ru") || a.firstName.localeCompare(b.firstName, "ru");
     });
@@ -1818,7 +1698,7 @@ function escapeAttr(str) {
     const participantsRows = participants.map(function (p) {
       return '' +
         '<tr>' +
-          '<td>' + escapeHtml(p.cityClub) + '</td>' +
+          '<td>' + escapeHtml(p.city || "—") + '</td>' +
           '<td>' + escapeHtml(p.lastName) + '</td>' +
           '<td>' + escapeHtml(p.firstName) + '</td>' +
           '<td>' + escapeHtml(p.middleName) + '</td>' +
@@ -1901,7 +1781,7 @@ function escapeAttr(str) {
         '<table>' +
           '<thead>' +
             '<tr>' +
-              '<th>Город / Клуб</th>' +
+              '<th>Город</th>' +
               '<th>Фамилия</th>' +
               '<th>Имя</th>' +
               '<th>Отчество</th>' +
@@ -2023,7 +1903,7 @@ function escapeAttr(str) {
         }
       );
 
-      // Отдельная подписка на общую базу регистрации участников
+      // Отдельная подписка на общий реестр игроков
       fbDb.ref(REGISTRY_DB_PATH).on("value", function (snap) {
         const val = snap.val();
         if (Array.isArray(val)) {
@@ -2031,6 +1911,7 @@ function escapeAttr(str) {
           registry = val;
           saveRegistryLocal(registry);
           if (activeTab === "registry") renderTabRegistry();
+          else if (activeTab === "groups") renderTabGroups();
         }
       });
     } catch (e) {
@@ -2249,7 +2130,7 @@ function escapeAttr(str) {
     for (let g = 0; g < info.games; g++) headerCols += "<th>Партия " + (g + 1) + "</th>";
     headerCols += "<th>Геймы</th><th>Итог</th>";
     function rowCells(name, side, isWinner) {
-      let tds = "<td><strong>" + escapeHtml(formatPlayerDisplay(name, true)) + "</strong></td>";
+      let tds = "<td><strong>" + escapeHtml(formatPlayerDisplay(name)) + "</strong></td>";
       for (let g = 0; g < info.games; g++) tds += "<td>" + (m.scores[g][side] === "" ? "—" : escapeHtml(m.scores[g][side])) + "</td>";
       tds += "<td><strong>" + (side === 0 ? res.w1 : res.w2) + "</strong></td>";
       tds += "<td>" + (res.finished ? (isWinner ? "Победа" : "Поражение") : "—") + "</td>";
@@ -2442,6 +2323,54 @@ function escapeAttr(str) {
     document.getElementById("msmCloseBtn").onclick = closeMatchScoreModal;
   }
 
+  function openAssignRegModal(regId) {
+    const rec = registry.find(function (r) { return r.id === regId; });
+    if (!rec) return;
+    const modal = document.getElementById("assignRegModal");
+    const box = document.getElementById("assignRegModalContent");
+
+    const catOpts = state.categories.map(function (c) {
+      return '<option value="' + escapeAttr(c.id) + '"' + (c.id === activeCatId ? " selected" : "") + '>' + escapeHtml(c.name) + '</option>';
+    }).join("");
+
+    const initCat = state.categories.find(function (c) { return c.id === activeCatId; }) || state.categories[0];
+    const grpOpts = initCat ? initCat.groups.map(function (g) {
+      return '<option value="' + escapeAttr(g.id) + '">' + escapeHtml(g.name) + ' (' + g.players.length + ' уч.)</option>';
+    }).join("") : '<option value="">Нет групп</option>';
+
+    box.innerHTML = '' +
+      '<h3>➕ Добавить в турнир</h3>' +
+      '<p class="muted" style="margin-bottom:12px;">Игрок: <strong>' + escapeHtml(formatRegistryDisplayName(rec)) + '</strong>' + (rec.city ? (' · ' + escapeHtml(rec.city)) : '') + '</p>' +
+      '<div style="display:flex; flex-direction:column; gap:10px;">' +
+        '<div class="reg-field"><label>Лига</label><select id="assignCatSel">' + catOpts + '</select></div>' +
+        '<div class="reg-field"><label>Группа</label><select id="assignGrpSel">' + grpOpts + '</select></div>' +
+      '</div>' +
+      '<div class="modal-actions">' +
+        '<button class="btn btn-outline" id="assignCancelBtn">Отмена</button>' +
+        '<button class="btn btn-primary" id="assignConfirmBtn">Добавить</button>' +
+      '</div>';
+
+    const catSel = document.getElementById("assignCatSel");
+    const grpSel = document.getElementById("assignGrpSel");
+    catSel.onchange = function () {
+      const cat = state.categories.find(function (c) { return c.id === catSel.value; });
+      grpSel.innerHTML = cat ? cat.groups.map(function (g) {
+        return '<option value="' + escapeAttr(g.id) + '">' + escapeHtml(g.name) + ' (' + g.players.length + ' уч.)</option>';
+      }).join("") : '<option value="">Нет групп</option>';
+    };
+
+    document.getElementById("assignCancelBtn").onclick = function () { modal.classList.remove("open"); };
+    document.getElementById("assignConfirmBtn").onclick = function () {
+      if (!catSel.value || !grpSel.value) { alert("Выберите лигу и группу."); return; }
+      addRegistryPlayerToGroup(rec, catSel.value, grpSel.value);
+      modal.classList.remove("open");
+      renderAll();
+      showToast("Игрок добавлен в турнир", "success");
+    };
+
+    modal.classList.add("open");
+  }
+
   function openScoreboard(courtNum) {
     const all = getInterleavedAllMatches();
     const busy = all.find(function (x) { return x.match.status === "playing" && x.match.court === courtNum; });
@@ -2579,10 +2508,7 @@ function escapeAttr(str) {
   function renderCatBar() {
     const wrap = document.getElementById("catBarWrap");
     const bar = document.getElementById("catBar");
-    const clubBtn = document.getElementById("clubToggleBtn");
     wrap.style.display = (activeTab === "schedule" || activeTab === "registry") ? "none" : "flex";
-    clubBtn.classList.toggle("active", showClubsGlobal);
-    clubBtn.textContent = showClubsGlobal ? "🏢 Клубы: вкл" : "🏢 Клубы";
 
     bar.innerHTML = state.categories.map(function (c) {
       const st = getCatMatchStats(c);
@@ -2597,7 +2523,7 @@ function escapeAttr(str) {
     });
   }
 
-  /* === Вкладка: Регистрация участников (только Организатор) === */
+  /* === Вкладка: Реестр игроков (только Организатор) === */
   function renderTabRegistry() {
     const panel = document.getElementById("panel-registry");
     if (!isAdminRole()) {
@@ -2606,30 +2532,22 @@ function escapeAttr(str) {
     }
 
     const editing = regEditingId ? registry.find(function (r) { return r.id === regEditingId; }) : null;
-    const defaultLeague = editing ? editing.leagueId : (activeCatId || (state.categories[0] && state.categories[0].id) || "");
 
-    const leagueOpts = state.categories.map(function (c) {
-      return '<option value="' + escapeAttr(c.id) + '"' + (c.id === defaultLeague ? " selected" : "") + '>' + escapeHtml(c.name) + '</option>';
+    const leagueOpts = '<option value="">— Не добавлять сейчас —</option>' + state.categories.map(function (c) {
+      return '<option value="' + escapeAttr(c.id) + '">' + escapeHtml(c.name) + '</option>';
     }).join("");
 
     const rankOpts = '<option value="">— Не указана —</option>' + RANKS.map(function (rk) {
       return '<option value="' + escapeAttr(rk) + '"' + (editing && editing.rank === rk ? " selected" : "") + '>' + escapeHtml(rk) + '</option>';
     }).join("");
 
-    const selCat = state.categories.find(function (c) { return c.id === defaultLeague; }) || state.categories[0];
-    const groupOpts = selCat ? selCat.groups.map(function (g) {
-      return '<option value="' + escapeAttr(g.id) + '">' + escapeHtml(g.name) + ' (' + g.players.length + ' уч.)</option>';
-    }).join("") : '<option value="">Нет групп</option>';
-
-    const filterLeagueOpts = '<option value="all">Все лиги</option>' + state.categories.map(function (c) {
-      return '<option value="' + escapeAttr(c.id) + '"' + (regFilterLeague === c.id ? " selected" : "") + '>' + escapeHtml(c.name) + '</option>';
-    }).join("");
-
     const filtered = registry.filter(function (r) {
-      if (regFilterLeague !== "all" && r.leagueId !== regFilterLeague) return false;
+      const inTour = findPlayersInTournamentByRegId(r.id);
+      if (regFilterStatus === "in" && !inTour.length) return false;
+      if (regFilterStatus === "out" && inTour.length) return false;
       if (regSearch) {
         const q = regSearch.toLowerCase();
-        const hay = [r.city, r.club, r.lastName, r.firstName, r.middleName, r.rank].join(" ").toLowerCase();
+        const hay = [r.city, r.lastName, r.firstName, r.middleName, r.rank].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2638,83 +2556,77 @@ function escapeAttr(str) {
     });
 
     const trs = filtered.length ? filtered.map(function (r, idx) {
-      const cat = state.categories.find(function (c) { return c.id === r.leagueId; });
-      const linked = findPlayerInTournamentByRegId(r.id);
-      const statusHtml = linked
-        ? '<span class="reg-badge synced" title="' + escapeAttr(linked.cat.name + ' · ' + linked.group.name) + '">✓ ' + escapeHtml(linked.group.name) + '</span>'
-        : '<span class="reg-badge unsynced">Не в группе</span>';
+      const linked = findPlayersInTournamentByRegId(r.id);
+      const statusHtml = linked.length
+        ? linked.map(function (x) {
+            return '<span class="reg-badge synced" style="margin:1px 2px;">✓ ' + escapeHtml(x.cat.name + ' · ' + x.group.name) + '</span>';
+          }).join("")
+        : '<span class="reg-badge unsynced">Не в турнире</span>';
       return '' +
         '<tr>' +
           '<td>' + (idx + 1) + '</td>' +
           '<td>' + escapeHtml(r.city || "—") + '</td>' +
-          '<td>' + escapeHtml(r.club || "—") + '</td>' +
           '<td><strong>' + escapeHtml(r.lastName) + '</strong></td>' +
           '<td>' + escapeHtml(r.firstName) + '</td>' +
           '<td>' + escapeHtml(r.middleName || "—") + '</td>' +
           '<td style="white-space:nowrap;">' + escapeHtml(formatBirthDateRu(r.birthDate) || "—") + '</td>' +
           '<td style="white-space:nowrap;">' + (r.rank ? '<span class="reg-badge">' + escapeHtml(r.rank) + '</span>' : '—') + '</td>' +
-          '<td style="white-space:nowrap;">' + escapeHtml(cat ? cat.name : "—") + '</td>' +
-          '<td style="white-space:nowrap;">' + statusHtml + '</td>' +
+          '<td>' + statusHtml + '</td>' +
           '<td style="white-space:nowrap;">' +
             '<div style="display:inline-flex; gap:4px;">' +
-              '<button class="btn btn-outline btn-sm reg-send-btn" data-id="' + r.id + '" title="Добавить / обновить в «Участники и группы»">➕</button>' +
+              '<button class="btn btn-outline btn-sm reg-send-btn" data-id="' + r.id + '" title="Добавить в лигу/группу текущего турнира">➕</button>' +
               '<button class="btn btn-outline btn-sm reg-edit-btn" data-id="' + r.id + '" title="Редактировать">✏️</button>' +
-              '<button class="btn btn-danger-outline btn-sm reg-del-btn" data-id="' + r.id + '" title="Удалить из базы">🗑</button>' +
+              '<button class="btn btn-danger-outline btn-sm reg-del-btn" data-id="' + r.id + '" title="Удалить из реестра">🗑</button>' +
             '</div>' +
           '</td>' +
         '</tr>';
-    }).join("") : '<tr><td colspan="11" class="muted" style="text-align:center; padding:18px;">База участников пуста. Заполните форму выше, чтобы зарегистрировать первого участника.</td></tr>';
+    }).join("") : '<tr><td colspan="9" class="muted" style="text-align:center; padding:18px;">Реестр игроков пуст. Заполните форму выше, чтобы добавить первого игрока.</td></tr>';
 
     panel.innerHTML = '' +
       '<div class="card">' +
         '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px;">' +
           '<div>' +
-            '<h2>📝 Регистрация участников</h2>' +
-            '<p class="muted">База хранится отдельно от результатов турнира и может использоваться в других турнирах. Все поля (кроме лиги) автоматически попадают в Word-протокол, а участники переносятся в «Участники и группы».</p>' +
+            '<h2>🗂 Реестр игроков</h2>' +
+            '<p class="muted">Общий реестр игроков для всех турниров. Добавляйте сюда игроков один раз и берите нужных в любую лигу и группу конкретного турнира. В Word-протокол данные подставляются автоматически.</p>' +
           '</div>' +
           '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-            '<button class="btn btn-outline btn-sm" id="regExportBtn">📤 Экспорт базы</button>' +
-            '<button class="btn btn-outline btn-sm" id="regImportBtn">📥 Импорт базы</button>' +
+            '<button class="btn btn-outline btn-sm" id="regExportBtn">📤 Экспорт реестра</button>' +
+            '<button class="btn btn-outline btn-sm" id="regImportBtn">📥 Импорт реестра</button>' +
             '<input type="file" id="regImportInput" accept="application/json,.json" style="display:none;" />' +
           '</div>' +
         '</div>' +
         '<div class="reg-form-grid">' +
           '<div class="reg-field"><label>Город</label><input type="text" id="regCity" placeholder="Тверь" value="' + escapeAttr(editing ? editing.city : "") + '" /></div>' +
-          '<div class="reg-field"><label>Клуб</label><input type="text" id="regClub" placeholder="СШОР / Клуб «Булат»" value="' + escapeAttr(editing ? editing.club : "") + '" /></div>' +
           '<div class="reg-field"><label>Фамилия *</label><input type="text" id="regLastName" placeholder="Иванов" value="' + escapeAttr(editing ? editing.lastName : "") + '" /></div>' +
           '<div class="reg-field"><label>Имя *</label><input type="text" id="regFirstName" placeholder="Иван" value="' + escapeAttr(editing ? editing.firstName : "") + '" /></div>' +
           '<div class="reg-field"><label>Отчество</label><input type="text" id="regMiddleName" placeholder="Иванович" value="' + escapeAttr(editing ? editing.middleName : "") + '" /></div>' +
           '<div class="reg-field"><label>Дата рождения</label><input type="date" id="regBirthDate" value="' + escapeAttr(editing ? editing.birthDate : "") + '" /></div>' +
           '<div class="reg-field"><label>Спортивная квалификация</label><select id="regRank">' + rankOpts + '</select></div>' +
-          '<div class="reg-field"><label>Лига (для распределения в группы)</label><select id="regLeague">' + leagueOpts + '</select></div>' +
+          (editing ? '' : '<div class="reg-field"><label>Сразу добавить в лигу</label><select id="regLeague">' + leagueOpts + '</select></div>') +
+          (editing ? '' : '<div class="reg-field"><label>Группа</label><select id="regTargetGroup" disabled><option value="">— Сначала выберите лигу —</option></select></div>') +
         '</div>' +
-        '<div class="toolbar" style="justify-content:space-between; margin-top:14px;">' +
-          '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">' +
-            '<label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer;">' +
-              '<input type="checkbox" id="regAutoAdd" checked /> Автоматически добавить в «Участники и группы»' +
-            '</label>' +
-            '<select id="regTargetGroup" style="font-size:0.82rem;">' + groupOpts + '</select>' +
-          '</div>' +
-          '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-            (editing ? '<button class="btn btn-outline btn-sm" id="regCancelEditBtn">Отмена</button>' : '') +
-            '<button class="btn btn-primary" id="regSaveBtn">' + (editing ? "💾 Сохранить изменения" : "➕ Зарегистрировать") + '</button>' +
-          '</div>' +
+        '<div class="toolbar" style="justify-content:flex-end; margin-top:14px;">' +
+          (editing ? '<button class="btn btn-outline btn-sm" id="regCancelEditBtn">Отмена</button>' : '') +
+          '<button class="btn btn-primary" id="regSaveBtn">' + (editing ? "💾 Сохранить изменения" : "➕ Добавить в реестр") + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="card">' +
         '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">' +
-          '<h3 style="margin:0;">Зарегистрированные участники (' + filtered.length + ' / ' + registry.length + ')</h3>' +
+          '<h3 style="margin:0;">Игроки в общем реестре (' + filtered.length + ' / ' + registry.length + ')</h3>' +
           '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
-            '<select id="regFilterLeague">' + filterLeagueOpts + '</select>' +
+            '<select id="regFilterStatus">' +
+              '<option value="all"' + (regFilterStatus === "all" ? " selected" : "") + '>Все игроки</option>' +
+              '<option value="in"' + (regFilterStatus === "in" ? " selected" : "") + '>В текущем турнире</option>' +
+              '<option value="out"' + (regFilterStatus === "out" ? " selected" : "") + '>Не в турнире</option>' +
+            '</select>' +
             '<input type="text" id="regSearch" placeholder="🔍 Поиск…" value="' + escapeAttr(regSearch) + '" style="min-width:170px;" />' +
-            '<button class="btn btn-accent btn-sm" id="regSyncAllBtn" title="Добавить или обновить всех зарегистрированных участников в их лигах">🔄 Перенести всех в группы</button>' +
           '</div>' +
         '</div>' +
         '<div class="table-wrap">' +
           '<table>' +
             '<thead>' +
               '<tr>' +
-                '<th>#</th><th>Город</th><th>Клуб</th><th>Фамилия</th><th>Имя</th><th>Отчество</th><th>Дата рождения</th><th>Квалификация</th><th>Лига</th><th>В группах</th><th>Действия</th>' +
+                '<th>#</th><th>Город</th><th>Фамилия</th><th>Имя</th><th>Отчество</th><th>Дата рождения</th><th>Квалификация</th><th>В текущем турнире</th><th>Действия</th>' +
               '</tr>' +
             '</thead>' +
             '<tbody>' + trs + '</tbody>' +
@@ -2722,15 +2634,22 @@ function escapeAttr(str) {
         '</div>' +
       '</div>';
 
-    // При смене лиги обновляем список групп
     const leagueSel = document.getElementById("regLeague");
     const groupSel = document.getElementById("regTargetGroup");
-    leagueSel.onchange = function () {
-      const cat = state.categories.find(function (c) { return c.id === leagueSel.value; });
-      groupSel.innerHTML = cat ? cat.groups.map(function (g) {
-        return '<option value="' + escapeAttr(g.id) + '">' + escapeHtml(g.name) + ' (' + g.players.length + ' уч.)</option>';
-      }).join("") : '<option value="">Нет групп</option>';
-    };
+    if (leagueSel && groupSel) {
+      leagueSel.onchange = function () {
+        if (!leagueSel.value) {
+          groupSel.disabled = true;
+          groupSel.innerHTML = '<option value="">— Сначала выберите лигу —</option>';
+          return;
+        }
+        const cat = state.categories.find(function (c) { return c.id === leagueSel.value; });
+        groupSel.disabled = false;
+        groupSel.innerHTML = cat ? cat.groups.map(function (g) {
+          return '<option value="' + escapeAttr(g.id) + '">' + escapeHtml(g.name) + ' (' + g.players.length + ' уч.)</option>';
+        }).join("") : '<option value="">Нет групп</option>';
+      };
+    }
 
     document.getElementById("regExportBtn").onclick = exportRegistryJson;
     document.getElementById("regImportBtn").onclick = function () { document.getElementById("regImportInput").click(); };
@@ -2753,57 +2672,39 @@ function escapeAttr(str) {
       const rec = {
         id: regEditingId || uid("reg"),
         city: document.getElementById("regCity").value.trim(),
-        club: document.getElementById("regClub").value.trim(),
         lastName: lastName,
         firstName: firstName,
         middleName: document.getElementById("regMiddleName").value.trim(),
         birthDate: document.getElementById("regBirthDate").value.trim(),
-        rank: document.getElementById("regRank").value,
-        leagueId: document.getElementById("regLeague").value
+        rank: document.getElementById("regRank").value
       };
 
-      const autoAdd = document.getElementById("regAutoAdd").checked;
-      const targetGroupId = document.getElementById("regTargetGroup").value;
+      const quickLeagueId = leagueSel ? leagueSel.value : "";
+      const quickGroupId = groupSel ? groupSel.value : "";
 
       if (regEditingId) {
         const idx = registry.findIndex(function (x) { return x.id === regEditingId; });
         if (idx !== -1) registry[idx] = rec;
+        syncPlayerNameAcrossTournament(rec.id, formatRegistryDisplayName(rec));
         regEditingId = null;
-        showToast("Данные участника обновлены", "success");
+        showToast("Данные игрока обновлены", "success");
       } else {
         registry.push(rec);
-        showToast("Участник зарегистрирован", "success");
+        showToast("Игрок добавлен в реестр", "success");
       }
 
       saveRegistry();
-      if (autoAdd && rec.leagueId) {
-        upsertRegistryPlayerIntoGroup(rec, targetGroupId);
+      if (quickLeagueId) {
+        addRegistryPlayerToGroup(rec, quickLeagueId, quickGroupId);
       }
       renderAll();
     };
 
-    document.getElementById("regFilterLeague").onchange = function (e) { regFilterLeague = e.target.value; renderTabRegistry(); };
+    document.getElementById("regFilterStatus").onchange = function (e) { regFilterStatus = e.target.value; renderTabRegistry(); };
     document.getElementById("regSearch").oninput = function (e) { regSearch = e.target.value; renderTabRegistry(); };
 
-    document.getElementById("regSyncAllBtn").onclick = function () {
-      if (!registry.length) { alert("В базе регистрации пока нет участников."); return; }
-      let count = 0;
-      registry.forEach(function (rec) {
-        if (rec.leagueId && upsertRegistryPlayerIntoGroup(rec, null)) count++;
-      });
-      renderAll();
-      showToast("Перенесено/обновлено в группах: " + count, "success");
-    };
-
     panel.querySelectorAll(".reg-send-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        const rec = registry.find(function (x) { return x.id === btn.dataset.id; });
-        if (!rec) return;
-        if (!rec.leagueId) { alert("У участника не выбрана лига."); return; }
-        upsertRegistryPlayerIntoGroup(rec, null);
-        renderAll();
-        showToast("Добавлено в «Участники и группы»", "success");
-      };
+      btn.onclick = function () { openAssignRegModal(btn.dataset.id); };
     });
 
     panel.querySelectorAll(".reg-edit-btn").forEach(function (btn) {
@@ -2816,12 +2717,12 @@ function escapeAttr(str) {
 
     panel.querySelectorAll(".reg-del-btn").forEach(function (btn) {
       btn.onclick = function () {
-        if (!confirm("Удалить участника из отдельной базы регистрации? (Из текущих групп он автоматически не удаляется.)")) return;
+        if (!confirm("Удалить игрока из общего реестра? (Из текущих групп он автоматически не удаляется.)")) return;
         registry = registry.filter(function (x) { return x.id !== btn.dataset.id; });
         if (regEditingId === btn.dataset.id) regEditingId = null;
         saveRegistry();
         renderTabRegistry();
-        showToast("Запись удалена из базы", "info");
+        showToast("Запись удалена из реестра", "info");
       };
     });
   }
@@ -2830,16 +2731,34 @@ function escapeAttr(str) {
     const panel = document.getElementById("panel-groups");
     const cat = getActiveCat();
     const totalPlayers = cat.groups.reduce(function (s, g) { return s + g.players.length; }, 0);
+
+    // Игроки, уже добавленные в эту категорию (чтобы не дублировать в выпадающем списке)
+    const usedRegIdsInCat = {};
+    cat.groups.forEach(function (g) {
+      g.players.forEach(function (p) { if (p.regId) usedRegIdsInCat[p.regId] = true; });
+    });
+    const availReg = registry
+      .filter(function (r) { return !usedRegIdsInCat[r.id]; })
+      .sort(function (a, b) {
+        return (a.lastName || "").localeCompare(b.lastName || "", "ru") || (a.firstName || "").localeCompare(b.firstName || "", "ru");
+      });
+
+    const availOptsHtml = availReg.length
+      ? '<option value="">— Выбрать из реестра игроков —</option>' + availReg.map(function (r) {
+          const extra = [r.city, r.birthDate ? formatBirthDateRu(r.birthDate) : ""].filter(Boolean).join(", ");
+          const label = formatRegistryDisplayName(r) + (extra ? (" (" + extra + ")") : "");
+          return '<option value="' + escapeAttr(r.id) + '">' + escapeHtml(label) + '</option>';
+        }).join("")
+      : '<option value="">' + (registry.length ? "Все игроки реестра уже в этой лиге" : "Реестр игроков пуст") + '</option>';
+
     let html = '' +
       '<div class="card">' +
         '<h2>' + escapeHtml(cat.name) + ': ' + totalPlayers + ' уч. · ' + cat.groups.length + ' групп(ы)</h2>' +
-        '<p class="muted">Добавляйте и удаляйте группы, переносите участников между группами и меняйте формат игр (15×3, 21×3, 1×30, 1×21, 1×15).</p>' +
+        '<p class="muted">Участников можно добавлять в любую группу только из «Реестра игроков». Переносите участников между группами и меняйте формат игр (15×3, 21×3, 1×30, 1×21, 1×15).</p>' +
         '<div class="toolbar admin-only">' +
-          '<button class="btn btn-outline btn-sm" id="addG3">+ Группа (3 уч.)</button>' +
-          '<button class="btn btn-outline btn-sm" id="addG4">+ Группа (4 уч.)</button>' +
-          '<button class="btn btn-outline btn-sm" id="addG0">+ Пустая группа</button>' +
+          '<button class="btn btn-outline btn-sm" id="addG0">+ Новая группа</button>' +
           '<button class="btn btn-outline btn-sm" id="shuffleCat">🎲 Случайная жеребьёвка</button>' +
-          '<button class="btn btn-outline btn-sm" id="bulkAddBtn">📋 Загрузить списком</button>' +
+          '<button class="btn btn-accent btn-sm" id="goToBaseBtn">🗂 Открыть реестр игроков</button>' +
           '<button class="btn btn-danger-outline btn-sm" id="resetCatScores">Сбросить счёт категории</button>' +
         '</div>' +
       '</div>' +
@@ -2848,11 +2767,15 @@ function escapeAttr(str) {
     cat.groups.forEach(function (g) {
       const fmtOpts = FORMATS.map(function (f) { return '<option value="' + f.value + '"' + (g.format === f.value ? " selected" : "") + '>' + f.label + '</option>'; }).join("");
       html += '<div class="group-card"><div class="group-head"><span class="group-title">' + escapeHtml(g.name) + '</span><div class="group-controls"><select class="g-fmt-sel" data-gid="' + g.id + '"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select><span class="count-badge">' + g.players.length + ' уч.</span><button class="btn btn-danger-outline btn-sm admin-only del-group-btn" data-gid="' + g.id + '">✕</button></div></div>';
-      g.players.forEach(function (p, idx) {
-        const moveOpts = cat.groups.map(function (tg) { return '<option value="' + tg.id + '"' + (tg.id === g.id ? " selected" : "") + '>' + escapeHtml(tg.name) + '</option>'; }).join("");
-        html += '<div class="player-row"><span class="player-idx">' + (idx + 1) + '</span><input type="text" class="pl-name-inp" data-gid="' + g.id + '" data-pid="' + p.id + '" value="' + escapeAttr(formatPlayerDisplay(p.name)) + '"' + (isAdminRole() ? "" : " disabled") + ' />' + (cat.groups.length > 1 && isAdminRole() ? '<select class="pl-move-sel" data-gid="' + g.id + '" data-pid="' + p.id + '">' + moveOpts + '</select>' : "") + '<button class="btn btn-danger-outline btn-sm admin-only del-pl-btn" data-gid="' + g.id + '" data-pid="' + p.id + '">✕</button></div>';
-      });
-      html += '<div class="add-player-row admin-only"><input type="text" class="new-pl-inp" data-gid="' + g.id + '" placeholder="ФИО (Клуб)" /><button class="btn btn-primary btn-sm add-pl-btn" data-gid="' + g.id + '">+ Добавить</button></div></div>';
+      if (g.players.length) {
+        g.players.forEach(function (p, idx) {
+          const moveOpts = cat.groups.map(function (tg) { return '<option value="' + tg.id + '"' + (tg.id === g.id ? " selected" : "") + '>' + escapeHtml(tg.name) + '</option>'; }).join("");
+          html += '<div class="player-row"><span class="player-idx">' + (idx + 1) + '</span><span class="player-name-text" title="' + escapeAttr(formatPlayerDisplay(p.name)) + '">' + escapeHtml(formatPlayerDisplay(p.name)) + '</span>' + (cat.groups.length > 1 && isAdminRole() ? '<select class="pl-move-sel" data-gid="' + g.id + '" data-pid="' + p.id + '">' + moveOpts + '</select>' : "") + '<button class="btn btn-danger-outline btn-sm admin-only del-pl-btn" data-gid="' + g.id + '" data-pid="' + p.id + '">✕</button></div>';
+        });
+      } else {
+        html += '<div class="muted" style="font-size:0.8rem; padding:6px 2px;">В группе пока нет участников.</div>';
+      }
+      html += '<div class="add-player-row admin-only"><select class="new-pl-sel" data-gid="' + g.id + '"' + (availReg.length ? "" : " disabled") + '>' + availOptsHtml + '</select><button class="btn btn-primary btn-sm add-pl-btn" data-gid="' + g.id + '"' + (availReg.length ? "" : " disabled") + '>+ Добавить</button></div></div>';
     });
     html += '</div>';
     panel.innerHTML = html;
@@ -2861,15 +2784,13 @@ function escapeAttr(str) {
       const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
       return "Группа " + (letters[cat.groups.length] || (cat.groups.length + 1));
     }
-    function addEmptyGroup(count) {
-      const players = [];
-      for (let i = 1; i <= count; i++) players.push(makePlayer("Участник " + i));
-      cat.groups.push({ id: uid("g"), name: nextGroupName(), format: "15x3", players: players, matches: buildRoundRobin(players) });
+    const b0 = document.getElementById("addG0");
+    if (b0) b0.onclick = function () {
+      cat.groups.push({ id: uid("g"), name: nextGroupName(), format: "15x3", players: [], matches: [] });
       saveState(); renderAll();
-    }
-    const b3 = document.getElementById("addG3"); if (b3) b3.onclick = function () { addEmptyGroup(3); };
-    const b4 = document.getElementById("addG4"); if (b4) b4.onclick = function () { addEmptyGroup(4); };
-    const b0 = document.getElementById("addG0"); if (b0) b0.onclick = function () { addEmptyGroup(0); };
+    };
+    const goBase = document.getElementById("goToBaseBtn");
+    if (goBase) goBase.onclick = function () { activeTab = "registry"; renderAll(); };
     const sh = document.getElementById("shuffleCat"); if (sh) sh.onclick = function () {
       if (!confirm("Перемешать всех участников между группами случайно?")) return;
       const all = [];
@@ -2880,11 +2801,6 @@ function escapeAttr(str) {
       cat.groups.forEach(function (g) { g.matches = buildRoundRobin(g.players); });
       cat.playoffs = []; saveState(); renderAll();
       showToast("Жеребьёвка выполнена", "success");
-    };
-    const ba = document.getElementById("bulkAddBtn"); if (ba) ba.onclick = function () {
-      document.getElementById("bulkGroupSelect").innerHTML = cat.groups.map(function (g) { return '<option value="' + g.id + '">' + escapeHtml(g.name) + '</option>'; }).join("");
-      document.getElementById("bulkTextarea").value = "";
-      document.getElementById("bulkModal").classList.add("open");
     };
     const rs = document.getElementById("resetCatScores"); if (rs) rs.onclick = function () {
       if (!confirm("Сбросить все очки и расписание в категории " + cat.name + "?")) return;
@@ -2902,19 +2818,6 @@ function escapeAttr(str) {
         const g = cat.groups.find(function (x) { return x.id === btn.dataset.gid; });
         if (g) g.matches.forEach(function (m) { removeMatchFromAllQueues(m.id); });
         cat.groups = cat.groups.filter(function (x) { return x.id !== btn.dataset.gid; });
-        saveState(); renderAll();
-      };
-    });
-    panel.querySelectorAll(".pl-name-inp").forEach(function (inp) {
-      inp.onchange = function () {
-        const g = cat.groups.find(function (x) { return x.id === inp.dataset.gid; });
-        const p = g && g.players.find(function (x) { return x.id === inp.dataset.pid; });
-        if (!p) return;
-        const edited = inp.value.trim();
-        if (!edited) { inp.value = formatPlayerDisplay(p.name); return; }
-        const clubMatch = p.name.match(/\s*\([^)]*\)/);
-        p.name = (!/\([^)]*\)/.test(edited) && clubMatch) ? (edited + clubMatch[0]) : edited;
-        g.matches.forEach(function (m) { if (m.p1Id === p.id) m.p1Name = p.name; if (m.p2Id === p.id) m.p2Name = p.name; });
         saveState(); renderAll();
       };
     });
@@ -2941,11 +2844,14 @@ function escapeAttr(str) {
     panel.querySelectorAll(".add-pl-btn").forEach(function (btn) {
       btn.onclick = function () {
         const g = cat.groups.find(function (x) { return x.id === btn.dataset.gid; });
-        const inp = panel.querySelector('.new-pl-inp[data-gid="' + btn.dataset.gid + '"]');
-        const name = inp ? inp.value.trim() : "";
-        if (!g || !name) return;
-        g.players.push(makePlayer(name));
-        syncMatchesForGroup(g); saveState(); renderAll();
+        const sel = panel.querySelector('.new-pl-sel[data-gid="' + btn.dataset.gid + '"]');
+        const regId = sel ? sel.value : "";
+        if (!g || !regId) { alert("Выберите игрока из реестра."); return; }
+        const rec = registry.find(function (r) { return r.id === regId; });
+        if (!rec) return;
+        addRegistryPlayerToGroup(rec, cat.id, g.id);
+        renderAll();
+        showToast("Игрок добавлен в " + g.name, "success");
       };
     });
   }
@@ -3024,9 +2930,9 @@ function escapeAttr(str) {
             const scoreText = formatMatchScoreLabel(m, g.format, qInfo);
             return '' +
               '<div class="gm-match-row ' + rowCls + '" data-mid="' + m.id + '">' +
-                '<span class="gm-match-player left ' + (res.winner === 1 ? "win" : "") + '" title="' + escapeAttr(formatPlayerDisplay(m.p1Name, true)) + '">' + (res.winner === 1 ? "✓ " : "") + escapeHtml(formatPlayerDisplay(m.p1Name)) + '</span>' +
+                '<span class="gm-match-player left ' + (res.winner === 1 ? "win" : "") + '" title="' + escapeAttr(formatPlayerDisplay(m.p1Name)) + '">' + (res.winner === 1 ? "✓ " : "") + escapeHtml(formatPlayerDisplay(m.p1Name)) + '</span>' +
                 '<button type="button" class="gm-score-btn ' + btnCls + ' open-score-btn" data-mid="' + m.id + '" title="Открыть ввод счёта">' + (m.status === "playing" ? '<span class="pulse-dot"></span> ' : '') + escapeHtml(scoreText) + '</button>' +
-                '<span class="gm-match-player right ' + (res.winner === 2 ? "win" : "") + '" title="' + escapeAttr(formatPlayerDisplay(m.p2Name, true)) + '">' + escapeHtml(formatPlayerDisplay(m.p2Name)) + (res.winner === 2 ? " ✓" : "") + '</span>' +
+                '<span class="gm-match-player right ' + (res.winner === 2 ? "win" : "") + '" title="' + escapeAttr(formatPlayerDisplay(m.p2Name)) + '">' + escapeHtml(formatPlayerDisplay(m.p2Name)) + (res.winner === 2 ? " ✓" : "") + '</span>' +
                 '<span class="gm-match-actions">' +
                   (isAdminRole() && m.status === "pending" ? '<select class="gm-q-sel admin-only" data-mid="' + m.id + '" title="Поставить в очередь корта">' + courtQueueOpts + '</select>' : '') +
                   (canScore() ? '<button type="button" class="gm-icon-btn staff-only print-match-btn" data-mid="' + m.id + '" title="Печать протокола">🖨</button>' : '') +
@@ -3370,9 +3276,7 @@ function escapeAttr(str) {
     if (podium && podium.first) {
       function pCard(cls, medal, place, name) {
         if (!name) return "";
-        const clubMatch = name.match(/\(([^)]+)\)/);
-        const clubText = clubMatch ? clubMatch[1] : "";
-        return '<div class="podium-card ' + cls + '"><div class="podium-medal">' + medal + '</div><div class="podium-place">' + place + '</div><div class="podium-name">' + escapeHtml(stripClub(name)) + '</div>' + (clubText ? '<div class="podium-sub">' + escapeHtml(clubText) + '</div>' : '') + '</div>';
+        return '<div class="podium-card ' + cls + '"><div class="podium-medal">' + medal + '</div><div class="podium-place">' + place + '</div><div class="podium-name">' + escapeHtml(formatPlayerDisplay(name)) + '</div></div>';
       }
       podiumHtml = '<div style="margin-bottom:16px;"><div class="gm-section-label">' + podium.source + '</div><div class="podium-grid">' +
         pCard("silver", "🥈", "2 место", podium.second) +
@@ -3386,10 +3290,10 @@ function escapeAttr(str) {
       const medal = i === 0 ? "🥇 1" : (i === 1 ? "🥈 2" : (i === 2 ? "🥉 3" : String(i + 1)));
       const diff = r.pf - r.pa;
       const diffCls = diff > 0 ? "diff-pos" : (diff < 0 ? "diff-neg" : "");
-      return '<tr class="' + cls + '"><td><strong>' + medal + '</strong></td><td><strong>' + escapeHtml(formatPlayerDisplay(r.name, true)) + '</strong></td><td>' + escapeHtml(r.groupName) + '</td><td>' + r.games + '</td><td><strong>' + r.wins + '</strong></td><td>' + r.gw + ':' + r.gl + '</td><td>' + r.pf + ':' + r.pa + '</td><td class="' + diffCls + '">' + (diff > 0 ? "+" : "") + diff + '</td></tr>';
+      return '<tr class="' + cls + '"><td><strong>' + medal + '</strong></td><td><strong>' + escapeHtml(formatPlayerDisplay(r.name)) + '</strong></td><td>' + escapeHtml(r.groupName) + '</td><td>' + r.games + '</td><td><strong>' + r.wins + '</strong></td><td>' + r.gw + ':' + r.gl + '</td><td>' + r.pf + ':' + r.pa + '</td><td class="' + diffCls + '">' + (diff > 0 ? "+" : "") + diff + '</td></tr>';
     }).join("");
 
-    panel.innerHTML = '<div class="card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;"><h2>' + escapeHtml(cat.name) + ' — Итоговая таблица</h2><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary btn-sm admin-only" id="exportCatWordBtn">📄 Word (категория)</button><button class="btn btn-outline btn-sm" id="printStandingsBtn">🖨 Печать</button><button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Экспорт CSV</button></div></div>' + podiumHtml + '<div class="table-wrap"><table><thead><tr><th>#</th><th>Участник (клуб)</th><th>Группа</th><th>Игр</th><th>Побед</th><th>Геймы</th><th>Очки</th><th>Разница</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>';
+    panel.innerHTML = '<div class="card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;"><h2>' + escapeHtml(cat.name) + ' — Итоговая таблица</h2><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary btn-sm admin-only" id="exportCatWordBtn">📄 Word (категория)</button><button class="btn btn-outline btn-sm" id="printStandingsBtn">🖨 Печать</button><button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Экспорт CSV</button></div></div>' + podiumHtml + '<div class="table-wrap"><table><thead><tr><th>#</th><th>Участник</th><th>Группа</th><th>Игр</th><th>Побед</th><th>Геймы</th><th>Очки</th><th>Разница</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>';
 
     const catWordBtn = document.getElementById("exportCatWordBtn");
     if (catWordBtn) catWordBtn.onclick = function () { exportTournamentWord(cat.id); };
@@ -3397,7 +3301,7 @@ function escapeAttr(str) {
     document.getElementById("printStandingsBtn").onclick = function () { window.print(); };
     document.getElementById("exportCsvBtn").onclick = function () {
       const lines = ["Место;Участник;Группа;Игры;Победы;Геймы;Очки;Разница"];
-      rows.forEach(function (r, i) { lines.push((i + 1) + ";" + formatPlayerDisplay(r.name, true) + ";" + r.groupName + ";" + r.games + ";" + r.wins + ";" + r.gw + ":" + r.gl + ";" + r.pf + ":" + r.pa + ";" + (r.pf - r.pa)); });
+      rows.forEach(function (r, i) { lines.push((i + 1) + ";" + formatPlayerDisplay(r.name) + ";" + r.groupName + ";" + r.games + ";" + r.wins + ";" + r.gw + ":" + r.gl + ";" + r.pf + ":" + r.pa + ";" + (r.pf - r.pa)); });
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = cat.id + "_results.csv"; a.click();
       showToast("CSV-файл скачан", "success");
@@ -3459,11 +3363,11 @@ function escapeAttr(str) {
       if (validIds.length !== rawIds.length) state.courtQueues[String(courtNum)] = validIds;
       const itemsHtml = validIds.length ? validIds.map(function (id, idx) {
         const r = findMatchRef(id);
-        const label = r.cat.name + ": " + formatPlayerDisplay(r.match.p1Name, false) + " — " + formatPlayerDisplay(r.match.p2Name, false);
+        const label = r.cat.name + ": " + formatPlayerDisplay(r.match.p1Name) + " — " + formatPlayerDisplay(r.match.p2Name);
         return '<div class="court-queue-item"><span class="court-queue-label" title="' + escapeAttr(label) + '">' + (idx + 1) + '. ' + escapeHtml(label) + '</span><button class="btn btn-outline btn-sm q-up-btn" data-court="' + courtNum + '" data-idx="' + idx + '"' + (idx === 0 ? " disabled" : "") + '>▲</button><button class="btn btn-outline btn-sm q-down-btn" data-court="' + courtNum + '" data-idx="' + idx + '"' + (idx === validIds.length - 1 ? " disabled" : "") + '>▼</button><button class="btn btn-primary btn-sm q-start-btn" data-court="' + courtNum + '" data-mid="' + id + '">▶</button><button class="btn btn-danger-outline btn-sm q-del-btn" data-court="' + courtNum + '" data-idx="' + idx + '">✕</button></div>';
       }).join("") : '<div class="muted" style="font-size:0.74rem;">Очередь корта пуста</div>';
       const availOpts = queue.filter(function (q) { return !validIds.includes(q.match.id); }).slice(0, 40).map(function (q) {
-        return '<option value="' + q.match.id + '">' + escapeHtml(q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name, false) + ' — ' + formatPlayerDisplay(q.match.p2Name, false)) + '</option>';
+        return '<option value="' + q.match.id + '">' + escapeHtml(q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name) + ' — ' + formatPlayerDisplay(q.match.p2Name)) + '</option>';
       }).join("");
       return '<div class="court-queue-box admin-only"><div class="court-queue-title"><span>📌 Очередь корта ' + courtNum + '</span><span>' + validIds.length + '</span></div>' + itemsHtml + '<div class="queue-add-row"><select class="q-add-sel" data-court="' + courtNum + '"><option value="">— Выбрать игру в очередь —</option>' + availOpts + '</select><button class="btn btn-outline btn-sm q-add-btn" data-court="' + courtNum + '">+ В очередь</button></div></div>';
     }
@@ -3482,8 +3386,8 @@ function escapeAttr(str) {
       } else {
         const qIds = getCourtQueueIds(c);
         const firstQueued = qIds.map(findMatchRef).find(function (r) { return r && r.match.status === "pending"; });
-        const qOpts = queue.slice(0, 25).map(function (q) { return '<option value="' + q.match.id + '">' + escapeHtml(q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name, false) + ' — ' + formatPlayerDisplay(q.match.p2Name, false)) + '</option>'; }).join("");
-        courtsHtml += '<div class="court-card free"><div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-done">Свободен</span></div><div class="muted">' + (firstQueued ? ('Следующий в очереди: <strong>' + escapeHtml(formatPlayerDisplay(firstQueued.match.p1Name, false) + ' — ' + formatPlayerDisplay(firstQueued.match.p2Name, false)) + '</strong>') : 'Ожидает назначения матча') + '</div><div class="court-assign-box admin-only"><select class="assign-sel" data-court="' + c + '"><option value="">— Авто (очередь корта / общий) —</option>' + qOpts + '</select><button class="btn btn-primary btn-sm assign-btn" data-court="' + c + '">▶ Назначить на корт</button></div>' + buildQueueBoxHTML(c) + '</div>';
+        const qOpts = queue.slice(0, 25).map(function (q) { return '<option value="' + q.match.id + '">' + escapeHtml(q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name) + ' — ' + formatPlayerDisplay(q.match.p2Name)) + '</option>'; }).join("");
+        courtsHtml += '<div class="court-card free"><div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-done">Свободен</span></div><div class="muted">' + (firstQueued ? ('Следующий в очереди: <strong>' + escapeHtml(formatPlayerDisplay(firstQueued.match.p1Name) + ' — ' + formatPlayerDisplay(firstQueued.match.p2Name)) + '</strong>') : 'Ожидает назначения матча') + '</div><div class="court-assign-box admin-only"><select class="assign-sel" data-court="' + c + '"><option value="">— Авто (очередь корта / общий) —</option>' + qOpts + '</select><button class="btn btn-primary btn-sm assign-btn" data-court="' + c + '">▶ Назначить на корт</button></div>' + buildQueueBoxHTML(c) + '</div>';
       }
     }
 
@@ -3599,11 +3503,6 @@ function escapeAttr(str) {
   }
 
   document.querySelectorAll(".tab-btn").forEach(function (btn) { btn.onclick = function () { activeTab = btn.dataset.tab; renderAll(); }; });
-  document.getElementById("clubToggleBtn").onclick = function () {
-    showClubsGlobal = !showClubsGlobal;
-    localStorage.setItem(CLUB_PREF_KEY, showClubsGlobal ? "1" : "0");
-    renderAll();
-  };
   document.getElementById("exportJsonBtn").onclick = exportTournamentJson;
   document.getElementById("importJsonBtn").onclick = function () { document.getElementById("importJsonInput").click(); };
   document.getElementById("importJsonInput").onchange = function (e) { const file = e.target.files && e.target.files[0]; if (file) importTournamentJson(file); e.target.value = ""; };
@@ -3630,20 +3529,12 @@ function escapeAttr(str) {
   document.getElementById("logoutBtn").onclick = function () { role = "viewer"; if (activeTab === "registry") activeTab = "groups"; closeScoreboard(); closeMatchScoreModal(); renderAll(); showToast("Вы перешли в режим зрителя", "info"); };
   document.getElementById("matchScoreModal").addEventListener("click", function (e) { if (e.target.id === "matchScoreModal") closeMatchScoreModal(); });
   document.getElementById("scoreboardModal").addEventListener("click", function (e) { if (e.target.id === "scoreboardModal") closeScoreboard(); });
-  document.getElementById("cancelBulkBtn").onclick = function () { document.getElementById("bulkModal").classList.remove("open"); };
-  document.getElementById("bulkModal").addEventListener("click", function (e) { if (e.target.id === "bulkModal") document.getElementById("bulkModal").classList.remove("open"); });
-  document.getElementById("confirmBulkBtn").onclick = function () {
-    const cat = getActiveCat(), gid = document.getElementById("bulkGroupSelect").value;
-    const g = cat.groups.find(function (x) { return x.id === gid; });
-    const lines = document.getElementById("bulkTextarea").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
-    if (g && lines.length) { lines.forEach(function (name) { g.players.push(makePlayer(name)); }); syncMatchesForGroup(g); saveState(); showToast("Добавлено участников: " + lines.length, "success"); }
-    document.getElementById("bulkModal").classList.remove("open"); renderAll();
-  };
+  document.getElementById("assignRegModal").addEventListener("click", function (e) { if (e.target.id === "assignRegModal") document.getElementById("assignRegModal").classList.remove("open"); });
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       document.getElementById("loginModal").classList.remove("open");
-      document.getElementById("bulkModal").classList.remove("open");
+      document.getElementById("assignRegModal").classList.remove("open");
       closeMatchScoreModal();
       closeScoreboard();
     }
