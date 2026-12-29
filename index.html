@@ -994,6 +994,7 @@
 
 <div class="cat-bar-wrap" id="catBarWrap">
   <div class="cat-bar" id="catBar"></div>
+  <button class="btn btn-outline btn-sm admin-only" id="renameCatBtn" title="Переименовать выбранную лигу" style="flex-shrink:0;">✏️ Переименовать</button>
 </div>
 
 <section id="panel-registry" class="panel"></section>
@@ -2505,10 +2506,30 @@ function escapeAttr(str) {
     });
   }
 
+  function renameCategory(catId) {
+    if (!isAdminRole()) return;
+    const cat = state.categories.find(function (c) { return c.id === catId; });
+    if (!cat) return;
+    const next = prompt("Новое название лиги:", cat.name);
+    if (next === null) return;
+    const trimmed = next.trim();
+    if (!trimmed) {
+      alert("Название лиги не может быть пустым.");
+      return;
+    }
+    if (trimmed === cat.name) return;
+    cat.name = trimmed;
+    saveState();
+    renderAll();
+    showToast("Лига переименована: " + trimmed, "success");
+  }
+
   function renderCatBar() {
     const wrap = document.getElementById("catBarWrap");
     const bar = document.getElementById("catBar");
     wrap.style.display = (activeTab === "schedule" || activeTab === "registry") ? "none" : "flex";
+    const renBtn = document.getElementById("renameCatBtn");
+    if (renBtn) renBtn.onclick = function () { renameCategory(activeCatId); };
 
     bar.innerHTML = state.categories.map(function (c) {
       const st = getCatMatchStats(c);
@@ -2756,6 +2777,7 @@ function escapeAttr(str) {
         '<h2>' + escapeHtml(cat.name) + ': ' + totalPlayers + ' уч. · ' + cat.groups.length + ' групп(ы)</h2>' +
         '<p class="muted">Участников можно добавлять в любую группу только из «Реестра игроков». Переносите участников между группами и меняйте формат игр (15×3, 21×3, 1×30, 1×21, 1×15).</p>' +
         '<div class="toolbar admin-only">' +
+          '<button class="btn btn-outline btn-sm" id="renameCatInGroupsBtn">✏️ Переименовать лигу</button>' +
           '<button class="btn btn-outline btn-sm" id="addG0">+ Новая группа</button>' +
           '<button class="btn btn-outline btn-sm" id="shuffleCat">🎲 Случайная жеребьёвка</button>' +
           '<button class="btn btn-accent btn-sm" id="goToBaseBtn">🗂 Открыть реестр игроков</button>' +
@@ -2784,6 +2806,8 @@ function escapeAttr(str) {
       const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
       return "Группа " + (letters[cat.groups.length] || (cat.groups.length + 1));
     }
+    const rcg = document.getElementById("renameCatInGroupsBtn");
+    if (rcg) rcg.onclick = function () { renameCategory(cat.id); };
     const b0 = document.getElementById("addG0");
     if (b0) b0.onclick = function () {
       cat.groups.push({ id: uid("g"), name: nextGroupName(), format: "15x3", players: [], matches: [] });
