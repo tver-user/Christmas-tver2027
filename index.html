@@ -2270,16 +2270,16 @@
       setsHtml += '</div>';
 
       const stBadge = m.status === "done"
-        ? '<span class="status-pill st-done">Готово</span>'
+        ? '<span class="status-pill st-done">Завершено</span>'
         : (m.status === "playing"
           ? '<span class="status-pill st-playing">Игра</span>'
-          : '<span class="status-pill st-pending">Ждёт</span>');
+          : '<span class="status-pill st-pending">Ожидание</span>');
 
       const stCell = isAdminRole()
         ? '<select data-act="status" data-mid="' + m.id + '">' +
-            '<option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ждёт</option>' +
+            '<option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ожидание</option>' +
             '<option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Игра</option>' +
-            '<option value="done"' + (m.status === "done" ? " selected" : "") + '>Готово</option>' +
+            '<option value="done"' + (m.status === "done" ? " selected" : "") + '>Завершено</option>' +
           '</select>'
         : stBadge;
 
