@@ -1164,21 +1164,21 @@
   }
 
   function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """);
-  }
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-  function escapeAttr(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&")
-      .replace(/"/g, """)
-      .replace(/'/g, "'")
-      .replace(/</g, "<")
-      .replace(/>/g, ">");
-  }
+function escapeAttr(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
 
   function getFormatInfo(fmt) {
     return FORMATS.find(function (f) { return f.value === fmt; }) || FORMATS[0];
