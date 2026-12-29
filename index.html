@@ -943,6 +943,7 @@
     <button class="btn btn-glass btn-sm admin-only" id="exportJsonBtn" title="Скачать полный бэкап турнира в JSON">📤 Экспорт JSON</button>
     <button class="btn btn-glass btn-sm admin-only" id="importJsonBtn" title="Загрузить данные турнира из JSON">📥 Импорт JSON</button>
     <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+    <button class="btn btn-glass btn-sm admin-only" id="exportWordBtn" title="Сформировать полный протокол турнира в Word">📄 Протокол Word</button>
     <button class="btn btn-glass btn-sm admin-only" id="copyViewerBtn">🔗 Ссылка зрителям</button>
     <button class="btn btn-danger-glass btn-sm admin-only" id="resetAllBtn" title="Сбросить все результаты, корты и статусы во всех категориях">🗑 Сбросить</button>
     <div class="counter-box" title="Сыграно матчей / всего матчей в турнире">
@@ -1002,7 +1003,7 @@
     <h3>📋 Загрузить списком</h3>
     <p class="muted" style="margin-bottom:8px;">По одному участнику на строку (например: Иванов Иван (СШОР)):</p>
     <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)
-Петров Пётр (Клуб &quot;Булат&quot;)"></textarea>
+Петров Пётр (Клуб "Булат")"></textarea>
     <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
       <label class="muted">Добавить в группу:</label>
       <select id="bulkGroupSelect" style="flex:1;"></select>
@@ -1106,19 +1107,19 @@
 
   function escapeHtml(str) {
     return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
   }
 
   function escapeAttr(str) {
     return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+      .replace(/&/g, "&")
+      .replace(/"/g, """)
+      .replace(/'/g, "'")
+      .replace(/</g, "<")
+      .replace(/>/g, ">");
   }
 
   function getFormatInfo(fmt) {
@@ -1433,6 +1434,231 @@
     a.download = "tournament_backup_" + new Date().toISOString().slice(0, 10) + ".json";
     a.click();
     showToast("JSON-бэкап скачан", "success");
+  }
+
+  function parsePlayerForWord(rawName) {
+    const cleaned = String(rawName || "").replace(/🚩/g, "").replace(/\s+/g, " ").trim();
+    const clubMatch = cleaned.match(/\(([^)]+)\)/);
+    const club = clubMatch ? clubMatch[1].trim() : "";
+    const fio = cleaned.replace(/\s*\([^)]*\)/g, "").trim();
+    const parts = fio.split(/\s+/).filter(Boolean);
+    return {
+      full: fio || cleaned,
+      club: club,
+      lastName: parts[0] || "",
+      firstName: parts[1] || "",
+      middleName: parts.slice(2).join(" ") || ""
+    };
+  }
+
+  function mapPlayoffEventName(m) {
+    const code = m.code || "";
+    if (code === "QF1" || code === "QF2") return "Четвертьфинал";
+    if (code === "SF1" || code === "SF2") return "Полуфинал";
+    if (code === "F") return "ФИНАЛ";
+    if (code === "P3") return "III место";
+    if (code === "P5") return "V место";
+    if (code === "P7") return "VII место";
+    if (code === "P9") return "IX место";
+    if (code === "CSF1" || code === "CSF2") return "Утеш. полуфинал";
+    return m.label || "Игра за места";
+  }
+
+  function buildWordMatchTable(matches, format, eventResolver) {
+    const info = getFormatInfo(format);
+    let rowsHtml = "";
+    matches.forEach(function (m, idx) {
+      const p1 = parsePlayerForWord(m.p1Name).full || "TBD";
+      const p2 = parsePlayerForWord(m.p2Name).full || "TBD";
+      const res = matchWinner(m, format);
+      const hasAnyScore = m.scores.some(function (s) { return s[0] !== "" && s[1] !== ""; });
+      const w1 = hasAnyScore ? res.w1 : "";
+      const w2 = hasAnyScore ? res.w2 : "";
+
+      function cellPair(gi) {
+        if (gi >= info.games) return "<td></td><td></td>";
+        const s1 = m.scores[gi][0] === "" ? "" : escapeHtml(m.scores[gi][0]);
+        const s2 = m.scores[gi][1] === "" ? "" : escapeHtml(m.scores[gi][1]);
+        return "<td>" + s1 + "</td><td>" + s2 + "</td>";
+      }
+
+      rowsHtml +=
+        "<tr>" +
+          "<td class=\"num\">" + (idx + 1) + "</td>" +
+          "<td class=\"name\">" + escapeHtml(p1) + "</td>" +
+          "<td class=\"name\">" + escapeHtml(p2) + "</td>" +
+          "<td class=\"num\"><b>" + w1 + "</b></td>" +
+          "<td class=\"num\"><b>" + w2 + "</b></td>" +
+          cellPair(0) +
+          cellPair(1) +
+          cellPair(2) +
+          "<td class=\"ev\">" + escapeHtml(eventResolver(m)) + "</td>" +
+        "</tr>";
+    });
+
+    if (!rowsHtml) {
+      rowsHtml = '<tr><td colspan="12" style="text-align:center;color:#64748b;">Матчи отсутствуют</td></tr>';
+    }
+
+    return '' +
+      '<table class="proto-table">' +
+        '<thead>' +
+          '<tr>' +
+            '<th style="width:26pt;">№</th>' +
+            '<th style="width:130pt;">Игрок 1</th>' +
+            '<th style="width:130pt;">Игрок 2</th>' +
+            '<th colspan="2" style="width:52pt;">Счёт по партиям</th>' +
+            '<th colspan="2" style="width:46pt;">I партия</th>' +
+            '<th colspan="2" style="width:46pt;">II партия</th>' +
+            '<th colspan="2" style="width:46pt;">III партия</th>' +
+            '<th style="width:92pt;">СОБЫТИЕ</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody>' + rowsHtml + '</tbody>' +
+      '</table>';
+  }
+
+  function exportTournamentWord(onlyCatId) {
+    if (!isAdminRole()) return;
+
+    const cats = onlyCatId
+      ? state.categories.filter(function (c) { return c.id === onlyCatId; })
+      : state.categories;
+
+    if (!cats.length) {
+      alert("Нет данных для формирования протокола.");
+      return;
+    }
+
+    const seen = {};
+    const participants = [];
+    cats.forEach(function (cat) {
+      cat.groups.forEach(function (g) {
+        g.players.forEach(function (p) {
+          const parsed = parsePlayerForWord(p.name);
+          const key = (parsed.full + "|" + parsed.club).toLowerCase();
+          if (!seen[key] && parsed.full) {
+            seen[key] = true;
+            participants.push(parsed);
+          }
+        });
+      });
+    });
+    participants.sort(function (a, b) {
+      return a.lastName.localeCompare(b.lastName, "ru") || a.firstName.localeCompare(b.firstName, "ru");
+    });
+
+    const participantsRows = participants.map(function (p) {
+      return '' +
+        '<tr>' +
+          '<td>' + escapeHtml(p.club || "Тверь") + '</td>' +
+          '<td>' + escapeHtml(p.lastName) + '</td>' +
+          '<td>' + escapeHtml(p.firstName) + '</td>' +
+          '<td>' + escapeHtml(p.middleName) + '</td>' +
+          '<td></td>' +
+          '<td></td>' +
+        '</tr>';
+    }).join("");
+
+    let sectionsHtml = "";
+    cats.forEach(function (cat) {
+      const catPlayers = [];
+      cat.groups.forEach(function (g) {
+        g.players.forEach(function (p) {
+          catPlayers.push(parsePlayerForWord(p.name).full);
+        });
+      });
+
+      sectionsHtml += '<div class="page-break"></div>';
+      sectionsHtml += '<h2 class="cat-title">' + escapeHtml(cat.name) + '</h2>';
+      if (catPlayers.length) {
+        sectionsHtml += '<p class="players-list"><b>Участники:</b> ' + escapeHtml(catPlayers.join(", ")) + '</p>';
+      }
+
+      cat.groups.forEach(function (g) {
+        if (cat.groups.length > 1) {
+          sectionsHtml += '<h3 class="sub-title">' + escapeHtml(g.name) + '</h3>';
+        }
+        sectionsHtml += buildWordMatchTable(g.matches, g.format, function () {
+          return "Игра в группе";
+        });
+      });
+
+      if (cat.playoffs && cat.playoffs.length) {
+        sectionsHtml += '<h3 class="sub-title">Игры за места</h3>';
+        sectionsHtml += buildWordMatchTable(cat.playoffs, cat.playoffFormat, mapPlayoffEventName);
+      }
+    });
+
+    const todayStr = new Date().toLocaleDateString("ru-RU");
+    const docTitle = onlyCatId
+      ? "Протокол_" + cats[0].name.replace(/\s+/g, "_")
+      : "Протокол_Рождество_в_Твери_2026";
+
+    const docHtml = '' +
+      '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+            'xmlns:w="urn:schemas-microsoft-com:office:word" ' +
+            'xmlns="http://www.w3.org/TR/REC-html40">' +
+      '<head>' +
+        '<meta charset="utf-8" />' +
+        '<title>' + escapeHtml(docTitle) + '</title>' +
+        '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->' +
+        '<style>' +
+          '@page { size: A4 landscape; margin: 1.2cm 1.2cm 1.2cm 1.2cm; }' +
+          'body { font-family: "Times New Roman", serif; font-size: 10pt; color: #000; }' +
+          'h1 { font-size: 14pt; text-align: center; margin: 0 0 4pt 0; }' +
+          '.doc-sub { font-size: 10pt; text-align: center; margin: 0 0 12pt 0; color: #333; }' +
+          'h2.cat-title { font-size: 13pt; margin: 10pt 0 6pt 0; background: #e2e8f0; padding: 4pt 6pt; border: 1pt solid #000; }' +
+          'h3.sub-title { font-size: 11pt; margin: 10pt 0 4pt 0; }' +
+          '.players-list { font-size: 9.5pt; margin: 0 0 8pt 0; line-height: 1.3; }' +
+          'table { border-collapse: collapse; width: 100%; margin-bottom: 10pt; }' +
+          'th, td { border: 0.75pt solid #000; padding: 3pt 4pt; font-size: 9.5pt; vertical-align: middle; }' +
+          'th { background: #f1f5f9; font-weight: bold; text-align: center; }' +
+          'td.num { text-align: center; width: 22pt; }' +
+          'td.name { text-align: left; }' +
+          'td.ev { text-align: center; font-size: 9pt; }' +
+          '.page-break { page-break-before: always; }' +
+          '.sign-block { margin-top: 20pt; width: 100%; border: none; }' +
+          '.sign-block td { border: none; padding: 6pt 4pt; font-size: 10pt; }' +
+        '</style>' +
+      '</head>' +
+      '<body>' +
+        '<h1>X ПЕРВЕНСТВО ТВЕРСКОЙ ОБЛАСТИ «РОЖДЕСТВО В ТВЕРИ»</h1>' +
+        '<p class="doc-sub">Протокол соревнований · Сформировано: ' + todayStr + '</p>' +
+        '<h3>Список участников</h3>' +
+        '<table>' +
+          '<thead>' +
+            '<tr>' +
+              '<th>Город / Клуб</th>' +
+              '<th>Фамилия</th>' +
+              '<th>Имя</th>' +
+              '<th>Отчество</th>' +
+              '<th>Дата рождения</th>' +
+              '<th>Спортивная квалификация</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody>' + (participantsRows || '<tr><td colspan="6" style="text-align:center;">Участники отсутствуют</td></tr>') + '</tbody>' +
+        '</table>' +
+        sectionsHtml +
+        '<table class="sign-block">' +
+          '<tr>' +
+            '<td style="width:50%;">Главный судья: _______________________ / _________________ /</td>' +
+            '<td style="width:50%;">Главный секретарь: _______________________ / _________________ /</td>' +
+          '</tr>' +
+        '</table>' +
+      '</body></html>';
+
+    const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = docTitle + ".doc";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 500);
+    showToast("Протокол Word сформирован", "success");
   }
 
   function importTournamentJson(file) {
@@ -2519,13 +2745,11 @@
       const byCode = {};
       cat.playoffs.forEach(function (m) { byCode[m.code] = m; });
 
-      // 1) Визуальная сетка основного плей-офф
       if (byCode.SF1 && byCode.SF2 && byCode.F) {
         const cols = [];
         const edges = [];
 
         if (byCode.QF1 && byCode.QF2) {
-          // QF2 над QF1, чтобы стрелки QF2->SF1 и QF1->SF2 шли параллельно без пересечений
           cols.push({ title: "1/4 финала", matches: [byCode.QF2, byCode.QF1] });
           edges.push({ from: "QF2", to: "SF1", kind: "win", toSlot: 2 });
           edges.push({ from: "QF1", to: "SF2", kind: "win", toSlot: 2 });
@@ -2552,7 +2776,6 @@
         html += buildVisualBracketCard("🏆 Турнирная сетка плей-офф", cols, edges, cat.playoffFormat, queuedMap, cols.length);
       }
 
-      // 2) Визуальная сетка утешительного турнира (если есть CSF1, CSF2 -> P7, P9)
       if (byCode.CSF1 && byCode.CSF2 && byCode.P7) {
         const cCols = [
           { title: "Утешительные 1/2", matches: [byCode.CSF1, byCode.CSF2] },
@@ -2569,7 +2792,6 @@
         html += buildVisualBracketCard("🎯 Сетка утешительных матчей", cCols, cEdges, cat.playoffFormat, queuedMap, 2);
       }
 
-      // 3) Детальные карточки для быстрого табличного ввода и управления кортами
       const main = cat.playoffs.filter(function (m) { return m.stage === "playoff"; });
       const cons = cat.playoffs.filter(function (m) { return m.stage === "consolation"; });
       if (main.length) html += '<div class="card"><h3>📝 Основной плей-офф — детальное управление</h3><div class="matches-grid">' + main.map(function (m) { return renderMatchCardHTML({ match: m, format: cat.playoffFormat, label: m.label }); }).join("") + '</div></div>';
@@ -2655,7 +2877,10 @@
       return '<tr class="' + cls + '"><td><strong>' + medal + '</strong></td><td><strong>' + escapeHtml(formatPlayerDisplay(r.name, true)) + '</strong></td><td>' + escapeHtml(r.groupName) + '</td><td>' + r.games + '</td><td><strong>' + r.wins + '</strong></td><td>' + r.gw + ':' + r.gl + '</td><td>' + r.pf + ':' + r.pa + '</td><td class="' + diffCls + '">' + (diff > 0 ? "+" : "") + diff + '</td></tr>';
     }).join("");
 
-    panel.innerHTML = '<div class="card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;"><h2>' + escapeHtml(cat.name) + ' — Итоговая таблица</h2><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" id="printStandingsBtn">🖨 Печать</button><button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Экспорт CSV</button></div></div>' + podiumHtml + '<div class="table-wrap"><table><thead><tr><th>#</th><th>Участник (клуб)</th><th>Группа</th><th>Игр</th><th>Побед</th><th>Геймы</th><th>Очки</th><th>Разница</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>';
+    panel.innerHTML = '<div class="card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;"><h2>' + escapeHtml(cat.name) + ' — Итоговая таблица</h2><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary btn-sm admin-only" id="exportCatWordBtn">📄 Word (категория)</button><button class="btn btn-outline btn-sm" id="printStandingsBtn">🖨 Печать</button><button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Экспорт CSV</button></div></div>' + podiumHtml + '<div class="table-wrap"><table><thead><tr><th>#</th><th>Участник (клуб)</th><th>Группа</th><th>Игр</th><th>Побед</th><th>Геймы</th><th>Очки</th><th>Разница</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>';
+
+    const catWordBtn = document.getElementById("exportCatWordBtn");
+    if (catWordBtn) catWordBtn.onclick = function () { exportTournamentWord(cat.id); };
 
     document.getElementById("printStandingsBtn").onclick = function () { window.print(); };
     document.getElementById("exportCsvBtn").onclick = function () {
@@ -2867,6 +3092,7 @@
   document.getElementById("exportJsonBtn").onclick = exportTournamentJson;
   document.getElementById("importJsonBtn").onclick = function () { document.getElementById("importJsonInput").click(); };
   document.getElementById("importJsonInput").onchange = function (e) { const file = e.target.files && e.target.files[0]; if (file) importTournamentJson(file); e.target.value = ""; };
+  document.getElementById("exportWordBtn").onclick = function () { exportTournamentWord(null); };
   document.getElementById("copyViewerBtn").onclick = function () {
     const url = window.location.origin + window.location.pathname;
     navigator.clipboard.writeText(url).then(function () {
@@ -2923,3 +3149,4 @@
 </script>
 </body>
 </html>
+```[cite: 3, 4]
