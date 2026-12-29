@@ -985,8 +985,8 @@
 
 <div class="tabs">
   <button class="tab-btn admin-only" data-tab="registry">🗂 Реестр игроков</button>
-  <button class="tab-btn active" data-tab="groups">👥 Участники и группы</button>
-  <button class="tab-btn" data-tab="groupMatches">📊 Групповой этап</button>
+  <button class="tab-btn admin-only" data-tab="groups">👥 Участники и группы</button>
+  <button class="tab-btn active" data-tab="groupMatches">📊 Групповой этап</button>
   <button class="tab-btn" data-tab="playoffs">🏆 Плей-офф</button>
   <button class="tab-btn" data-tab="schedule">🏸 Корты и расписание</button>
   <button class="tab-btn" data-tab="standings">🥇 Итоги</button>
@@ -998,8 +998,8 @@
 </div>
 
 <section id="panel-registry" class="panel"></section>
-<section id="panel-groups" class="panel active"></section>
-<section id="panel-groupMatches" class="panel"></section>
+<section id="panel-groups" class="panel"></section>
+<section id="panel-groupMatches" class="panel active"></section>
 <section id="panel-playoffs" class="panel"></section>
 <section id="panel-schedule" class="panel"></section>
 <section id="panel-standings" class="panel"></section>
@@ -1072,7 +1072,7 @@
   function isRefereeRole() { return role === "referee"; }
   function canScore() { return role === "admin" || role === "referee"; }
 
-  let activeTab = role === "referee" ? "schedule" : "groups";
+  let activeTab = role === "referee" ? "schedule" : (role === "admin" ? "groups" : "groupMatches");
   let activeCatId = "bs_2016_2018";
   let quickEntry = true;
   let fbDb = null;
@@ -3506,7 +3506,7 @@ function escapeAttr(str) {
   function renderAll() {
     document.body.classList.toggle("is-admin", isAdminRole());
     document.body.classList.toggle("is-staff", canScore());
-    if (!isAdminRole() && activeTab === "registry") activeTab = "groups";
+    if (!isAdminRole() && (activeTab === "registry" || activeTab === "groups")) activeTab = "groupMatches";
 
     const roleBadge = document.getElementById("roleBadge");
     if (isAdminRole()) { roleBadge.textContent = "👑 Организатор"; roleBadge.className = "status-badge admin"; }
@@ -3550,7 +3550,7 @@ function escapeAttr(str) {
     else if (val === REFEREE_PIN) { role = "referee"; activeTab = "schedule"; document.getElementById("loginModal").classList.remove("open"); renderAll(); showToast("Вход выполнен: Помощник судьи", "success"); }
     else document.getElementById("pinError").textContent = "Неверный код доступа";
   };
-  document.getElementById("logoutBtn").onclick = function () { role = "viewer"; if (activeTab === "registry") activeTab = "groups"; closeScoreboard(); closeMatchScoreModal(); renderAll(); showToast("Вы перешли в режим зрителя", "info"); };
+  document.getElementById("logoutBtn").onclick = function () { role = "viewer"; if (activeTab === "registry" || activeTab === "groups") activeTab = "groupMatches"; closeScoreboard(); closeMatchScoreModal(); renderAll(); showToast("Вы перешли в режим зрителя", "info"); };
   document.getElementById("matchScoreModal").addEventListener("click", function (e) { if (e.target.id === "matchScoreModal") closeMatchScoreModal(); });
   document.getElementById("scoreboardModal").addEventListener("click", function (e) { if (e.target.id === "scoreboardModal") closeScoreboard(); });
   document.getElementById("assignRegModal").addEventListener("click", function (e) { if (e.target.id === "assignRegModal") document.getElementById("assignRegModal").classList.remove("open"); });
