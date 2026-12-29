@@ -1764,7 +1764,7 @@ function escapeAttr(str) {
             const key = "reg|" + rec.id;
             if (!seen[key]) {
               seen[key] = true;
-              const cityClub = [rec.city, rec.club].filter(Boolean).join(" / ");
+              const cityClub = p.city || '';
               participants.push({
                 cityClub: cityClub || "Тверь",
                 lastName: rec.lastName || "",
