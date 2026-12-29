@@ -442,9 +442,16 @@
     .pos-2 { background: #f0fdf4 !important; }
     .pos-3 { background: #fff7ed !important; }
 
-    .schedule-table { font-size: 0.76rem; table-layout: auto; }
+    .schedule-table { font-size: 0.76rem; table-layout: auto; border-collapse: collapse; }
     .schedule-table th, .schedule-table td { padding: 6px 6px; vertical-align: middle; }
     .schedule-table th { font-size: 0.69rem; }
+    .schedule-actions {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
     .schedule-pair {
       white-space: nowrap;
       font-weight: 600;
@@ -783,13 +790,13 @@
     return stripClub(name);
   }
 
- function escapeHtml(str) {
+  function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-  }
+}
 
   function getFormatInfo(fmt) {
     return FORMATS.find(function (f) { return f.value === fmt; }) || FORMATS[0];
@@ -1205,14 +1212,14 @@
     if (el) el.textContent = "🏸 " + played + " / " + total;
   }
 
-  function escapeAttr(str) {
+ function escapeAttr(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
-}
+  }
 
   function matchWinner(m, format) {
     const info = getFormatInfo(format);
@@ -2039,7 +2046,7 @@
       let pairCls = "schedule-pair", stateBadge = "";
       if (m.status === "playing") { pairCls += " pair-playing"; stateBadge = '<span class="pair-state-badge">К' + (m.court || "?") + '</span>'; }
       else if (m.status === "pending" && qInfo) { pairCls += " pair-queued"; stateBadge = '<span class="pair-state-badge">К' + qInfo.court + '#' + qInfo.pos + '</span>'; }
-      return '<tr><td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td><td class="schedule-stage">' + x.stage + '</td><td class="' + pairCls + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td><td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td><td style="white-space:nowrap;">' + setsHtml + '</td><td style="white-space:nowrap;">' + stCell + '</td><td style="white-space:nowrap; display:flex; gap:3px; align-items:center;">' + queueAction + printAction + '</td></tr>';
+      return '<tr><td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td><td class="schedule-stage">' + x.stage + '</td><td class="' + pairCls + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td><td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td><td style="white-space:nowrap;">' + setsHtml + '</td><td style="white-space:nowrap;">' + stCell + '</td><td style="white-space:nowrap;"><div class="schedule-actions">' + queueAction + printAction + '</div></td></tr>';
     }).join("");
 
     const courtCounts = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<option value="' + n + '"' + (state.courtsCount === n ? " selected" : "") + '>' + n + '</option>'; }).join("");
