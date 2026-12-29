@@ -41,10 +41,7 @@
     }
 
     body {
-      background:
-        linear-gradient(rgba(15, 23, 42, 0.42), rgba(15, 23, 42, 0.52)),
-        url("bg.jpeg") center center / cover no-repeat fixed,
-        linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%) fixed;
       color: var(--text);
       padding: 18px 14px 48px;
       max-width: 1220px;
@@ -666,12 +663,13 @@
     return stripClub(name);
   }
 
- function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """)
+      .replace(/'/g, "'");
   }
 
   function getFormatInfo(fmt) {
@@ -2272,7 +2270,7 @@
       setsHtml += '</div>';
 
       const stBadge = m.status === "done"
-        ? '<span class="status-pill st-done">Завершено</span>'
+        ? '<span class="status-pill st-done">Готово</span>'
         : (m.status === "playing"
           ? '<span class="status-pill st-playing">Игра</span>'
           : '<span class="status-pill st-pending">Ждёт</span>');
@@ -2281,7 +2279,7 @@
         ? '<select data-act="status" data-mid="' + m.id + '">' +
             '<option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ждёт</option>' +
             '<option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Игра</option>' +
-            '<option value="done"' + (m.status === "done" ? " selected" : "") + '>Завершено</option>' +
+            '<option value="done"' + (m.status === "done" ? " selected" : "") + '>Готово</option>' +
           '</select>'
         : stBadge;
 
