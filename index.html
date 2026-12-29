@@ -603,6 +603,9 @@
     body.is-admin .court-assign-box.admin-only,
     body.is-admin .court-queue-box.admin-only { display: flex !important; }
 
+    .staff-only { display: none !important; }
+    body.is-staff .staff-only { display: inline-flex !important; }
+
     @media (max-width: 960px) {
       .gm-body-grid { grid-template-columns: 1fr; }
     }
@@ -627,7 +630,7 @@
 
     @media print {
       body { background: #fff !important; color: #000 !important; padding: 0 !important; max-width: none !important; }
-      header, .tabs, .cat-bar, .modal-bg, .toolbar, .admin-only { display: none !important; }
+      header, .tabs, .cat-bar, .modal-bg, .toolbar, .admin-only, .staff-only { display: none !important; }
       .card, .gm-group-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; }
     }
   </style>
@@ -699,7 +702,7 @@
     <h3>📋 Загрузить списком</h3>
     <p class="muted" style="margin-bottom:8px;">По одному участнику на строку (например: Иванов Иван (СШОР)):</p>
     <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)
-Петров Пётр (Клуб &quot;Булат&quot;)"></textarea>
+Петров Пётр (Клуб "Булат")"></textarea>
     <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
       <label class="muted">Добавить в группу:</label>
       <select id="bulkGroupSelect" style="flex:1;"></select>
@@ -782,10 +785,10 @@
 
   function escapeHtml(str) {
     return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
   }
 
   function getFormatInfo(fmt) {
@@ -1203,7 +1206,7 @@
   }
 
   function escapeAttr(str) {
-    return String(str || "").replace(/"/g, "&quot;");
+    return String(str || "").replace(/"/g, """);
   }
 
   function matchWinner(m, format) {
@@ -1376,6 +1379,7 @@
   }
 
   function printMatchProtocol(matchId) {
+    if (!canScore()) return;
     const ref = findMatchRef(matchId);
     if (!ref) return;
     const m = ref.match, info = getFormatInfo(ref.format), res = matchWinner(m, ref.format);
@@ -1486,7 +1490,7 @@
       '<div class="score-modal-sets">' + setRows + '</div>' +
       '<div class="modal-actions">' +
         (canScore() ? '<button class="btn btn-danger-outline btn-sm" id="msmClearBtn">Очистить счёт</button>' : '') +
-        '<button class="btn btn-outline btn-sm" id="msmPrintBtn">🖨 Протокол</button>' +
+        (canScore() ? '<button class="btn btn-outline btn-sm staff-only" id="msmPrintBtn">🖨 Протокол</button>' : '') +
         '<button class="btn btn-primary btn-sm" id="msmCloseBtn">Готово</button>' +
       '</div>';
 
@@ -1506,7 +1510,8 @@
       renderAll();
       renderMatchScoreModal();
     };
-    document.getElementById("msmPrintBtn").onclick = function () { printMatchProtocol(m.id); };
+    const prBtn = document.getElementById("msmPrintBtn");
+    if (prBtn) prBtn.onclick = function () { printMatchProtocol(m.id); };
     document.getElementById("msmCloseBtn").onclick = closeMatchScoreModal;
   }
 
@@ -1546,14 +1551,15 @@
     }
     box.innerHTML = '' +
       '<div class="sb-top"><div><h3>🏸 Корт ' + scoreboardCourt + ' — Онлайн-табло</h3><div class="muted" style="color:#94a3b8;">' + busy.cat.name + ' · ' + busy.stage + ' · ' + info.label + '</div></div>' +
-      '<div style="display:flex; gap:6px;"><button class="btn btn-glass btn-sm" id="sbPrintBtn">🖨 Протокол</button><button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button></div></div>' +
+      '<div style="display:flex; gap:6px;">' + (canScore() ? '<button class="btn btn-glass btn-sm staff-only" id="sbPrintBtn">🖨 Протокол</button>' : '') + '<button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button></div></div>' +
       '<div class="sb-games-bar">' + gameTabs + '</div>' +
       '<div class="sb-grid">' +
         '<div class="sb-player-card"><div class="sb-player-name">' + formatPlayerDisplay(m.p1Name, false) + '</div><div class="sb-score">' + cur1 + '</div><div class="sb-ctrl-row"><button class="btn btn-outline sb-minus" id="sbMinus0">−1</button><button class="btn btn-success sb-plus" id="sbPlus0">+1</button></div></div>' +
         '<div class="sb-player-card"><div class="sb-player-name">' + formatPlayerDisplay(m.p2Name, false) + '</div><div class="sb-score">' + cur2 + '</div><div class="sb-ctrl-row"><button class="btn btn-outline sb-minus" id="sbMinus1">−1</button><button class="btn btn-success sb-plus" id="sbPlus1">+1</button></div></div>' +
       '</div>' +
       '<div class="sb-sets-summary"><span>Геймы: <strong>' + res.w1 + ':' + res.w2 + '</strong></span><div style="display:flex; gap:8px;"><button class="btn btn-danger-outline btn-sm" id="sbResetGameBtn">Сбросить партию</button><button class="btn btn-accent btn-sm" id="sbFinishBtn">✓ Завершить матч</button></div></div>';
-    document.getElementById("sbPrintBtn").onclick = function () { printMatchProtocol(m.id); };
+    const sbPrintBtn = document.getElementById("sbPrintBtn");
+    if (sbPrintBtn) sbPrintBtn.onclick = function () { printMatchProtocol(m.id); };
     document.getElementById("sbCloseBtn").onclick = closeScoreboard;
     box.querySelectorAll(".sb-game-btn").forEach(function (btn) { btn.onclick = function () { scoreboardGameIdx = Number(btn.dataset.gi); renderScoreboardModal(); }; });
     function stepScore(side, delta) {
@@ -1596,7 +1602,7 @@
     for (let c = 1; c <= state.courtsCount; c++) courtOpts += '<option value="' + c + '"' + (m.court === c ? " selected" : "") + '>Корт ' + c + '</option>';
     return '' +
       '<div class="match-card ' + stClass + '">' +
-        '<div class="match-meta"><span class="match-tag">' + ref.label + ' · ' + info.label + '</span><div style="display:flex; gap:6px; align-items:center;"><button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '">🖨 Протокол</button>' + stBadge + '</div></div>' +
+        '<div class="match-meta"><span class="match-tag">' + ref.label + ' · ' + info.label + '</span><div style="display:flex; gap:6px; align-items:center;">' + (canScore() ? '<button class="btn btn-outline btn-sm print-match-btn staff-only" data-mid="' + m.id + '">🖨 Протокол</button>' : '') + stBadge + '</div></div>' +
         '<div class="score-line ' + (res.winner === 1 ? "winner" : "") + '"><span class="player-label">' + formatPlayerDisplay(m.p1Name, false) + '</span><div class="games-inputs">' + makeInputs(0) + '</div></div>' +
         '<div class="score-line ' + (res.winner === 2 ? "winner" : "") + '"><span class="player-label">' + formatPlayerDisplay(m.p2Name, false) + '</span><div class="games-inputs">' + makeInputs(1) + '</div></div>' +
         '<div class="match-ctrl admin-only"><select data-act="court" data-mid="' + m.id + '">' + courtOpts + '</select><select data-act="status" data-mid="' + m.id + '"><option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ожидает</option><option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Идёт игра</option><option value="done"' + (m.status === "done" ? " selected" : "") + '>Завершён</option></select></div>' +
@@ -1605,7 +1611,7 @@
 
   function bindMatchInputs(root) {
     root.querySelectorAll(".print-match-btn").forEach(function (btn) {
-      btn.onclick = function () { printMatchProtocol(btn.dataset.mid); };
+      btn.onclick = function () { if (!canScore()) return; printMatchProtocol(btn.dataset.mid); };
     });
     root.querySelectorAll(".g-input, .set-input").forEach(function (inp) {
       inp.addEventListener("change", function (e) { updateScoreValue(inp.dataset.mid, Number(inp.dataset.gi), Number(inp.dataset.side), e.target.value); });
@@ -1838,7 +1844,7 @@
                 '<span class="gm-match-player right ' + (res.winner === 2 ? "win" : "") + '" title="' + escapeAttr(formatPlayerDisplay(m.p2Name, false)) + '">' + escapeHtml(formatPlayerDisplay(m.p2Name, false)) + '</span>' +
                 '<span class="gm-match-actions">' +
                   (isAdminRole() && m.status !== "done" ? '<button type="button" class="gm-icon-btn admin-only queue-c1-btn" data-mid="' + m.id + '" title="Поставить в очередь корта 1">+</button>' : '') +
-                  '<button type="button" class="gm-icon-btn print-match-btn" data-mid="' + m.id + '" title="Печать протокола">🖨</button>' +
+                  (canScore() ? '<button type="button" class="gm-icon-btn staff-only print-match-btn" data-mid="' + m.id + '" title="Печать протокола">🖨</button>' : '') +
                 '</span>' +
               '</div>';
           }).join("")
@@ -1900,7 +1906,7 @@
     });
 
     panel.querySelectorAll(".print-match-btn").forEach(function (btn) {
-      btn.onclick = function () { printMatchProtocol(btn.dataset.mid); };
+      btn.onclick = function () { if (!canScore()) return; printMatchProtocol(btn.dataset.mid); };
     });
   }
 
@@ -2023,11 +2029,12 @@
       let queueCourtOpts = '<option value="">—</option>';
       for (let c = 1; c <= state.courtsCount; c++) queueCourtOpts += '<option value="' + c + '">К' + c + '</option>';
       const queueAction = (isAdminRole() && m.status === "pending") ? '<span class="admin-only" style="gap:2px; align-items:center;"><select class="row-q-court" data-mid="' + m.id + '" style="padding:2px 3px; font-size:0.71rem;">' + queueCourtOpts + '</select><button class="btn btn-outline btn-sm row-q-btn" data-mid="' + m.id + '" style="padding:2px 5px;">📌</button></span>' : "";
+      const printAction = canScore() ? '<button class="btn btn-outline btn-sm staff-only print-match-btn" data-mid="' + m.id + '" style="padding:2px 6px;">🖨</button>' : '';
       const qInfo = queuedMap[m.id];
       let pairCls = "schedule-pair", stateBadge = "";
       if (m.status === "playing") { pairCls += " pair-playing"; stateBadge = '<span class="pair-state-badge">К' + (m.court || "?") + '</span>'; }
       else if (m.status === "pending" && qInfo) { pairCls += " pair-queued"; stateBadge = '<span class="pair-state-badge">К' + qInfo.court + '#' + qInfo.pos + '</span>'; }
-      return '<tr><td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td><td class="schedule-stage">' + x.stage + '</td><td class="' + pairCls + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td><td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td><td style="white-space:nowrap;">' + setsHtml + '</td><td style="white-space:nowrap;">' + stCell + '</td><td style="white-space:nowrap; display:flex; gap:3px; align-items:center;">' + queueAction + '<button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" style="padding:2px 6px;">🖨</button></td></tr>';
+      return '<tr><td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td><td class="schedule-stage">' + x.stage + '</td><td class="' + pairCls + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td><td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td><td style="white-space:nowrap;">' + setsHtml + '</td><td style="white-space:nowrap;">' + stCell + '</td><td style="white-space:nowrap; display:flex; gap:3px; align-items:center;">' + queueAction + printAction + '</td></tr>';
     }).join("");
 
     const courtCounts = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<option value="' + n + '"' + (state.courtsCount === n ? " selected" : "") + '>' + n + '</option>'; }).join("");
@@ -2086,6 +2093,7 @@
 
   function renderAll() {
     document.body.classList.toggle("is-admin", isAdminRole());
+    document.body.classList.toggle("is-staff", canScore());
     const roleBadge = document.getElementById("roleBadge");
     if (isAdminRole()) { roleBadge.textContent = "👑 Организатор"; roleBadge.className = "status-badge admin"; }
     else if (isRefereeRole()) { roleBadge.textContent = "📣 Помощник судьи"; roleBadge.className = "status-badge referee"; }
