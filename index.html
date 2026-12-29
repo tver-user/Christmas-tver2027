@@ -44,7 +44,7 @@
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%) fixed;
       color: var(--text);
       padding: 18px 14px 48px;
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
       min-height: 100vh;
     }
@@ -184,6 +184,225 @@
       font-size: 0.82rem; font-weight: 600; color: #166534;
     }
 
+    /* === Вкладка «Групповой этап» в стиле референса === */
+    .gm-group-card {
+      background: #ffffff;
+      border: 1px solid #dbe5e0;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.24);
+    }
+    .gm-group-header {
+      background: linear-gradient(90deg, #e8f5ee 0%, #f1f8f4 100%);
+      border-bottom: 1px solid #d5e7dc;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .gm-group-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #14532d;
+      letter-spacing: -0.01em;
+    }
+    .gm-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gm-format-select {
+      padding: 5px 10px !important;
+      font-size: 0.8rem !important;
+      font-weight: 700 !important;
+      color: #14532d !important;
+      background: #fff !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+    }
+    .gm-matches-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+    .gm-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 20px;
+      padding: 16px 18px 18px;
+      align-items: start;
+    }
+    .gm-section-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+    .gm-table-wrap {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow-x: auto;
+      background: #fff;
+    }
+    .gm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .gm-table th {
+      background: #f8fafc;
+      color: #64748b;
+      font-weight: 700;
+      font-size: 0.69rem;
+      padding: 8px 7px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .gm-table th:nth-child(2) { text-align: left; }
+    .gm-table td {
+      padding: 8px 7px;
+      border-bottom: 1px solid #eef2f6;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .gm-table td:nth-child(2) {
+      text-align: left;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: normal;
+      min-width: 140px;
+    }
+    .gm-table tbody tr:last-child td { border-bottom: none; }
+    .gm-row-top { background: #eaf7ee !important; }
+    .gm-row-mid { background: #fef7e6 !important; }
+    .gm-rank-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fff;
+      background: #64748b;
+    }
+    .gm-rank-dot.top { background: #15803d; }
+    .gm-rank-dot.mid { background: #c2410c; }
+    .gm-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 0.73rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .gm-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .gm-legend-sq { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+    .gm-legend-sq.top { background: #15803d; }
+    .gm-legend-sq.mid { background: #c2410c; }
+
+    .gm-matches-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gm-match-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #dce5e0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .gm-match-row:hover {
+      border-color: #94a3b8;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .gm-match-row.is-playing {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .gm-match-row.is-done {
+      border-color: #86efac;
+      background: #f6fdf8;
+    }
+    .gm-match-player {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0f172a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .gm-match-player.left { text-align: right; }
+    .gm-match-player.right { text-align: left; }
+    .gm-match-player.win { font-weight: 800; color: #14532d; }
+    .gm-score-btn {
+      flex-shrink: 0;
+      min-width: 82px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.14s ease;
+    }
+    .gm-score-btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+    .gm-score-btn.done {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+    .gm-score-btn.playing {
+      background: #fef3c7;
+      border-color: #fbbf24;
+      color: #92400e;
+    }
+    .gm-match-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .gm-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: #475569;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gm-icon-btn:hover { background: #f1f5f9; color: #0f172a; }
+
     .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
     .group-card {
       background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border);
@@ -223,7 +442,6 @@
     .pos-2 { background: #f0fdf4 !important; }
     .pos-3 { background: #fff7ed !important; }
 
-    /* Оптимизированное общее расписание (чтобы влезали все колонки до «Действия») */
     .schedule-table { font-size: 0.76rem; table-layout: auto; }
     .schedule-table th, .schedule-table td { padding: 6px 6px; vertical-align: middle; }
     .schedule-table th { font-size: 0.69rem; }
@@ -236,93 +454,32 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .schedule-pair .vs-sep {
-      color: var(--muted);
-      font-weight: 500;
-      margin: 0 3px;
-    }
-    .schedule-pair.pair-playing {
-      background: #fef3c7 !important;
-      color: #78350f !important;
-      border-left: 3px solid #f59e0b;
-    }
-    .schedule-pair.pair-queued {
-      background: #dbeafe !important;
-      color: #1e3a8a !important;
-      border-left: 3px solid #2563eb;
-    }
+    .schedule-pair .vs-sep { color: var(--muted); font-weight: 500; margin: 0 3px; }
+    .schedule-pair.pair-playing { background: #fef3c7 !important; color: #78350f !important; border-left: 3px solid #f59e0b; }
+    .schedule-pair.pair-queued { background: #dbeafe !important; color: #1e3a8a !important; border-left: 3px solid #2563eb; }
     .pair-state-badge {
-      display: inline-block;
-      margin-left: 5px;
-      padding: 1px 5px;
-      border-radius: 999px;
-      font-size: 0.65rem;
-      font-weight: 800;
-      vertical-align: middle;
+      display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 999px;
+      font-size: 0.65rem; font-weight: 800; vertical-align: middle;
     }
-    .pair-playing .pair-state-badge {
-      background: #f59e0b;
-      color: #fff;
-    }
-    .pair-queued .pair-state-badge {
-      background: #2563eb;
-      color: #fff;
-    }
-    .schedule-stage {
-      white-space: nowrap;
-      font-size: 0.73rem;
-      color: #334155;
-      font-weight: 500;
-    }
-    .schedule-table select {
-      padding: 3px 4px;
-      font-size: 0.73rem;
-    }
+    .pair-playing .pair-state-badge { background: #f59e0b; color: #fff; }
+    .pair-queued .pair-state-badge { background: #2563eb; color: #fff; }
+    .schedule-stage { white-space: nowrap; font-size: 0.73rem; color: #334155; font-weight: 500; }
+    .schedule-table select { padding: 3px 4px; font-size: 0.73rem; }
 
-    .sets-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      flex-wrap: nowrap;
-    }
+    .sets-row { display: inline-flex; align-items: center; gap: 3px; flex-wrap: nowrap; }
     .set-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 1px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1px 3px;
+      display: inline-flex; align-items: center; gap: 1px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 1px 3px;
     }
-    .set-box .set-colon {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.72rem;
-      line-height: 1;
-      user-select: none;
-    }
+    .set-box .set-colon { color: var(--muted); font-weight: 700; font-size: 0.72rem; line-height: 1; user-select: none; }
     .set-input {
-      width: 26px !important;
-      height: 22px;
-      padding: 0 1px !important;
-      border: none !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.74rem !important;
-      border-radius: 4px !important;
+      width: 26px !important; height: 22px; padding: 0 1px !important;
+      border: none !important; background: transparent !important; box-shadow: none !important;
+      text-align: center; font-weight: 700; font-size: 0.74rem !important; border-radius: 4px !important;
       -moz-appearance: textfield;
     }
-    .set-input::-webkit-outer-spin-button,
-    .set-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    .set-input:focus {
-      background: #fff !important;
-      outline: 1.5px solid var(--primary) !important;
-    }
+    .set-input::-webkit-outer-spin-button, .set-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .set-input:focus { background: #fff !important; outline: 1.5px solid var(--primary) !important; }
 
     .matches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
     .match-card {
@@ -340,14 +497,10 @@
 
     .score-line {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
-      min-width: 0;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; min-width: 0;
     }
     .score-line.winner { border-color: #22c55e; background: #f0fdf4; }
-    .player-label {
-      font-weight: 600; font-size: 0.85rem; line-height: 1.25;
-      flex: 1; min-width: 0; overflow-wrap: anywhere;
-    }
+    .player-label { font-weight: 600; font-size: 0.85rem; line-height: 1.25; flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .games-inputs { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
     .g-input {
       width: 44px !important; padding: 5px 3px !important; text-align: center;
@@ -357,8 +510,7 @@
     .match-ctrl select { padding: 4px 6px; font-size: 0.76rem; max-width: 100%; }
 
     .courts-card {
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px);
       border: 1px solid rgba(15, 118, 110, 0.28);
       box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.32), 0 2px 8px rgba(15, 23, 42, 0.12);
     }
@@ -381,75 +533,21 @@
     .court-assign-box select { width: 100%; max-width: 100%; font-size: 0.78rem; }
 
     .court-queue-box {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: rgba(255, 255, 255, 0.85); border: 1px dashed #cbd5e1;
+      border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
     }
-    .court-queue-title {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #334155;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .court-queue-title { font-size: 0.74rem; font-weight: 800; color: #334155; display: flex; justify-content: space-between; align-items: center; }
     .court-queue-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 4px 6px;
-      font-size: 0.74rem;
+      display: flex; align-items: center; gap: 4px; background: #fff;
+      border: 1px solid var(--border); border-radius: 7px; padding: 4px 6px; font-size: 0.74rem;
     }
-    .court-queue-label {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-    .queue-add-row {
-      display: flex;
-      gap: 5px;
-      width: 100%;
-    }
-    .queue-add-row select {
-      flex: 1;
-      min-width: 0;
-      font-size: 0.74rem;
-      padding: 4px 6px;
-    }
+    .court-queue-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .queue-add-row { display: flex; gap: 5px; width: 100%; }
+    .queue-add-row select { flex: 1; min-width: 0; font-size: 0.74rem; padding: 4px 6px; }
 
-    .legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #334155;
-    }
-    .legend-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-    }
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 0.78rem; font-weight: 600; color: #334155; }
+    .legend-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: #fff; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 999px; }
     .legend-dot.playing { background: #f59e0b; }
     .legend-dot.queued { background: #2563eb; }
 
@@ -461,12 +559,20 @@
     .modal-bg.open { display: flex; }
     .modal {
       background: #fff; padding: 22px; border-radius: 16px;
-      width: 100%; max-width: 420px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
       max-height: 92vh; overflow-y: auto;
     }
     .modal.scoreboard-modal { max-width: 640px; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.16); }
     .modal h3 { font-size: 1.12rem; margin-bottom: 10px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .score-modal-sets { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+    .score-modal-set-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .score-modal-inputs { display: flex; align-items: center; gap: 8px; }
+    .score-modal-inputs input { width: 64px; text-align: center; font-weight: 800; font-size: 1rem; }
 
     .sb-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .sb-games-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -497,12 +603,18 @@
     body.is-admin .court-assign-box.admin-only,
     body.is-admin .court-queue-box.admin-only { display: flex !important; }
 
+    @media (max-width: 960px) {
+      .gm-body-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 640px) {
       body { padding: 12px 10px 40px; }
       header { padding: 14px; }
       header h1 { font-size: 1.02rem; }
       .tabs { border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; }
       .tab-btn { min-width: 0; font-size: 0.78rem; padding: 8px 6px; white-space: normal; }
+      .gm-match-row { flex-wrap: wrap; }
+      .gm-match-player.left, .gm-match-player.right { text-align: left; flex: 1 1 100%; }
       .courts-card { padding: 12px; }
       .courts-grid { grid-template-columns: 1fr; gap: 8px; }
       .court-card { padding: 10px; gap: 6px; }
@@ -516,7 +628,7 @@
     @media print {
       body { background: #fff !important; color: #000 !important; padding: 0 !important; max-width: none !important; }
       header, .tabs, .cat-bar, .modal-bg, .toolbar, .admin-only { display: none !important; }
-      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; }
+      .card, .gm-group-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; }
     }
   </style>
 </head>
@@ -574,6 +686,10 @@
   </div>
 </div>
 
+<div class="modal-bg" id="matchScoreModal">
+  <div class="modal" id="matchScoreModalContent"></div>
+</div>
+
 <div class="modal-bg" id="scoreboardModal">
   <div class="modal scoreboard-modal" id="scoreboardContent"></div>
 </div>
@@ -583,7 +699,7 @@
     <h3>📋 Загрузить списком</h3>
     <p class="muted" style="margin-bottom:8px;">По одному участнику на строку (например: Иванов Иван (СШОР)):</p>
     <textarea id="bulkTextarea" rows="8" style="width:100%;" placeholder="Иванов Иван (СШОР)
-Петров Пётр (Клуб "Булат")"></textarea>
+Петров Пётр (Клуб &quot;Булат&quot;)"></textarea>
     <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
       <label class="muted">Добавить в группу:</label>
       <select id="bulkGroupSelect" style="flex:1;"></select>
@@ -640,6 +756,7 @@
 
   let scoreboardCourt = null;
   let scoreboardGameIdx = 0;
+  let editingMatchId = null;
 
   let schFilterCat = "all";
   let schFilterCourt = "all";
@@ -664,11 +781,11 @@
   }
 
   function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function getFormatInfo(fmt) {
@@ -906,9 +1023,7 @@
   }
 
   function saveLocalOnly(st) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(st || state));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st || state)); } catch (e) {}
   }
 
   function loadLocal() {
@@ -947,8 +1062,7 @@
     const ref = findMatchRef(matchId);
     if (!ref || ref.match.status === "done") return;
     removeMatchFromAllQueues(matchId);
-    const q = getCourtQueueIds(courtNum);
-    q.push(matchId);
+    getCourtQueueIds(courtNum).push(matchId);
     saveState();
     renderAll();
   }
@@ -968,16 +1082,11 @@
 
   function exportTournamentJson() {
     if (!isAdminRole()) return;
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      app: "christmas-tver-2026",
-      data: state
-    };
+    const payload = { exportedAt: new Date().toISOString(), app: "christmas-tver-2026", data: state };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
     const a = document.createElement("a");
-    const dateStr = new Date().toISOString().slice(0, 10);
     a.href = URL.createObjectURL(blob);
-    a.download = "tournament_backup_" + dateStr + ".json";
+    a.download = "tournament_backup_" + new Date().toISOString().slice(0, 10) + ".json";
     a.click();
   }
 
@@ -987,9 +1096,7 @@
     reader.onload = function (ev) {
       try {
         const parsed = JSON.parse(String(ev.target.result || ""));
-        const candidate = (parsed && parsed.data && Array.isArray(parsed.data.categories))
-          ? parsed.data
-          : parsed;
+        const candidate = (parsed && parsed.data && Array.isArray(parsed.data.categories)) ? parsed.data : parsed;
         if (!candidate || !Array.isArray(candidate.categories) || !candidate.categories.length) {
           alert("Неверный формат JSON: не найден массив categories.");
           return;
@@ -1015,17 +1122,9 @@
     for (let c = 1; c <= state.courtsCount; c++) state.courtQueues[String(c)] = [];
     state.categories.forEach(function (cat) {
       cat.groups.forEach(function (g) {
-        g.matches.forEach(function (m) {
-          m.scores = emptyScores();
-          m.court = 0;
-          m.status = "pending";
-        });
+        g.matches.forEach(function (m) { m.scores = emptyScores(); m.court = 0; m.status = "pending"; });
       });
-      cat.playoffs.forEach(function (m) {
-        m.scores = emptyScores();
-        m.court = 0;
-        m.status = "pending";
-      });
+      cat.playoffs.forEach(function (m) { m.scores = emptyScores(); m.court = 0; m.status = "pending"; });
     });
     saveState();
     renderAll();
@@ -1048,9 +1147,7 @@
     }, 10000);
 
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(FIREBASE_CONFIG);
-      }
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       fbDb = firebase.database();
       isFirebaseActive = true;
 
@@ -1063,14 +1160,12 @@
           statusEl.className = "status-badge online";
           const val = snap.val();
           if (val && Array.isArray(val.categories)) {
-            if (ignoreRemoteOnce) {
-              ignoreRemoteOnce = false;
-              return;
-            }
+            if (ignoreRemoteOnce) { ignoreRemoteOnce = false; return; }
             state = normalizeState(val);
             saveLocalOnly(state);
             renderAll();
             if (scoreboardCourt !== null) renderScoreboardModal();
+            if (editingMatchId !== null) renderMatchScoreModal();
           } else if (isAdminRole()) {
             saveState();
           }
@@ -1086,7 +1181,6 @@
     } catch (e) {
       gotResponse = true;
       clearTimeout(timeoutId);
-      console.error("Firebase init error:", e);
       statusEl.textContent = "Ошибка init: " + e.message;
       statusEl.className = "status-badge local";
     }
@@ -1097,43 +1191,32 @@
   }
 
   function updateMatchesCounter() {
-    let total = 0;
-    let played = 0;
+    let total = 0, played = 0;
     state.categories.forEach(function (cat) {
       cat.groups.forEach(function (g) {
-        g.matches.forEach(function (m) {
-          total++;
-          if (m.status === "done") played++;
-        });
+        g.matches.forEach(function (m) { total++; if (m.status === "done") played++; });
       });
-      cat.playoffs.forEach(function (pm) {
-        total++;
-        if (pm.status === "done") played++;
-      });
+      cat.playoffs.forEach(function (pm) { total++; if (pm.status === "done") played++; });
     });
     const el = document.getElementById("matchesCounter");
     if (el) el.textContent = "🏸 " + played + " / " + total;
   }
 
   function escapeAttr(str) {
-    return String(str || "").replace(/"/g, '&' + 'quot;');
+    return String(str || "").replace(/"/g, "&quot;");
   }
 
   function matchWinner(m, format) {
     const info = getFormatInfo(format);
     let w1 = 0, w2 = 0, p1 = 0, p2 = 0, played = false;
     for (let i = 0; i < info.games; i++) {
-      const s1 = m.scores[i][0];
-      const s2 = m.scores[i][1];
+      const s1 = m.scores[i][0], s2 = m.scores[i][1];
       if (s1 === "" || s2 === "") continue;
-      const n1 = Number(s1);
-      const n2 = Number(s2);
+      const n1 = Number(s1), n2 = Number(s2);
       if (isNaN(n1) || isNaN(n2)) continue;
       played = true;
-      p1 += n1;
-      p2 += n2;
-      if (n1 > n2) w1++;
-      else if (n2 > n1) w2++;
+      p1 += n1; p2 += n2;
+      if (n1 > n2) w1++; else if (n2 > n1) w2++;
     }
     if (!played) return { winner: 0, w1: w1, w2: w2, p1: p1, p2: p2, finished: false };
     const need = info.games === 1 ? 1 : 2;
@@ -1145,59 +1228,40 @@
   function computeGroupStandings(cat, group) {
     const map = {};
     group.players.forEach(function (p) {
-      map[p.id] = { id: p.id, name: p.name, games: 0, wins: 0, gw: 0, gl: 0, pf: 0, pa: 0 };
+      map[p.id] = { id: p.id, name: p.name, games: 0, wins: 0, losses: 0, gw: 0, gl: 0, pf: 0, pa: 0 };
     });
     group.matches.forEach(function (m) {
       const r = matchWinner(m, group.format);
       if (!r.finished && r.p1 === 0 && r.p2 === 0) return;
-      const a = map[m.p1Id];
-      const b = map[m.p2Id];
+      const a = map[m.p1Id], b = map[m.p2Id];
       if (!a || !b) return;
       if (r.finished) {
-        a.games++;
-        b.games++;
-        if (r.winner === 1) a.wins++;
-        else if (r.winner === 2) b.wins++;
+        a.games++; b.games++;
+        if (r.winner === 1) { a.wins++; b.losses++; }
+        else if (r.winner === 2) { b.wins++; a.losses++; }
       }
       a.gw += r.w1; a.gl += r.w2; a.pf += r.p1; a.pa += r.p2;
       b.gw += r.w2; b.gl += r.w1; b.pf += r.p2; b.pa += r.p1;
     });
     return Object.values(map).sort(function (a, b) {
-      return (b.wins - a.wins) ||
-        ((b.gw - b.gl) - (a.gw - a.gl)) ||
-        ((b.pf - b.pa) - (a.pf - a.pa)) ||
-        (b.pf - a.pf);
+      return (b.wins - a.wins) || ((b.gw - b.gl) - (a.gw - a.gl)) || ((b.pf - b.pa) - (a.pf - a.pa)) || (b.pf - a.pf);
     });
   }
 
   function syncMatchesForGroup(group) {
     const oldMap = {};
-    group.matches.forEach(function (m) {
-      const key = [m.p1Id, m.p2Id].sort().join("|");
-      oldMap[key] = m;
-    });
+    group.matches.forEach(function (m) { oldMap[[m.p1Id, m.p2Id].sort().join("|")] = m; });
     const next = [];
     for (let i = 0; i < group.players.length; i++) {
       for (let j = i + 1; j < group.players.length; j++) {
-        const p1 = group.players[i];
-        const p2 = group.players[j];
-        const key = [p1.id, p2.id].sort().join("|");
-        if (oldMap[key]) {
-          const ex = oldMap[key];
+        const p1 = group.players[i], p2 = group.players[j];
+        const ex = oldMap[[p1.id, p2.id].sort().join("|")];
+        if (ex) {
           ex.p1Name = ex.p1Id === p1.id ? p1.name : p2.name;
           ex.p2Name = ex.p2Id === p2.id ? p2.name : p1.name;
           next.push(ex);
         } else {
-          next.push({
-            id: uid("m"),
-            p1Id: p1.id,
-            p2Id: p2.id,
-            p1Name: p1.name,
-            p2Name: p2.name,
-            scores: emptyScores(),
-            court: 0,
-            status: "pending"
-          });
+          next.push({ id: uid("m"), p1Id: p1.id, p2Id: p2.id, p1Name: p1.name, p2Name: p2.name, scores: emptyScores(), court: 0, status: "pending" });
         }
       }
     }
@@ -1206,65 +1270,39 @@
 
   function generatePlayoffs(cat) {
     const gCount = cat.groups.length;
-    if (gCount < 2) {
-      alert("Для плей-офф нужно минимум 2 группы в категории.");
-      return;
-    }
-    const standings = cat.groups.map(function (g) {
-      return { name: g.name, rows: computeGroupStandings(cat, g) };
-    });
-
+    if (gCount < 2) { alert("Для плей-офф нужно минимум 2 группы в категории."); return; }
+    const standings = cat.groups.map(function (g) { return { name: g.name, rows: computeGroupStandings(cat, g) }; });
     function mk(code, stage, label, p1, p2) {
       return {
-        id: uid("po"),
-        code: code,
-        stage: stage,
-        label: label,
-        p1Id: p1 ? p1.id : "",
-        p2Id: p2 ? p2.id : "",
-        p1Name: p1 ? p1.name : "TBD",
-        p2Name: p2 ? p2.name : "TBD",
-        scores: emptyScores(),
-        court: 0,
-        status: "pending"
+        id: uid("po"), code: code, stage: stage, label: label,
+        p1Id: p1 ? p1.id : "", p2Id: p2 ? p2.id : "",
+        p1Name: p1 ? p1.name : "TBD", p2Name: p2 ? p2.name : "TBD",
+        scores: emptyScores(), court: 0, status: "pending"
       };
     }
-
     if (gCount === 2) {
-      const A = standings[0].rows;
-      const B = standings[1].rows;
+      const A = standings[0].rows, B = standings[1].rows;
       const list = [
         mk("SF1", "playoff", "Полуфинал 1 (A1 – B2)", A[0], B[1]),
         mk("SF2", "playoff", "Полуфинал 2 (B1 – A2)", B[0], A[1]),
         mk("F", "playoff", "Финал (1–2 место)", null, null),
         mk("P3", "playoff", "Матч за 3–4 место", null, null)
       ];
-      const rem = [];
-      const maxLen = Math.max(A.length, B.length);
+      const rem = [], maxLen = Math.max(A.length, B.length);
       for (let i = 2; i < maxLen; i++) {
-        if (A[i] && B[i]) {
-          const place1 = i * 2 + 1;
-          const place2 = i * 2 + 2;
-          list.push(mk("C" + place1, "consolation", "Утешительный (" + place1 + "–" + place2 + " место)", A[i], B[i]));
-        } else if (A[i] || B[i]) {
-          rem.push(A[i] || B[i]);
-        }
+        if (A[i] && B[i]) list.push(mk("C" + (i * 2 + 1), "consolation", "Утешительный (" + (i * 2 + 1) + "–" + (i * 2 + 2) + " место)", A[i], B[i]));
+        else if (A[i] || B[i]) rem.push(A[i] || B[i]);
       }
-      if (rem.length === 2) {
-        list.push(mk("CX", "consolation", "Утешительный матч", rem[0], rem[1]));
-      }
+      if (rem.length === 2) list.push(mk("CX", "consolation", "Утешительный матч", rem[0], rem[1]));
       cat.playoffs = list;
-    } else if (gCount >= 3) {
-      const A = standings[0].rows;
-      const B = standings[1].rows;
-      const C = standings[2].rows;
+    } else {
+      const A = standings[0].rows, B = standings[1].rows, C = standings[2].rows;
       const firsts = [A[0], B[0], C[0]].filter(Boolean).sort(function (x, y) {
         return (y.wins - x.wins) || ((y.gw - y.gl) - (x.gw - x.gl)) || ((y.pf - y.pa) - (x.pf - x.pa));
       });
       const seconds = [A[1], B[1], C[1]].filter(Boolean);
       const thirds = [A[2], B[2], C[2]].filter(Boolean);
       const fourths = [A[3], B[3], C[3]].filter(Boolean);
-
       const list = [
         mk("QF1", "playoff", "1/4 финала 1 (2-е места)", seconds[0], seconds[1]),
         mk("QF2", "playoff", "1/4 финала 2 (3-е из 1-х – 2-е)", firsts[2], seconds[2]),
@@ -1284,7 +1322,6 @@
       }
       cat.playoffs = list;
     }
-
     saveState();
     renderAll();
   }
@@ -1293,7 +1330,6 @@
     if (!cat.playoffs || !cat.playoffs.length) return;
     const byCode = {};
     cat.playoffs.forEach(function (m) { byCode[m.code] = m; });
-
     function getWL(code) {
       const m = byCode[code];
       if (!m) return { w: null, l: null };
@@ -1303,36 +1339,25 @@
         ? { w: { id: m.p1Id, name: m.p1Name }, l: { id: m.p2Id, name: m.p2Name } }
         : { w: { id: m.p2Id, name: m.p2Name }, l: { id: m.p1Id, name: m.p1Name } };
     }
-
     function setSlot(m, slot, pl) {
       if (!m || !pl) return;
       if (slot === 1) { m.p1Id = pl.id; m.p1Name = pl.name; }
       else { m.p2Id = pl.id; m.p2Name = pl.name; }
     }
-
     if (byCode.QF1 && byCode.QF2) {
-      const q1 = getWL("QF1");
-      const q2 = getWL("QF2");
-      setSlot(byCode.SF1, 2, q2.w);
-      setSlot(byCode.SF2, 2, q1.w);
-      setSlot(byCode.P5, 1, q1.l);
-      setSlot(byCode.P5, 2, q2.l);
+      const q1 = getWL("QF1"), q2 = getWL("QF2");
+      setSlot(byCode.SF1, 2, q2.w); setSlot(byCode.SF2, 2, q1.w);
+      setSlot(byCode.P5, 1, q1.l); setSlot(byCode.P5, 2, q2.l);
     }
     if (byCode.SF1 && byCode.SF2) {
-      const s1 = getWL("SF1");
-      const s2 = getWL("SF2");
-      setSlot(byCode.F, 1, s1.w);
-      setSlot(byCode.F, 2, s2.w);
-      setSlot(byCode.P3, 1, s1.l);
-      setSlot(byCode.P3, 2, s2.l);
+      const s1 = getWL("SF1"), s2 = getWL("SF2");
+      setSlot(byCode.F, 1, s1.w); setSlot(byCode.F, 2, s2.w);
+      setSlot(byCode.P3, 1, s1.l); setSlot(byCode.P3, 2, s2.l);
     }
     if (byCode.CSF1 && byCode.CSF2) {
-      const c1 = getWL("CSF1");
-      const c2 = getWL("CSF2");
-      setSlot(byCode.P7, 1, c1.w);
-      setSlot(byCode.P7, 2, c2.w);
-      setSlot(byCode.P9, 1, c1.l);
-      setSlot(byCode.P9, 2, c2.l);
+      const c1 = getWL("CSF1"), c2 = getWL("CSF2");
+      setSlot(byCode.P7, 1, c1.w); setSlot(byCode.P7, 2, c2.w);
+      setSlot(byCode.P9, 1, c1.l); setSlot(byCode.P9, 2, c2.l);
     }
   }
 
@@ -1353,103 +1378,45 @@
   function printMatchProtocol(matchId) {
     const ref = findMatchRef(matchId);
     if (!ref) return;
-    const m = ref.match;
-    const info = getFormatInfo(ref.format);
-    const res = matchWinner(m, ref.format);
-    const statusText = m.status === "done" ? "Завершён" : (m.status === "playing" ? "Идёт игра" : "Ожидает");
-    const courtText = m.court ? ("Корт " + m.court) : "Не назначен";
-    const nowText = new Date().toLocaleString("ru-RU");
-
-    let headerCols = "<th>Участник / Команда</th>";
-    for (let g = 0; g < info.games; g++) {
-      headerCols += "<th>Партия " + (g + 1) + "</th>";
-    }
+    const m = ref.match, info = getFormatInfo(ref.format), res = matchWinner(m, ref.format);
+    let headerCols = "<th>Участник</th>";
+    for (let g = 0; g < info.games; g++) headerCols += "<th>Партия " + (g + 1) + "</th>";
     headerCols += "<th>Геймы</th><th>Итог</th>";
-
     function rowCells(name, side, isWinner) {
       let tds = "<td><strong>" + escapeHtml(formatPlayerDisplay(name, true)) + "</strong></td>";
-      for (let g = 0; g < info.games; g++) {
-        const v = m.scores[g][side];
-        tds += "<td>" + (v === "" ? "—" : escapeHtml(v)) + "</td>";
-      }
-      const gw = side === 0 ? res.w1 : res.w2;
-      tds += "<td><strong>" + gw + "</strong></td>";
+      for (let g = 0; g < info.games; g++) tds += "<td>" + (m.scores[g][side] === "" ? "—" : escapeHtml(m.scores[g][side])) + "</td>";
+      tds += "<td><strong>" + (side === 0 ? res.w1 : res.w2) + "</strong></td>";
       tds += "<td>" + (res.finished ? (isWinner ? "Победа" : "Поражение") : "—") + "</td>";
       return "<tr>" + tds + "</tr>";
     }
-
-    const html = '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" />' +
-      '<title>Протокол матча — ' + escapeHtml(ref.cat.name) + '</title>' +
-      '<style>' +
-      'body{font-family:Inter,Arial,sans-serif;color:#0f172a;padding:28px;max-width:820px;margin:0 auto;}' +
-      'h1{font-size:18px;margin-bottom:4px;}' +
-      '.meta{color:#475569;font-size:13px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:14px;}' +
-      'table{width:100%;border-collapse:collapse;margin-bottom:22px;}' +
-      'th,td{border:1px solid #334155;padding:9px 10px;text-align:left;font-size:13px;}' +
-      'th{background:#f1f5f9;}' +
-      '.signs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;font-size:13px;}' +
-      '.line{border-bottom:1px solid #0f172a;height:26px;margin-bottom:6px;}' +
-      '@media print{body{padding:10px;}}' +
-      '</style></head><body>' +
-      '<h1>ПРОТОКОЛ МАТЧА — X ПЕРВЕНСТВО ТВ.ОБЛ. «РОЖДЕСТВО в Твери»</h1>' +
-      '<div class="meta">' +
-        '<span><strong>Категория:</strong> ' + escapeHtml(ref.cat.name) + '</span>' +
-        '<span><strong>Стадия:</strong> ' + escapeHtml(ref.label) + '</span>' +
-        '<span><strong>Формат:</strong> ' + escapeHtml(info.label) + '</span>' +
-        '<span><strong>Площадка:</strong> ' + escapeHtml(courtText) + '</span>' +
-        '<span><strong>Статус:</strong> ' + escapeHtml(statusText) + '</span>' +
-        '<span><strong>Дата печати:</strong> ' + escapeHtml(nowText) + '</span>' +
-      '</div>' +
-      '<table><thead><tr>' + headerCols + '</tr></thead><tbody>' +
-        rowCells(m.p1Name, 0, res.winner === 1) +
-        rowCells(m.p2Name, 1, res.winner === 2) +
-      '</tbody></table>' +
-      '<div class="signs">' +
-        '<div><div class="line"></div><div>Главный судья / Судья на корте</div></div>' +
-        '<div><div class="line"></div><div>Подписи участников / Капитанов</div></div>' +
-      '</div>' +
-      '<script>window.onload=function(){window.print();};<\/script>' +
-      '</body></html>';
-
+    const html = '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" /><title>Протокол матча</title>' +
+      '<style>body{font-family:Inter,Arial,sans-serif;padding:24px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #334155;padding:8px;}</style></head><body>' +
+      '<h2>ПРОТОКОЛ МАТЧА — ' + escapeHtml(ref.cat.name) + ' (' + escapeHtml(ref.label) + ', ' + info.label + ')</h2>' +
+      '<table><thead><tr>' + headerCols + '</tr></thead><tbody>' + rowCells(m.p1Name, 0, res.winner === 1) + rowCells(m.p2Name, 1, res.winner === 2) + '</tbody></table>' +
+      '<script>window.onload=function(){window.print();};<\/script></body></html>';
     const win = window.open("", "_blank", "width=860,height=640");
-    if (!win) {
-      alert("Разрешите всплывающие окна в браузере, чтобы открыть протокол для печати.");
-      return;
-    }
-    win.document.open();
-    win.document.write(html);
-    win.document.close();
+    if (win) { win.document.open(); win.document.write(html); win.document.close(); }
   }
 
   function getInterleavedAllMatches() {
     const buckets = state.categories.map(function (cat) {
       const list = [];
       let maxG = 0;
-      cat.groups.forEach(function (g) {
-        if (g.matches.length > maxG) maxG = g.matches.length;
-      });
+      cat.groups.forEach(function (g) { if (g.matches.length > maxG) maxG = g.matches.length; });
       for (let idx = 0; idx < maxG; idx++) {
         cat.groups.forEach(function (g) {
-          if (g.matches[idx]) {
-            list.push({ cat: cat, group: g, match: g.matches[idx], format: g.format, stage: g.name });
-          }
+          if (g.matches[idx]) list.push({ cat: cat, group: g, match: g.matches[idx], format: g.format, stage: g.name });
         });
       }
-      cat.playoffs.forEach(function (pm) {
-        list.push({ cat: cat, group: null, match: pm, format: cat.playoffFormat, stage: pm.label });
-      });
+      cat.playoffs.forEach(function (pm) { list.push({ cat: cat, group: null, match: pm, format: cat.playoffFormat, stage: pm.label }); });
       return list;
     });
-
     const out = [];
     let round = 0;
     while (true) {
       let added = false;
       for (let i = 0; i < buckets.length; i++) {
-        if (buckets[i][round]) {
-          out.push(buckets[i][round]);
-          added = true;
-        }
+        if (buckets[i][round]) { out.push(buckets[i][round]); added = true; }
       }
       if (!added) break;
       round++;
@@ -1464,12 +1431,10 @@
     const info = getFormatInfo(ref.format);
     const val = rawVal === "" ? "" : Math.max(0, parseInt(rawVal, 10) || 0);
     const otherSide = side === 0 ? 1 : 0;
-
     ref.match.scores[gameIdx][side] = val;
     if (quickEntry && val !== "" && val < info.target && ref.match.scores[gameIdx][otherSide] === "") {
       ref.match.scores[gameIdx][otherSide] = info.target;
     }
-
     const res = matchWinner(ref.match, ref.format);
     if (res.finished) {
       ref.match.status = "done";
@@ -1477,10 +1442,72 @@
     } else if (ref.match.status === "done") {
       ref.match.status = ref.match.court > 0 ? "playing" : "pending";
     }
-
     if (ref.kind === "playoff") advancePlayoffs(ref.cat);
     saveState();
     renderAll();
+  }
+
+  function openMatchScoreModal(matchId) {
+    editingMatchId = matchId;
+    renderMatchScoreModal();
+    document.getElementById("matchScoreModal").classList.add("open");
+  }
+
+  function closeMatchScoreModal() {
+    editingMatchId = null;
+    document.getElementById("matchScoreModal").classList.remove("open");
+  }
+
+  function renderMatchScoreModal() {
+    const box = document.getElementById("matchScoreModalContent");
+    if (!box || !editingMatchId) return;
+    const ref = findMatchRef(editingMatchId);
+    if (!ref) return;
+    const m = ref.match, info = getFormatInfo(ref.format);
+    const dis = canScore() ? "" : " disabled";
+
+    let setRows = "";
+    for (let g = 0; g < info.games; g++) {
+      setRows += '' +
+        '<div class="score-modal-set-row">' +
+          '<span style="font-weight:700; font-size:0.86rem;">Партия ' + (g + 1) + '</span>' +
+          '<div class="score-modal-inputs">' +
+            '<input type="number" min="0" max="99" class="msm-inp" data-gi="' + g + '" data-side="0" value="' + escapeAttr(m.scores[g][0]) + '"' + dis + ' />' +
+            '<span style="font-weight:800; color:var(--muted);">:</span>' +
+            '<input type="number" min="0" max="99" class="msm-inp" data-gi="' + g + '" data-side="1" value="' + escapeAttr(m.scores[g][1]) + '"' + dis + ' />' +
+          '</div>' +
+        '</div>';
+    }
+
+    box.innerHTML = '' +
+      '<h3>🏸 Ввод счёта — ' + escapeHtml(ref.label) + '</h3>' +
+      '<p class="muted" style="margin-bottom:8px;">' + escapeHtml(formatPlayerDisplay(m.p1Name, false)) + ' — ' + escapeHtml(formatPlayerDisplay(m.p2Name, false)) + ' · Формат ' + info.label + '</p>' +
+      (canScore() ? '<label class="quick-bar" style="margin-bottom:8px;"><input type="checkbox" id="msmQuick"' + (quickEntry ? " checked" : "") + ' /> ⚡ Быстрый ввод (автоподстановка ' + info.target + ')</label>' : '') +
+      '<div class="score-modal-sets">' + setRows + '</div>' +
+      '<div class="modal-actions">' +
+        (canScore() ? '<button class="btn btn-danger-outline btn-sm" id="msmClearBtn">Очистить счёт</button>' : '') +
+        '<button class="btn btn-outline btn-sm" id="msmPrintBtn">🖨 Протокол</button>' +
+        '<button class="btn btn-primary btn-sm" id="msmCloseBtn">Готово</button>' +
+      '</div>';
+
+    box.querySelectorAll(".msm-inp").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        updateScoreValue(m.id, Number(inp.dataset.gi), Number(inp.dataset.side), inp.value);
+        renderMatchScoreModal();
+      });
+    });
+    const qInp = document.getElementById("msmQuick");
+    if (qInp) qInp.onchange = function () { quickEntry = qInp.checked; };
+    const clrBtn = document.getElementById("msmClearBtn");
+    if (clrBtn) clrBtn.onclick = function () {
+      m.scores = emptyScores();
+      m.status = m.court > 0 ? "playing" : "pending";
+      saveState();
+      renderAll();
+      renderMatchScoreModal();
+    };
+    document.getElementById("msmPrintBtn").onclick = function () { printMatchProtocol(m.id); };
+    document.getElementById("msmCloseBtn").onclick = closeMatchScoreModal;
   }
 
   function openScoreboard(courtNum) {
@@ -1504,191 +1531,86 @@
     const all = getInterleavedAllMatches();
     const busy = all.find(function (x) { return x.match.status === "playing" && x.match.court === scoreboardCourt; });
     if (!busy) {
-      box.innerHTML = '' +
-        '<div class="sb-top"><h3>Корт ' + scoreboardCourt + '</h3><button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button></div>' +
-        '<p class="muted" style="color:#cbd5e1;">На этом корте сейчас нет активного матча.</p>';
+      box.innerHTML = '<div class="sb-top"><h3>Корт ' + scoreboardCourt + '</h3><button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button></div><p class="muted" style="color:#cbd5e1;">На этом корте сейчас нет активного матча.</p>';
       document.getElementById("sbCloseBtn").onclick = closeScoreboard;
       return;
     }
-
-    const m = busy.match;
-    const info = getFormatInfo(busy.format);
+    const m = busy.match, info = getFormatInfo(busy.format);
     if (scoreboardGameIdx >= info.games) scoreboardGameIdx = 0;
     const res = matchWinner(m, busy.format);
-
     const cur1 = m.scores[scoreboardGameIdx][0] === "" ? 0 : Number(m.scores[scoreboardGameIdx][0]);
     const cur2 = m.scores[scoreboardGameIdx][1] === "" ? 0 : Number(m.scores[scoreboardGameIdx][1]);
-
     let gameTabs = "";
     for (let g = 0; g < info.games; g++) {
-      const s1 = m.scores[g][0] === "" ? "0" : m.scores[g][0];
-      const s2 = m.scores[g][1] === "" ? "0" : m.scores[g][1];
-      gameTabs += '<button class="sb-game-btn' + (g === scoreboardGameIdx ? " active" : "") + '" data-gi="' + g + '">Партия ' + (g + 1) + ' (' + s1 + ':' + s2 + ')</button>';
+      gameTabs += '<button class="sb-game-btn' + (g === scoreboardGameIdx ? " active" : "") + '" data-gi="' + g + '">Партия ' + (g + 1) + ' (' + (m.scores[g][0] || 0) + ':' + (m.scores[g][1] || 0) + ')</button>';
     }
-
-    const setsSummary = Array.from({ length: info.games }, function (_, g) {
-      return (m.scores[g][0] === "" ? "0" : m.scores[g][0]) + ":" + (m.scores[g][1] === "" ? "0" : m.scores[g][1]);
-    }).join(" · ");
-
     box.innerHTML = '' +
-      '<div class="sb-top">' +
-        '<div>' +
-          '<h3>🏸 Корт ' + scoreboardCourt + ' — Онлайн-табло</h3>' +
-          '<div class="muted" style="color:#94a3b8;">' + busy.cat.name + ' · ' + busy.stage + ' · Формат ' + info.label + ' (до ' + info.target + ')</div>' +
-        '</div>' +
-        '<div style="display:flex; gap:6px;">' +
-          '<button class="btn btn-glass btn-sm" id="sbPrintBtn">🖨 Протокол</button>' +
-          '<button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button>' +
-        '</div>' +
-      '</div>' +
+      '<div class="sb-top"><div><h3>🏸 Корт ' + scoreboardCourt + ' — Онлайн-табло</h3><div class="muted" style="color:#94a3b8;">' + busy.cat.name + ' · ' + busy.stage + ' · ' + info.label + '</div></div>' +
+      '<div style="display:flex; gap:6px;"><button class="btn btn-glass btn-sm" id="sbPrintBtn">🖨 Протокол</button><button class="btn btn-glass btn-sm" id="sbCloseBtn">✕ Закрыть</button></div></div>' +
       '<div class="sb-games-bar">' + gameTabs + '</div>' +
       '<div class="sb-grid">' +
-        '<div class="sb-player-card">' +
-          '<div class="sb-player-name">' + formatPlayerDisplay(m.p1Name, false) + '</div>' +
-          '<div class="sb-score">' + cur1 + '</div>' +
-          '<div class="sb-ctrl-row">' +
-            '<button class="btn btn-outline sb-minus" id="sbMinus0">−1</button>' +
-            '<button class="btn btn-success sb-plus" id="sbPlus0">+1</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="sb-player-card">' +
-          '<div class="sb-player-name">' + formatPlayerDisplay(m.p2Name, false) + '</div>' +
-          '<div class="sb-score">' + cur2 + '</div>' +
-          '<div class="sb-ctrl-row">' +
-            '<button class="btn btn-outline sb-minus" id="sbMinus1">−1</button>' +
-            '<button class="btn btn-success sb-plus" id="sbPlus1">+1</button>' +
-          '</div>' +
-        '</div>' +
+        '<div class="sb-player-card"><div class="sb-player-name">' + formatPlayerDisplay(m.p1Name, false) + '</div><div class="sb-score">' + cur1 + '</div><div class="sb-ctrl-row"><button class="btn btn-outline sb-minus" id="sbMinus0">−1</button><button class="btn btn-success sb-plus" id="sbPlus0">+1</button></div></div>' +
+        '<div class="sb-player-card"><div class="sb-player-name">' + formatPlayerDisplay(m.p2Name, false) + '</div><div class="sb-score">' + cur2 + '</div><div class="sb-ctrl-row"><button class="btn btn-outline sb-minus" id="sbMinus1">−1</button><button class="btn btn-success sb-plus" id="sbPlus1">+1</button></div></div>' +
       '</div>' +
-      '<div class="sb-sets-summary">' +
-        '<span>Счёт по партиям: <strong>' + setsSummary + '</strong> (геймы ' + res.w1 + ':' + res.w2 + ')</span>' +
-        '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-          '<button class="btn btn-danger-outline btn-sm" id="sbResetGameBtn">Сбросить партию</button>' +
-          '<button class="btn btn-accent btn-sm" id="sbFinishBtn">✓ Завершить матч</button>' +
-        '</div>' +
-      '</div>';
-
+      '<div class="sb-sets-summary"><span>Геймы: <strong>' + res.w1 + ':' + res.w2 + '</strong></span><div style="display:flex; gap:8px;"><button class="btn btn-danger-outline btn-sm" id="sbResetGameBtn">Сбросить партию</button><button class="btn btn-accent btn-sm" id="sbFinishBtn">✓ Завершить матч</button></div></div>';
     document.getElementById("sbPrintBtn").onclick = function () { printMatchProtocol(m.id); };
     document.getElementById("sbCloseBtn").onclick = closeScoreboard;
-    box.querySelectorAll(".sb-game-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        scoreboardGameIdx = Number(btn.dataset.gi);
-        renderScoreboardModal();
-      };
-    });
-
+    box.querySelectorAll(".sb-game-btn").forEach(function (btn) { btn.onclick = function () { scoreboardGameIdx = Number(btn.dataset.gi); renderScoreboardModal(); }; });
     function stepScore(side, delta) {
       if (!canScore()) return;
       const cur = m.scores[scoreboardGameIdx][side] === "" ? 0 : Number(m.scores[scoreboardGameIdx][side]);
-      const next = Math.max(0, cur + delta);
-      m.scores[scoreboardGameIdx][side] = next;
-      const r = matchWinner(m, busy.format);
-      if (r.finished && info.games > 1 && scoreboardGameIdx + 1 < info.games) {
-        const nextEmpty = m.scores[scoreboardGameIdx + 1][0] === "" && m.scores[scoreboardGameIdx + 1][1] === "";
-        if (nextEmpty && (r.w1 < 2 && r.w2 < 2)) {
-          scoreboardGameIdx++;
-        }
-      }
-      saveState();
-      renderAll();
-      renderScoreboardModal();
+      m.scores[scoreboardGameIdx][side] = Math.max(0, cur + delta);
+      saveState(); renderAll(); renderScoreboardModal();
     }
-
     document.getElementById("sbPlus0").onclick = function () { stepScore(0, 1); };
     document.getElementById("sbMinus0").onclick = function () { stepScore(0, -1); };
     document.getElementById("sbPlus1").onclick = function () { stepScore(1, 1); };
     document.getElementById("sbMinus1").onclick = function () { stepScore(1, -1); };
-
     document.getElementById("sbResetGameBtn").onclick = function () {
       if (!canScore()) return;
       m.scores[scoreboardGameIdx] = ["", ""];
       if (m.status === "done") m.status = "playing";
-      if (busy.kind === "playoff") advancePlayoffs(busy.cat);
-      saveState();
-      renderAll();
-      renderScoreboardModal();
+      saveState(); renderAll(); renderScoreboardModal();
     };
-
     document.getElementById("sbFinishBtn").onclick = function () {
       if (!canScore()) return;
       m.status = "done";
       removeMatchFromAllQueues(m.id);
       if (busy.kind === "playoff") advancePlayoffs(busy.cat);
-      saveState();
-      closeScoreboard();
-      renderAll();
+      saveState(); closeScoreboard(); renderAll();
     };
   }
 
   function renderMatchCardHTML(ref) {
-    const m = ref.match;
-    const info = getFormatInfo(ref.format);
-    const res = matchWinner(m, ref.format);
+    const m = ref.match, info = getFormatInfo(ref.format), res = matchWinner(m, ref.format);
     const stClass = m.status === "done" ? "done" : (m.status === "playing" ? "in-progress" : "");
-    const stBadge = m.status === "done"
-      ? '<span class="status-pill st-done">Завершён</span>'
-      : (m.status === "playing"
-        ? '<span class="status-pill st-playing">Корт ' + (m.court || "?") + '</span>'
-        : '<span class="status-pill st-pending">Ожидает</span>');
-
+    const stBadge = m.status === "done" ? '<span class="status-pill st-done">Завершён</span>' : (m.status === "playing" ? '<span class="status-pill st-playing">Корт ' + (m.court || "?") + '</span>' : '<span class="status-pill st-pending">Ожидает</span>');
     function makeInputs(side) {
       let html = "";
       for (let g = 0; g < info.games; g++) {
-        const dis = canScore() ? "" : "disabled";
-        html += '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="' + side + '" value="' + m.scores[g][side] + '" ' + dis + ' />';
+        html += '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="' + side + '" value="' + m.scores[g][side] + '" ' + (canScore() ? "" : "disabled") + ' />';
       }
       return html;
     }
-
     let courtOpts = '<option value="0">Без корта</option>';
-    for (let c = 1; c <= state.courtsCount; c++) {
-      courtOpts += '<option value="' + c + '"' + (m.court === c ? " selected" : "") + '>Корт ' + c + '</option>';
-    }
-
+    for (let c = 1; c <= state.courtsCount; c++) courtOpts += '<option value="' + c + '"' + (m.court === c ? " selected" : "") + '>Корт ' + c + '</option>';
     return '' +
       '<div class="match-card ' + stClass + '">' +
-        '<div class="match-meta">' +
-          '<span class="match-tag">' + ref.label + ' · ' + info.label + '</span>' +
-          '<div style="display:flex; gap:6px; align-items:center;">' +
-            '<button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" title="Печать протокола матча">🖨 Протокол</button>' +
-            stBadge +
-          '</div>' +
-        '</div>' +
-        '<div class="score-line ' + (res.winner === 1 ? "winner" : "") + '">' +
-          '<span class="player-label">' + formatPlayerDisplay(m.p1Name, false) + '</span>' +
-          '<div class="games-inputs">' + makeInputs(0) + '</div>' +
-        '</div>' +
-        '<div class="score-line ' + (res.winner === 2 ? "winner" : "") + '">' +
-          '<span class="player-label">' + formatPlayerDisplay(m.p2Name, false) + '</span>' +
-          '<div class="games-inputs">' + makeInputs(1) + '</div>' +
-        '</div>' +
-        '<div class="match-ctrl admin-only">' +
-          '<select data-act="court" data-mid="' + m.id + '">' + courtOpts + '</select>' +
-          '<select data-act="status" data-mid="' + m.id + '">' +
-            '<option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ожидает</option>' +
-            '<option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Идёт игра</option>' +
-            '<option value="done"' + (m.status === "done" ? " selected" : "") + '>Завершён</option>' +
-          '</select>' +
-        '</div>' +
+        '<div class="match-meta"><span class="match-tag">' + ref.label + ' · ' + info.label + '</span><div style="display:flex; gap:6px; align-items:center;"><button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '">🖨 Протокол</button>' + stBadge + '</div></div>' +
+        '<div class="score-line ' + (res.winner === 1 ? "winner" : "") + '"><span class="player-label">' + formatPlayerDisplay(m.p1Name, false) + '</span><div class="games-inputs">' + makeInputs(0) + '</div></div>' +
+        '<div class="score-line ' + (res.winner === 2 ? "winner" : "") + '"><span class="player-label">' + formatPlayerDisplay(m.p2Name, false) + '</span><div class="games-inputs">' + makeInputs(1) + '</div></div>' +
+        '<div class="match-ctrl admin-only"><select data-act="court" data-mid="' + m.id + '">' + courtOpts + '</select><select data-act="status" data-mid="' + m.id + '"><option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ожидает</option><option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Идёт игра</option><option value="done"' + (m.status === "done" ? " selected" : "") + '>Завершён</option></select></div>' +
       '</div>';
   }
 
   function bindMatchInputs(root) {
     root.querySelectorAll(".print-match-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        printMatchProtocol(btn.dataset.mid);
-      };
+      btn.onclick = function () { printMatchProtocol(btn.dataset.mid); };
     });
-
     root.querySelectorAll(".g-input, .set-input").forEach(function (inp) {
-      inp.addEventListener("change", function (e) {
-        updateScoreValue(inp.dataset.mid, Number(inp.dataset.gi), Number(inp.dataset.side), e.target.value);
-      });
-      inp.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") e.target.blur();
-      });
+      inp.addEventListener("change", function (e) { updateScoreValue(inp.dataset.mid, Number(inp.dataset.gi), Number(inp.dataset.side), e.target.value); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") e.target.blur(); });
     });
-
     root.querySelectorAll('select[data-act="court"]').forEach(function (sel) {
       sel.onchange = function () {
         if (!isAdminRole()) return;
@@ -1696,28 +1618,19 @@
         if (!ref) return;
         const c = Number(sel.value);
         ref.match.court = c;
-        if (c > 0) {
-          removeMatchFromAllQueues(ref.match.id);
-          if (ref.match.status === "pending") ref.match.status = "playing";
-        } else if (ref.match.status === "playing") {
-          ref.match.status = "pending";
-        }
-        saveState();
-        renderAll();
+        if (c > 0) { removeMatchFromAllQueues(ref.match.id); if (ref.match.status === "pending") ref.match.status = "playing"; }
+        else if (ref.match.status === "playing") ref.match.status = "pending";
+        saveState(); renderAll();
       };
     });
-
     root.querySelectorAll('select[data-act="status"]').forEach(function (sel) {
       sel.onchange = function () {
         if (!isAdminRole()) return;
         const ref = findMatchRef(sel.dataset.mid);
         if (!ref) return;
         ref.match.status = sel.value;
-        if (sel.value === "done" || sel.value === "playing") {
-          removeMatchFromAllQueues(ref.match.id);
-        }
-        saveState();
-        renderAll();
+        if (sel.value === "done" || sel.value === "playing") removeMatchFromAllQueues(ref.match.id);
+        saveState(); renderAll();
       };
     });
   }
@@ -1729,10 +1642,7 @@
       return '<button class="cat-pill' + (c.id === activeCatId ? " active" : "") + '" data-cid="' + c.id + '">' + c.name + '</button>';
     }).join("");
     bar.querySelectorAll(".cat-pill").forEach(function (btn) {
-      btn.onclick = function () {
-        activeCatId = btn.dataset.cid;
-        renderAll();
-      };
+      btn.onclick = function () { activeCatId = btn.dataset.cid; renderAll(); };
     });
   }
 
@@ -1740,7 +1650,6 @@
     const panel = document.getElementById("panel-groups");
     const cat = getActiveCat();
     const totalPlayers = cat.groups.reduce(function (s, g) { return s + g.players.length; }, 0);
-
     let html = '' +
       '<div class="card">' +
         '<h2>' + cat.name + ': ' + totalPlayers + ' уч. · ' + cat.groups.length + ' групп(ы)</h2>' +
@@ -1757,45 +1666,14 @@
       '<div class="groups-grid">';
 
     cat.groups.forEach(function (g) {
-      const fmtOpts = FORMATS.map(function (f) {
-        return '<option value="' + f.value + '"' + (g.format === f.value ? " selected" : "") + '>' + f.label + '</option>';
-      }).join("");
-
-      html += '' +
-        '<div class="group-card">' +
-          '<div class="group-head">' +
-            '<span class="group-title">' + g.name + '</span>' +
-            '<div class="group-controls">' +
-              '<select class="g-fmt-sel" data-gid="' + g.id + '"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select>' +
-              '<span class="count-badge">' + g.players.length + ' уч.</span>' +
-              '<button class="btn btn-danger-outline btn-sm admin-only del-group-btn" data-gid="' + g.id + '" title="Удалить группу">✕</button>' +
-            '</div>' +
-          '</div>';
-
+      const fmtOpts = FORMATS.map(function (f) { return '<option value="' + f.value + '"' + (g.format === f.value ? " selected" : "") + '>' + f.label + '</option>'; }).join("");
+      html += '<div class="group-card"><div class="group-head"><span class="group-title">' + g.name + '</span><div class="group-controls"><select class="g-fmt-sel" data-gid="' + g.id + '"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select><span class="count-badge">' + g.players.length + ' уч.</span><button class="btn btn-danger-outline btn-sm admin-only del-group-btn" data-gid="' + g.id + '">✕</button></div></div>';
       g.players.forEach(function (p, idx) {
-        const moveOpts = cat.groups.map(function (tg) {
-          return '<option value="' + tg.id + '"' + (tg.id === g.id ? " selected" : "") + '>' + tg.name + '</option>';
-        }).join("");
-
-        html += '' +
-          '<div class="player-row">' +
-            '<span class="player-idx">' + (idx + 1) + '</span>' +
-            '<input type="text" class="pl-name-inp" data-gid="' + g.id + '" data-pid="' + p.id + '" value="' + escapeAttr(formatPlayerDisplay(p.name, false)) + '"' + (isAdminRole() ? "" : " disabled") + ' />' +
-            (cat.groups.length > 1 && isAdminRole()
-              ? '<select class="pl-move-sel" data-gid="' + g.id + '" data-pid="' + p.id + '" title="Перенести">' + moveOpts + '</select>'
-              : "") +
-            '<button class="btn btn-danger-outline btn-sm admin-only del-pl-btn" data-gid="' + g.id + '" data-pid="' + p.id + '">✕</button>' +
-          '</div>';
+        const moveOpts = cat.groups.map(function (tg) { return '<option value="' + tg.id + '"' + (tg.id === g.id ? " selected" : "") + '>' + tg.name + '</option>'; }).join("");
+        html += '<div class="player-row"><span class="player-idx">' + (idx + 1) + '</span><input type="text" class="pl-name-inp" data-gid="' + g.id + '" data-pid="' + p.id + '" value="' + escapeAttr(formatPlayerDisplay(p.name, false)) + '"' + (isAdminRole() ? "" : " disabled") + ' />' + (cat.groups.length > 1 && isAdminRole() ? '<select class="pl-move-sel" data-gid="' + g.id + '" data-pid="' + p.id + '">' + moveOpts + '</select>' : "") + '<button class="btn btn-danger-outline btn-sm admin-only del-pl-btn" data-gid="' + g.id + '" data-pid="' + p.id + '">✕</button></div>';
       });
-
-      html += '' +
-          '<div class="add-player-row admin-only">' +
-            '<input type="text" class="new-pl-inp" data-gid="' + g.id + '" placeholder="ФИО (Клуб)" />' +
-            '<button class="btn btn-primary btn-sm add-pl-btn" data-gid="' + g.id + '">+ Добавить</button>' +
-          '</div>' +
-        '</div>';
+      html += '<div class="add-player-row admin-only"><input type="text" class="new-pl-inp" data-gid="' + g.id + '" placeholder="ФИО (Клуб)" /><button class="btn btn-primary btn-sm add-pl-btn" data-gid="' + g.id + '">+ Добавить</button></div></div>';
     });
-
     html += '</div>';
     panel.innerHTML = html;
 
@@ -1803,119 +1681,61 @@
       const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
       return "Группа " + (letters[cat.groups.length] || (cat.groups.length + 1));
     }
-
     function addEmptyGroup(count) {
       const players = [];
       for (let i = 1; i <= count; i++) players.push(makePlayer("Участник " + i));
-      cat.groups.push({
-        id: uid("g"),
-        name: nextGroupName(),
-        format: "15x3",
-        players: players,
-        matches: buildRoundRobin(players)
-      });
-      saveState();
-      renderAll();
+      cat.groups.push({ id: uid("g"), name: nextGroupName(), format: "15x3", players: players, matches: buildRoundRobin(players) });
+      saveState(); renderAll();
     }
-
-    const b3 = document.getElementById("addG3");
-    if (b3) b3.onclick = function () { addEmptyGroup(3); };
-    const b4 = document.getElementById("addG4");
-    if (b4) b4.onclick = function () { addEmptyGroup(4); };
-    const b0 = document.getElementById("addG0");
-    if (b0) b0.onclick = function () { addEmptyGroup(0); };
-
-    const sh = document.getElementById("shuffleCat");
-    if (sh) sh.onclick = function () {
+    const b3 = document.getElementById("addG3"); if (b3) b3.onclick = function () { addEmptyGroup(3); };
+    const b4 = document.getElementById("addG4"); if (b4) b4.onclick = function () { addEmptyGroup(4); };
+    const b0 = document.getElementById("addG0"); if (b0) b0.onclick = function () { addEmptyGroup(0); };
+    const sh = document.getElementById("shuffleCat"); if (sh) sh.onclick = function () {
       if (!confirm("Перемешать всех участников между группами случайно?")) return;
       const all = [];
       cat.groups.forEach(function (g) { g.players.forEach(function (p) { all.push(p); }); });
-      for (let i = all.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = all[i]; all[i] = all[j]; all[j] = tmp;
-      }
+      for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = all[i]; all[i] = all[j]; all[j] = tmp; }
       cat.groups.forEach(function (g) { g.players = []; });
-      all.forEach(function (p, idx) {
-        cat.groups[idx % cat.groups.length].players.push(p);
-      });
+      all.forEach(function (p, idx) { cat.groups[idx % cat.groups.length].players.push(p); });
       cat.groups.forEach(function (g) { g.matches = buildRoundRobin(g.players); });
-      cat.playoffs = [];
-      saveState();
-      renderAll();
+      cat.playoffs = []; saveState(); renderAll();
     };
-
-    const ba = document.getElementById("bulkAddBtn");
-    if (ba) ba.onclick = function () {
-      const sel = document.getElementById("bulkGroupSelect");
-      sel.innerHTML = cat.groups.map(function (g) {
-        return '<option value="' + g.id + '">' + g.name + '</option>';
-      }).join("");
+    const ba = document.getElementById("bulkAddBtn"); if (ba) ba.onclick = function () {
+      document.getElementById("bulkGroupSelect").innerHTML = cat.groups.map(function (g) { return '<option value="' + g.id + '">' + g.name + '</option>'; }).join("");
       document.getElementById("bulkTextarea").value = "";
       document.getElementById("bulkModal").classList.add("open");
     };
-
-    const rs = document.getElementById("resetCatScores");
-    if (rs) rs.onclick = function () {
+    const rs = document.getElementById("resetCatScores"); if (rs) rs.onclick = function () {
       if (!confirm("Сбросить все очки и расписание в категории " + cat.name + "?")) return;
-      cat.groups.forEach(function (g) {
-        g.matches.forEach(function (m) {
-          removeMatchFromAllQueues(m.id);
-          m.scores = emptyScores();
-          m.court = 0;
-          m.status = "pending";
-        });
-      });
-      cat.playoffs.forEach(function (m) {
-        removeMatchFromAllQueues(m.id);
-        m.scores = emptyScores();
-        m.court = 0;
-        m.status = "pending";
-      });
-      saveState();
-      renderAll();
+      cat.groups.forEach(function (g) { g.matches.forEach(function (m) { removeMatchFromAllQueues(m.id); m.scores = emptyScores(); m.court = 0; m.status = "pending"; }); });
+      cat.playoffs.forEach(function (m) { removeMatchFromAllQueues(m.id); m.scores = emptyScores(); m.court = 0; m.status = "pending"; });
+      saveState(); renderAll();
     };
-
     panel.querySelectorAll(".g-fmt-sel").forEach(function (sel) {
-      sel.onchange = function () {
-        const g = cat.groups.find(function (x) { return x.id === sel.dataset.gid; });
-        if (g) { g.format = sel.value; saveState(); renderAll(); }
-      };
+      sel.onchange = function () { const g = cat.groups.find(function (x) { return x.id === sel.dataset.gid; }); if (g) { g.format = sel.value; saveState(); renderAll(); } };
     });
-
     panel.querySelectorAll(".del-group-btn").forEach(function (btn) {
       btn.onclick = function () {
         if (!confirm("Удалить эту группу вместе с её участниками и матчами?")) return;
         const g = cat.groups.find(function (x) { return x.id === btn.dataset.gid; });
         if (g) g.matches.forEach(function (m) { removeMatchFromAllQueues(m.id); });
         cat.groups = cat.groups.filter(function (x) { return x.id !== btn.dataset.gid; });
-        saveState();
-        renderAll();
+        saveState(); renderAll();
       };
     });
-
     panel.querySelectorAll(".pl-name-inp").forEach(function (inp) {
       inp.onchange = function () {
         const g = cat.groups.find(function (x) { return x.id === inp.dataset.gid; });
         const p = g && g.players.find(function (x) { return x.id === inp.dataset.pid; });
-        if (p) {
-          const edited = inp.value.trim();
-          if (!edited) {
-            inp.value = formatPlayerDisplay(p.name, false);
-            return;
-          }
-          const clubMatch = p.name.match(/\s*\([^)]*\)/);
-          const hasClubInInput = /\([^)]*\)/.test(edited);
-          p.name = (!hasClubInInput && clubMatch) ? (edited + clubMatch[0]) : edited;
-          g.matches.forEach(function (m) {
-            if (m.p1Id === p.id) m.p1Name = p.name;
-            if (m.p2Id === p.id) m.p2Name = p.name;
-          });
-          saveState();
-          renderAll();
-        }
+        if (!p) return;
+        const edited = inp.value.trim();
+        if (!edited) { inp.value = formatPlayerDisplay(p.name, false); return; }
+        const clubMatch = p.name.match(/\s*\([^)]*\)/);
+        p.name = (!/\([^)]*\)/.test(edited) && clubMatch) ? (edited + clubMatch[0]) : edited;
+        g.matches.forEach(function (m) { if (m.p1Id === p.id) m.p1Name = p.name; if (m.p2Id === p.id) m.p2Name = p.name; });
+        saveState(); renderAll();
       };
     });
-
     panel.querySelectorAll(".pl-move-sel").forEach(function (sel) {
       sel.onchange = function () {
         const src = cat.groups.find(function (x) { return x.id === sel.dataset.gid; });
@@ -1923,26 +1743,19 @@
         if (!src || !dst || src.id === dst.id) return;
         const idx = src.players.findIndex(function (x) { return x.id === sel.dataset.pid; });
         if (idx === -1) return;
-        const moved = src.players.splice(idx, 1)[0];
-        dst.players.push(moved);
-        syncMatchesForGroup(src);
-        syncMatchesForGroup(dst);
-        saveState();
-        renderAll();
+        dst.players.push(src.players.splice(idx, 1)[0]);
+        syncMatchesForGroup(src); syncMatchesForGroup(dst);
+        saveState(); renderAll();
       };
     });
-
     panel.querySelectorAll(".del-pl-btn").forEach(function (btn) {
       btn.onclick = function () {
         const g = cat.groups.find(function (x) { return x.id === btn.dataset.gid; });
         if (!g) return;
         g.players = g.players.filter(function (x) { return x.id !== btn.dataset.pid; });
-        syncMatchesForGroup(g);
-        saveState();
-        renderAll();
+        syncMatchesForGroup(g); saveState(); renderAll();
       };
     });
-
     panel.querySelectorAll(".add-pl-btn").forEach(function (btn) {
       btn.onclick = function () {
         const g = cat.groups.find(function (x) { return x.id === btn.dataset.gid; });
@@ -1950,11 +1763,21 @@
         const name = inp ? inp.value.trim() : "";
         if (!g || !name) return;
         g.players.push(makePlayer(name));
-        syncMatchesForGroup(g);
-        saveState();
-        renderAll();
+        syncMatchesForGroup(g); saveState(); renderAll();
       };
     });
+  }
+
+  function formatMatchScoreLabel(m, format) {
+    const info = getFormatInfo(format);
+    const parts = [];
+    for (let g = 0; g < info.games; g++) {
+      const s1 = m.scores[g][0], s2 = m.scores[g][1];
+      if (s1 !== "" && s2 !== "") parts.push(s1 + ":" + s2);
+    }
+    if (parts.length) return parts.join(", ");
+    if (m.status === "playing") return "Корт " + (m.court || "?");
+    return "ввести счёт";
   }
 
   function renderTabGroupMatches() {
@@ -1962,11 +1785,11 @@
     const cat = getActiveCat();
 
     let html = '' +
-      '<div class="card">' +
+      '<div class="card" style="padding:14px 18px; margin-bottom:16px;">' +
         '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">' +
           '<div>' +
             '<h2>' + cat.name + ' — Групповой этап</h2>' +
-            '<p class="muted">При быстром вводе достаточно указать счёт проигравшего — победное очко подставится само.</p>' +
+            '<p class="muted">Нажмите на счёт матча, чтобы открыть ввод очков. При быстром вводе достаточно указать счёт проигравшего.</p>' +
           '</div>' +
           '<label class="quick-bar admin-only">' +
             '<input type="checkbox" id="quickToggle1"' + (quickEntry ? " checked" : "") + ' /> ⚡ Быстрый ввод' +
@@ -1975,99 +1798,129 @@
       '</div>';
 
     cat.groups.forEach(function (g) {
+      const info = getFormatInfo(g.format);
       const rows = computeGroupStandings(cat, g);
+      const doneCount = g.matches.filter(function (m) { return m.status === "done"; }).length;
+      const fmtOpts = FORMATS.map(function (f) {
+        return '<option value="' + f.value + '"' + (g.format === f.value ? " selected" : "") + '>' + f.label + '</option>';
+      }).join("");
+
       const trs = rows.map(function (r, i) {
-        const cls = i === 0 ? "pos-1" : (i === 1 ? "pos-2" : "");
-        const diff = r.pf - r.pa;
-        return '<tr class="' + cls + '">' +
-          '<td><strong>' + (i + 1) + '</strong></td>' +
-          '<td><strong>' + formatPlayerDisplay(r.name, false) + '</strong></td>' +
-          '<td>' + r.games + '</td>' +
-          '<td><strong>' + r.wins + '</strong></td>' +
-          '<td>' + r.gw + ':' + r.gl + '</td>' +
-          '<td>' + r.pf + ':' + r.pa + '</td>' +
-          '<td>' + (diff > 0 ? "+" : "") + diff + '</td>' +
-        '</tr>';
+        const rank = i + 1;
+        const rowCls = rank <= 2 ? "gm-row-top" : (rank <= 4 ? "gm-row-mid" : "");
+        const dotCls = rank <= 2 ? "top" : (rank <= 4 ? "mid" : "");
+        const diffGames = r.gw - r.gl;
+        const diffPts = r.pf - r.pa;
+        return '' +
+          '<tr class="' + rowCls + '">' +
+            '<td><span class="gm-rank-dot ' + dotCls + '">' + rank + '</span></td>' +
+            '<td>' + escapeHtml(formatPlayerDisplay(r.name, false)) + '</td>' +
+            '<td>' + r.games + '</td>' +
+            '<td><strong>' + r.wins + '</strong></td>' +
+            '<td>' + r.losses + '</td>' +
+            '<td>' + r.gw + ':' + r.gl + '</td>' +
+            '<td>' + (diffGames > 0 ? "+" : "") + diffGames + '</td>' +
+            '<td>' + r.pf + ':' + r.pa + '</td>' +
+            '<td>' + (diffPts > 0 ? "+" : "") + diffPts + '</td>' +
+          '</tr>';
       }).join("");
 
       const matchesHtml = g.matches.length
         ? g.matches.map(function (m) {
-            return renderMatchCardHTML({ match: m, format: g.format, label: g.name });
+            const res = matchWinner(m, g.format);
+            const rowCls = m.status === "done" ? "is-done" : (m.status === "playing" ? "is-playing" : "");
+            const btnCls = m.status === "done" ? "done" : (m.status === "playing" ? "playing" : "");
+            const scoreText = formatMatchScoreLabel(m, g.format);
+            return '' +
+              '<div class="gm-match-row ' + rowCls + '" data-mid="' + m.id + '">' +
+                '<span class="gm-match-player left ' + (res.winner === 1 ? "win" : "") + '" title="' + escapeAttr(formatPlayerDisplay(m.p1Name, false)) + '">' + escapeHtml(formatPlayerDisplay(m.p1Name, false)) + '</span>' +
+                '<button type="button" class="gm-score-btn ' + btnCls + ' open-score-btn" data-mid="' + m.id + '" title="Открыть ввод счёта">' + escapeHtml(scoreText) + '</button>' +
+                '<span class="gm-match-player right ' + (res.winner === 2 ? "win" : "") + '" title="' + escapeAttr(formatPlayerDisplay(m.p2Name, false)) + '">' + escapeHtml(formatPlayerDisplay(m.p2Name, false)) + '</span>' +
+                '<span class="gm-match-actions">' +
+                  (isAdminRole() && m.status !== "done" ? '<button type="button" class="gm-icon-btn admin-only queue-c1-btn" data-mid="' + m.id + '" title="Поставить в очередь корта 1">+</button>' : '') +
+                  '<button type="button" class="gm-icon-btn print-match-btn" data-mid="' + m.id + '" title="Печать протокола">🖨</button>' +
+                '</span>' +
+              '</div>';
           }).join("")
         : '<div class="muted">В группе пока недостаточно участников для игр.</div>';
 
+      const winTarget = info.games === 1 ? 1 : 2;
+      const legendText = cat.groups.length >= 2
+        ? '<span><i class="gm-legend-sq top"></i>1–2 места — в плей-офф</span><span><i class="gm-legend-sq mid"></i>3–4 места — утешительные</span>'
+        : '<span><i class="gm-legend-sq top"></i>Лидеры группы</span>';
+
       html += '' +
-        '<div class="card">' +
-          '<h3>' + g.name + ' <span class="count-badge">' + getFormatInfo(g.format).label + '</span></h3>' +
-          '<div class="table-wrap">' +
-            '<table>' +
-              '<thead><tr><th>#</th><th>Участник</th><th>Игр</th><th>Поб.</th><th>Геймы</th><th>Очки</th><th>Разн.</th></tr></thead>' +
-              '<tbody>' + trs + '</tbody>' +
-            '</table>' +
+        '<div class="gm-group-card">' +
+          '<div class="gm-group-header">' +
+            '<div class="gm-group-title">' + escapeHtml(g.name) + ' (' + g.players.length + ' уч.)</div>' +
+            '<div class="gm-group-meta">' +
+              '<select class="gm-format-select gm-fmt-sel" data-gid="' + g.id + '"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select>' +
+              '<span class="gm-matches-badge">Матчей: ' + doneCount + ' / ' + g.matches.length + '</span>' +
+            '</div>' +
           '</div>' +
-          '<div class="matches-grid">' + matchesHtml + '</div>' +
+          '<div class="gm-body-grid">' +
+            '<div>' +
+              '<div class="gm-section-label">Турнирная таблица</div>' +
+              '<div class="gm-table-wrap">' +
+                '<table class="gm-table">' +
+                  '<thead><tr><th>#</th><th>Участник</th><th>И</th><th>В</th><th>П</th><th>ПАРТИИ</th><th>±П</th><th>ОЧКИ</th><th>±О</th></tr></thead>' +
+                  '<tbody>' + trs + '</tbody>' +
+                '</table>' +
+              '</div>' +
+              '<div class="gm-legend">' + legendText + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="gm-section-label">МАТЧИ — ' + info.label + ' (ДО ' + winTarget + ' ПОБЕД) (НАЖМИТЕ ДЛЯ ВВОДА СЧЁТА)</div>' +
+              '<div class="gm-matches-list">' + matchesHtml + '</div>' +
+            '</div>' +
+          '</div>' +
         '</div>';
     });
 
     panel.innerHTML = html;
+
     const qt = document.getElementById("quickToggle1");
     if (qt) qt.onchange = function () { quickEntry = qt.checked; };
-    bindMatchInputs(panel);
+
+    panel.querySelectorAll(".gm-fmt-sel").forEach(function (sel) {
+      sel.onchange = function () {
+        const g = cat.groups.find(function (x) { return x.id === sel.dataset.gid; });
+        if (g) { g.format = sel.value; saveState(); renderAll(); }
+      };
+    });
+
+    panel.querySelectorAll(".open-score-btn").forEach(function (btn) {
+      btn.onclick = function () { openMatchScoreModal(btn.dataset.mid); };
+    });
+
+    panel.querySelectorAll(".queue-c1-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        enqueueMatchToCourt(btn.dataset.mid, 1);
+      };
+    });
+
+    panel.querySelectorAll(".print-match-btn").forEach(function (btn) {
+      btn.onclick = function () { printMatchProtocol(btn.dataset.mid); };
+    });
   }
 
   function renderTabPlayoffs() {
     const panel = document.getElementById("panel-playoffs");
     const cat = getActiveCat();
-    const fmtOpts = FORMATS.map(function (f) {
-      return '<option value="' + f.value + '"' + (cat.playoffFormat === f.value ? " selected" : "") + '>' + f.label + '</option>';
-    }).join("");
-
-    const desc = cat.groups.length >= 3
-      ? "3 группы: 1–2 места играют плей-офф за 1–6 места, остальные — утешительные за 7–10 места."
-      : (cat.groups.length === 2
-        ? "2 группы: 1–2 места играют полуфиналы и финал, остальные — утешительные матчи."
-        : "В категории 1 группа — итоговые места определяются напрямую по круговой таблице.");
-
-    let html = '' +
-      '<div class="card">' +
-        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">' +
-          '<div><h2>' + cat.name + ' — Плей-офф и утешительные</h2><p class="muted">' + desc + '</p></div>' +
-          '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
-            '<select id="playoffFmtSel"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select>' +
-            '<button class="btn btn-primary btn-sm admin-only" id="genPlayoffBtn">⚡ Заполнить по итогам групп</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-
+    const fmtOpts = FORMATS.map(function (f) { return '<option value="' + f.value + '"' + (cat.playoffFormat === f.value ? " selected" : "") + '>' + f.label + '</option>'; }).join("");
+    const desc = cat.groups.length >= 3 ? "3 группы: 1–2 места играют плей-офф за 1–6 места, остальные — утешительные за 7–10 места." : (cat.groups.length === 2 ? "2 группы: 1–2 места играют полуфиналы и финал, остальные — утешительные матчи." : "В категории 1 группа — итоговые места определяются напрямую по круговой таблице.");
+    let html = '<div class="card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;"><div><h2>' + cat.name + ' — Плей-офф и утешительные</h2><p class="muted">' + desc + '</p></div><div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"><select id="playoffFmtSel"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select><button class="btn btn-primary btn-sm admin-only" id="genPlayoffBtn">⚡ Заполнить по итогам групп</button></div></div></div>';
     if (cat.playoffs.length) {
       const main = cat.playoffs.filter(function (m) { return m.stage === "playoff"; });
       const cons = cat.playoffs.filter(function (m) { return m.stage === "consolation"; });
-
-      if (main.length) {
-        html += '<div class="card"><h3>🏆 Основной плей-офф</h3><div class="matches-grid">' +
-          main.map(function (m) {
-            return renderMatchCardHTML({ match: m, format: cat.playoffFormat, label: m.label });
-          }).join("") +
-          '</div></div>';
-      }
-      if (cons.length) {
-        html += '<div class="card"><h3>🎯 Утешительные игры</h3><div class="matches-grid">' +
-          cons.map(function (m) {
-            return renderMatchCardHTML({ match: m, format: cat.playoffFormat, label: m.label });
-          }).join("") +
-          '</div></div>';
-      }
+      if (main.length) html += '<div class="card"><h3>🏆 Основной плей-офф</h3><div class="matches-grid">' + main.map(function (m) { return renderMatchCardHTML({ match: m, format: cat.playoffFormat, label: m.label }); }).join("") + '</div></div>';
+      if (cons.length) html += '<div class="card"><h3>🎯 Утешительные игры</h3><div class="matches-grid">' + cons.map(function (m) { return renderMatchCardHTML({ match: m, format: cat.playoffFormat, label: m.label }); }).join("") + '</div></div>';
     } else if (cat.groups.length >= 2) {
-      html += '<div class="card muted">Сетка плей-офф ещё не сформирована. ' +
-        (isAdminRole() ? "Нажмите «⚡ Заполнить по итогам групп»." : "Ожидайте формирования сетки организатором.") +
-        '</div>';
+      html += '<div class="card muted">Сетка плей-офф ещё не сформирована.</div>';
     }
-
     panel.innerHTML = html;
-    const pfs = document.getElementById("playoffFmtSel");
-    if (pfs) pfs.onchange = function () { cat.playoffFormat = pfs.value; saveState(); renderAll(); };
-    const gp = document.getElementById("genPlayoffBtn");
-    if (gp) gp.onclick = function () { generatePlayoffs(cat); };
+    const pfs = document.getElementById("playoffFmtSel"); if (pfs) pfs.onchange = function () { cat.playoffFormat = pfs.value; saveState(); renderAll(); };
+    const gp = document.getElementById("genPlayoffBtn"); if (gp) gp.onclick = function () { generatePlayoffs(cat); };
     bindMatchInputs(panel);
   }
 
@@ -2077,56 +1930,22 @@
     const rows = [];
     cat.groups.forEach(function (g) {
       computeGroupStandings(cat, g).forEach(function (r) {
-        rows.push({
-          id: r.id, name: r.name, groupName: g.name,
-          games: r.games, wins: r.wins, gw: r.gw, gl: r.gl, pf: r.pf, pa: r.pa
-        });
+        rows.push({ id: r.id, name: r.name, groupName: g.name, games: r.games, wins: r.wins, gw: r.gw, gl: r.gl, pf: r.pf, pa: r.pa });
       });
     });
-    rows.sort(function (a, b) {
-      return (b.wins - a.wins) || ((b.gw - b.gl) - (a.gw - a.gl)) || ((b.pf - b.pa) - (a.pf - a.pa));
-    });
-
+    rows.sort(function (a, b) { return (b.wins - a.wins) || ((b.gw - b.gl) - (a.gw - a.gl)) || ((b.pf - b.pa) - (a.pf - a.pa)); });
     const trs = rows.map(function (r, i) {
       const cls = i === 0 ? "pos-1" : (i === 1 ? "pos-2" : (i === 2 ? "pos-3" : ""));
       const medal = i === 0 ? "🥇 1" : (i === 1 ? "🥈 2" : (i === 2 ? "🥉 3" : String(i + 1)));
       const diff = r.pf - r.pa;
-      return '<tr class="' + cls + '">' +
-        '<td><strong>' + medal + '</strong></td>' +
-        '<td><strong>' + formatPlayerDisplay(r.name, true) + '</strong></td>' +
-        '<td>' + r.groupName + '</td>' +
-        '<td>' + r.games + '</td>' +
-        '<td><strong>' + r.wins + '</strong></td>' +
-        '<td>' + r.gw + ':' + r.gl + '</td>' +
-        '<td>' + r.pf + ':' + r.pa + '</td>' +
-        '<td>' + (diff > 0 ? "+" : "") + diff + '</td>' +
-      '</tr>';
+      return '<tr class="' + cls + '"><td><strong>' + medal + '</strong></td><td><strong>' + formatPlayerDisplay(r.name, true) + '</strong></td><td>' + r.groupName + '</td><td>' + r.games + '</td><td><strong>' + r.wins + '</strong></td><td>' + r.gw + ':' + r.gl + '</td><td>' + r.pf + ':' + r.pa + '</td><td>' + (diff > 0 ? "+" : "") + diff + '</td></tr>';
     }).join("");
-
-    panel.innerHTML = '' +
-      '<div class="card">' +
-        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">' +
-          '<h2>' + cat.name + ' — Итоговая таблица</h2>' +
-          '<button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Экспорт CSV</button>' +
-        '</div>' +
-        '<div class="table-wrap">' +
-          '<table>' +
-            '<thead><tr><th>#</th><th>Участник (клуб)</th><th>Группа</th><th>Игр</th><th>Побед</th><th>Геймы</th><th>Очки</th><th>Разница</th></tr></thead>' +
-            '<tbody>' + trs + '</tbody>' +
-          '</table>' +
-        '</div>' +
-      '</div>';
-
+    panel.innerHTML = '<div class="card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;"><h2>' + cat.name + ' — Итоговая таблица</h2><button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 Экспорт CSV</button></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Участник (клуб)</th><th>Группа</th><th>Игр</th><th>Побед</th><th>Геймы</th><th>Очки</th><th>Разница</th></tr></thead><tbody>' + trs + '</tbody></table></div></div>';
     document.getElementById("exportCsvBtn").onclick = function () {
       const lines = ["Место;Участник;Группа;Игры;Победы;Геймы;Очки;Разница"];
-      rows.forEach(function (r, i) {
-        lines.push((i + 1) + ";" + formatPlayerDisplay(r.name, true) + ";" + r.groupName + ";" + r.games + ";" + r.wins + ";" + r.gw + ":" + r.gl + ";" + r.pf + ":" + r.pa + ";" + (r.pf - r.pa));
-      });
+      rows.forEach(function (r, i) { lines.push((i + 1) + ";" + formatPlayerDisplay(r.name, true) + ";" + r.groupName + ";" + r.games + ";" + r.wins + ";" + r.gw + ":" + r.gl + ";" + r.pf + ":" + r.pa + ";" + (r.pf - r.pa)); });
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = cat.id + "_results.csv";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = cat.id + "_results.csv"; a.click();
     };
   }
 
@@ -2134,96 +1953,42 @@
     const panel = document.getElementById("panel-schedule");
     const all = getInterleavedAllMatches();
     const queue = all.filter(function (x) { return x.match.status === "pending" && x.match.p1Id && x.match.p2Id; });
-
     const queuedMap = {};
     for (let c = 1; c <= state.courtsCount; c++) {
-      const qIds = getCourtQueueIds(c);
-      qIds.forEach(function (mid, idx) {
-        if (!queuedMap[mid]) queuedMap[mid] = { court: c, pos: idx + 1 };
-      });
+      getCourtQueueIds(c).forEach(function (mid, idx) { if (!queuedMap[mid]) queuedMap[mid] = { court: c, pos: idx + 1 }; });
     }
 
     function buildQueueBoxHTML(courtNum) {
       const rawIds = getCourtQueueIds(courtNum);
-      const validIds = rawIds.filter(function (id) {
-        const r = findMatchRef(id);
-        return r && r.match.status === "pending";
-      });
+      const validIds = rawIds.filter(function (id) { const r = findMatchRef(id); return r && r.match.status === "pending"; });
       if (validIds.length !== rawIds.length) state.courtQueues[String(courtNum)] = validIds;
-
-      const itemsHtml = validIds.length
-        ? validIds.map(function (id, idx) {
-            const r = findMatchRef(id);
-            const label = r.cat.name + ": " + formatPlayerDisplay(r.match.p1Name, false) + " — " + formatPlayerDisplay(r.match.p2Name, false);
-            return '' +
-              '<div class="court-queue-item">' +
-                '<span class="court-queue-label" title="' + escapeAttr(label) + '">' + (idx + 1) + '. ' + escapeHtml(label) + '</span>' +
-                '<button class="btn btn-outline btn-sm q-up-btn" data-court="' + courtNum + '" data-idx="' + idx + '" title="Выше"' + (idx === 0 ? " disabled" : "") + '>▲</button>' +
-                '<button class="btn btn-outline btn-sm q-down-btn" data-court="' + courtNum + '" data-idx="' + idx + '" title="Ниже"' + (idx === validIds.length - 1 ? " disabled" : "") + '>▼</button>' +
-                '<button class="btn btn-primary btn-sm q-start-btn" data-court="' + courtNum + '" data-mid="' + id + '" title="Запустить на корт">▶</button>' +
-                '<button class="btn btn-danger-outline btn-sm q-del-btn" data-court="' + courtNum + '" data-idx="' + idx + '" title="Убрать из очереди">✕</button>' +
-              '</div>';
-          }).join("")
-        : '<div class="muted" style="font-size:0.74rem;">Очередь корта пуста</div>';
-
+      const itemsHtml = validIds.length ? validIds.map(function (id, idx) {
+        const r = findMatchRef(id);
+        const label = r.cat.name + ": " + formatPlayerDisplay(r.match.p1Name, false) + " — " + formatPlayerDisplay(r.match.p2Name, false);
+        return '<div class="court-queue-item"><span class="court-queue-label" title="' + escapeAttr(label) + '">' + (idx + 1) + '. ' + escapeHtml(label) + '</span><button class="btn btn-outline btn-sm q-up-btn" data-court="' + courtNum + '" data-idx="' + idx + '"' + (idx === 0 ? " disabled" : "") + '>▲</button><button class="btn btn-outline btn-sm q-down-btn" data-court="' + courtNum + '" data-idx="' + idx + '"' + (idx === validIds.length - 1 ? " disabled" : "") + '>▼</button><button class="btn btn-primary btn-sm q-start-btn" data-court="' + courtNum + '" data-mid="' + id + '">▶</button><button class="btn btn-danger-outline btn-sm q-del-btn" data-court="' + courtNum + '" data-idx="' + idx + '">✕</button></div>';
+      }).join("") : '<div class="muted" style="font-size:0.74rem;">Очередь корта пуста</div>';
       const availOpts = queue.filter(function (q) { return !validIds.includes(q.match.id); }).slice(0, 40).map(function (q) {
         return '<option value="' + q.match.id + '">' + q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name, false) + ' — ' + formatPlayerDisplay(q.match.p2Name, false) + '</option>';
       }).join("");
-
-      return '' +
-        '<div class="court-queue-box admin-only">' +
-          '<div class="court-queue-title"><span>📌 Очередь корта ' + courtNum + '</span><span>' + validIds.length + '</span></div>' +
-          itemsHtml +
-          '<div class="queue-add-row">' +
-            '<select class="q-add-sel" data-court="' + courtNum + '"><option value="">— Выбрать игру в очередь —</option>' + availOpts + '</select>' +
-            '<button class="btn btn-outline btn-sm q-add-btn" data-court="' + courtNum + '">+ В очередь</button>' +
-          '</div>' +
-        '</div>';
+      return '<div class="court-queue-box admin-only"><div class="court-queue-title"><span>📌 Очередь корта ' + courtNum + '</span><span>' + validIds.length + '</span></div>' + itemsHtml + '<div class="queue-add-row"><select class="q-add-sel" data-court="' + courtNum + '"><option value="">— Выбрать игру в очередь —</option>' + availOpts + '</select><button class="btn btn-outline btn-sm q-add-btn" data-court="' + courtNum + '">+ В очередь</button></div></div>';
     }
 
     let courtsHtml = "";
     for (let c = 1; c <= state.courtsCount; c++) {
       const busyItem = all.find(function (x) { return x.match.status === "playing" && x.match.court === c; });
       if (busyItem) {
-        const m = busyItem.match;
-        const info = getFormatInfo(busyItem.format);
+        const m = busyItem.match, info = getFormatInfo(busyItem.format);
         function mkInputs(side) {
           let s = "";
-          for (let g = 0; g < info.games; g++) {
-            s += '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="' + side + '" value="' + m.scores[g][side] + '"' + (canScore() ? "" : " disabled") + ' />';
-          }
+          for (let g = 0; g < info.games; g++) s += '<input type="number" min="0" max="99" class="g-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="' + side + '" value="' + m.scores[g][side] + '"' + (canScore() ? "" : " disabled") + ' />';
           return s;
         }
-        const clickableCls = canScore() ? " clickable" : "";
-        courtsHtml += '' +
-          '<div class="court-card busy' + clickableCls + '" data-court="' + c + '">' +
-            '<div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-playing">Идёт игра</span></div>' +
-            '<div class="muted"><strong>' + busyItem.cat.name + '</strong> · ' + busyItem.stage + ' (' + info.label + ')</div>' +
-            (canScore() ? '<div class="court-hint">Нажмите на корт, чтобы открыть табло</div>' : '') +
-            '<div class="score-line"><span class="player-label">' + formatPlayerDisplay(m.p1Name, false) + '</span><div class="games-inputs">' + mkInputs(0) + '</div></div>' +
-            '<div class="score-line"><span class="player-label">' + formatPlayerDisplay(m.p2Name, false) + '</span><div class="games-inputs">' + mkInputs(1) + '</div></div>' +
-            '<div class="court-actions admin-only">' +
-              '<button class="btn btn-success btn-sm finish-court-btn" data-mid="' + m.id + '">✓ Завершить</button>' +
-              '<button class="btn btn-danger-outline btn-sm cancel-court-btn" data-mid="' + m.id + '" title="Вернуть матч в очередь">↩ Отменить вызов</button>' +
-            '</div>' +
-            buildQueueBoxHTML(c) +
-          '</div>';
+        courtsHtml += '<div class="court-card busy' + (canScore() ? " clickable" : "") + '" data-court="' + c + '"><div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-playing">Идёт игра</span></div><div class="muted"><strong>' + busyItem.cat.name + '</strong> · ' + busyItem.stage + ' (' + info.label + ')</div>' + (canScore() ? '<div class="court-hint">Нажмите на корт, чтобы открыть табло</div>' : '') + '<div class="score-line"><span class="player-label">' + formatPlayerDisplay(m.p1Name, false) + '</span><div class="games-inputs">' + mkInputs(0) + '</div></div><div class="score-line"><span class="player-label">' + formatPlayerDisplay(m.p2Name, false) + '</span><div class="games-inputs">' + mkInputs(1) + '</div></div><div class="court-actions admin-only"><button class="btn btn-success btn-sm finish-court-btn" data-mid="' + m.id + '">✓ Завершить</button><button class="btn btn-danger-outline btn-sm cancel-court-btn" data-mid="' + m.id + '">↩ Отменить вызов</button></div>' + buildQueueBoxHTML(c) + '</div>';
       } else {
         const qIds = getCourtQueueIds(c);
         const firstQueued = qIds.map(findMatchRef).find(function (r) { return r && r.match.status === "pending"; });
-        const qOpts = queue.slice(0, 25).map(function (q) {
-          return '<option value="' + q.match.id + '">' + q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name, false) + ' — ' + formatPlayerDisplay(q.match.p2Name, false) + '</option>';
-        }).join("");
-        courtsHtml += '' +
-          '<div class="court-card free">' +
-            '<div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-done">Свободен</span></div>' +
-            '<div class="muted">' + (firstQueued ? ('Следующий в очереди: <strong>' + escapeHtml(formatPlayerDisplay(firstQueued.match.p1Name, false) + ' — ' + formatPlayerDisplay(firstQueued.match.p2Name, false)) + '</strong>') : 'Ожидает назначения матча') + '</div>' +
-            '<div class="court-assign-box admin-only">' +
-              '<select class="assign-sel" data-court="' + c + '"><option value="">— Авто (очередь корта / общий) —</option>' + qOpts + '</select>' +
-              '<button class="btn btn-primary btn-sm assign-btn" data-court="' + c + '">▶ Назначить на корт</button>' +
-            '</div>' +
-            buildQueueBoxHTML(c) +
-          '</div>';
+        const qOpts = queue.slice(0, 25).map(function (q) { return '<option value="' + q.match.id + '">' + q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name, false) + ' — ' + formatPlayerDisplay(q.match.p2Name, false) + '</option>'; }).join("");
+        courtsHtml += '<div class="court-card free"><div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-done">Свободен</span></div><div class="muted">' + (firstQueued ? ('Следующий в очереди: <strong>' + escapeHtml(formatPlayerDisplay(firstQueued.match.p1Name, false) + ' — ' + formatPlayerDisplay(firstQueued.match.p2Name, false)) + '</strong>') : 'Ожидает назначения матча') + '</div><div class="court-assign-box admin-only"><select class="assign-sel" data-court="' + c + '"><option value="">— Авто (очередь корта / общий) —</option>' + qOpts + '</select><button class="btn btn-primary btn-sm assign-btn" data-court="' + c + '">▶ Назначить на корт</button></div>' + buildQueueBoxHTML(c) + '</div>';
       }
     }
 
@@ -2239,356 +2004,97 @@
       return true;
     });
 
-    const catFilterOpts = state.categories.map(function (c) {
-      return '<option value="' + c.id + '"' + (schFilterCat === c.id ? " selected" : "") + '>' + c.name + '</option>';
-    }).join("");
-
+    const catFilterOpts = state.categories.map(function (c) { return '<option value="' + c.id + '"' + (schFilterCat === c.id ? " selected" : "") + '>' + c.name + '</option>'; }).join("");
     let courtFilterOpts = '<option value="0"' + (schFilterCourt === "0" ? " selected" : "") + '>Без корта</option>';
-    for (let c = 1; c <= state.courtsCount; c++) {
-      courtFilterOpts += '<option value="' + c + '"' + (schFilterCourt === String(c) ? " selected" : "") + '>Корт ' + c + '</option>';
-    }
+    for (let c = 1; c <= state.courtsCount; c++) courtFilterOpts += '<option value="' + c + '"' + (schFilterCourt === String(c) ? " selected" : "") + '>Корт ' + c + '</option>';
 
     const rowsHtml = filtered.map(function (x) {
-      const m = x.match;
-      const info = getFormatInfo(x.format);
+      const m = x.match, info = getFormatInfo(x.format);
       let cOpts = '<option value="0">—</option>';
-      for (let c = 1; c <= state.courtsCount; c++) {
-        cOpts += '<option value="' + c + '"' + (m.court === c ? " selected" : "") + '>К' + c + '</option>';
-      }
-
+      for (let c = 1; c <= state.courtsCount; c++) cOpts += '<option value="' + c + '"' + (m.court === c ? " selected" : "") + '>К' + c + '</option>';
       let setsHtml = '<div class="sets-row">';
       for (let g = 0; g < info.games; g++) {
         const dis = canScore() ? "" : " disabled";
-        setsHtml += '' +
-          '<span class="set-box" title="Партия ' + (g + 1) + '">' +
-            '<input type="number" min="0" max="99" class="set-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="0" value="' + m.scores[g][0] + '"' + dis + ' />' +
-            '<span class="set-colon">:</span>' +
-            '<input type="number" min="0" max="99" class="set-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="1" value="' + m.scores[g][1] + '"' + dis + ' />' +
-          '</span>';
+        setsHtml += '<span class="set-box"><input type="number" min="0" max="99" class="set-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="0" value="' + m.scores[g][0] + '"' + dis + ' /><span class="set-colon">:</span><input type="number" min="0" max="99" class="set-input" data-mid="' + m.id + '" data-gi="' + g + '" data-side="1" value="' + m.scores[g][1] + '"' + dis + ' /></span>';
       }
       setsHtml += '</div>';
-
-      const stBadge = m.status === "done"
-        ? '<span class="status-pill st-done">Завершено</span>'
-        : (m.status === "playing"
-          ? '<span class="status-pill st-playing">Игра</span>'
-          : '<span class="status-pill st-pending">Ожидание</span>');
-
-      const stCell = isAdminRole()
-        ? '<select data-act="status" data-mid="' + m.id + '">' +
-            '<option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ожидание</option>' +
-            '<option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Игра</option>' +
-            '<option value="done"' + (m.status === "done" ? " selected" : "") + '>Завершено</option>' +
-          '</select>'
-        : stBadge;
-
+      const stBadge = m.status === "done" ? '<span class="status-pill st-done">Завершено</span>' : (m.status === "playing" ? '<span class="status-pill st-playing">Игра</span>' : '<span class="status-pill st-pending">Ожидание</span>');
+      const stCell = isAdminRole() ? '<select data-act="status" data-mid="' + m.id + '"><option value="pending"' + (m.status === "pending" ? " selected" : "") + '>Ожидание</option><option value="playing"' + (m.status === "playing" ? " selected" : "") + '>Игра</option><option value="done"' + (m.status === "done" ? " selected" : "") + '>Завершено</option></select>' : stBadge;
       let queueCourtOpts = '<option value="">—</option>';
       for (let c = 1; c <= state.courtsCount; c++) queueCourtOpts += '<option value="' + c + '">К' + c + '</option>';
-
-      const queueAction = (isAdminRole() && m.status === "pending")
-        ? '<span class="admin-only" style="gap:2px; align-items:center;">' +
-            '<select class="row-q-court" data-mid="' + m.id + '" style="padding:2px 3px; font-size:0.71rem;">' + queueCourtOpts + '</select>' +
-            '<button class="btn btn-outline btn-sm row-q-btn" data-mid="' + m.id + '" title="Поставить в очередь корта" style="padding:2px 5px;">📌</button>' +
-          '</span>'
-        : "";
-
+      const queueAction = (isAdminRole() && m.status === "pending") ? '<span class="admin-only" style="gap:2px; align-items:center;"><select class="row-q-court" data-mid="' + m.id + '" style="padding:2px 3px; font-size:0.71rem;">' + queueCourtOpts + '</select><button class="btn btn-outline btn-sm row-q-btn" data-mid="' + m.id + '" style="padding:2px 5px;">📌</button></span>' : "";
       const qInfo = queuedMap[m.id];
-      let pairCls = "schedule-pair";
-      let stateBadge = "";
-      if (m.status === "playing") {
-        pairCls += " pair-playing";
-        stateBadge = '<span class="pair-state-badge" title="Идёт игра">К' + (m.court || "?") + '</span>';
-      } else if (m.status === "pending" && qInfo) {
-        pairCls += " pair-queued";
-        stateBadge = '<span class="pair-state-badge" title="В очереди на корт">К' + qInfo.court + '#' + qInfo.pos + '</span>';
-      }
-
-      const fullPairTitle = formatPlayerDisplay(m.p1Name, false) + " — " + formatPlayerDisplay(m.p2Name, false);
-
-      return '<tr>' +
-        '<td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td>' +
-        '<td class="schedule-stage">' + x.stage + '</td>' +
-        '<td class="' + pairCls + '" title="' + escapeAttr(fullPairTitle) + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td>' +
-        '<td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td>' +
-        '<td style="white-space:nowrap;">' + setsHtml + '</td>' +
-        '<td style="white-space:nowrap;">' + stCell + '</td>' +
-        '<td style="white-space:nowrap; display:flex; gap:3px; align-items:center;">' +
-          queueAction +
-          '<button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" title="Печать протокола" style="padding:2px 6px;">🖨</button>' +
-        '</td>' +
-      '</tr>';
+      let pairCls = "schedule-pair", stateBadge = "";
+      if (m.status === "playing") { pairCls += " pair-playing"; stateBadge = '<span class="pair-state-badge">К' + (m.court || "?") + '</span>'; }
+      else if (m.status === "pending" && qInfo) { pairCls += " pair-queued"; stateBadge = '<span class="pair-state-badge">К' + qInfo.court + '#' + qInfo.pos + '</span>'; }
+      return '<tr><td style="white-space:nowrap;"><strong>' + x.cat.name + '</strong></td><td class="schedule-stage">' + x.stage + '</td><td class="' + pairCls + '">' + formatPlayerDisplay(m.p1Name, false) + '<span class="vs-sep">—</span>' + formatPlayerDisplay(m.p2Name, false) + stateBadge + '</td><td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td><td style="white-space:nowrap;">' + setsHtml + '</td><td style="white-space:nowrap;">' + stCell + '</td><td style="white-space:nowrap; display:flex; gap:3px; align-items:center;">' + queueAction + '<button class="btn btn-outline btn-sm print-match-btn" data-mid="' + m.id + '" style="padding:2px 6px;">🖨</button></td></tr>';
     }).join("");
 
-    const courtCounts = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) {
-      return '<option value="' + n + '"' + (state.courtsCount === n ? " selected" : "") + '>' + n + '</option>';
-    }).join("");
+    const courtCounts = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<option value="' + n + '"' + (state.courtsCount === n ? " selected" : "") + '>' + n + '</option>'; }).join("");
+    panel.innerHTML = '<div class="card courts-card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;"><h2>Занятость кортов и очереди</h2><div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"><label class="muted">Кортов:</label><select id="courtsCountSel"' + (isAdminRole() ? "" : " disabled") + '>' + courtCounts + '</select><button class="btn btn-accent btn-sm admin-only" id="autoFillCourtsBtn">⚖️ Заполнить корты равномерно</button></div></div><div class="courts-grid">' + courtsHtml + '</div></div><div class="card"><h2>Общее расписание (чередование по всем лигам)</h2><div class="legend-bar"><span class="legend-chip"><span class="legend-dot playing"></span>Играют сейчас</span><span class="legend-chip"><span class="legend-dot queued"></span>В очереди на корт</span></div><div class="toolbar" style="margin-bottom:12px;"><select id="fCat"><option value="all">Все категории</option>' + catFilterOpts + '</select><select id="fCourt"><option value="all">Все корты</option>' + courtFilterOpts + '</select><select id="fStatus"><option value="all">Любой статус</option><option value="pending">Ожидает</option><option value="playing">Идёт игра</option><option value="done">Завершён</option></select><input type="text" id="fSearch" placeholder="Поиск по игроку…" value="' + escapeAttr(schSearch) + '" style="min-width:180px;" /><label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer; padding:6px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:8px;"><input type="checkbox" id="fHideDone"' + (schHideDone ? " checked" : "") + ' /> Скрыть завершённые матчи</label></div><div class="table-wrap"><table class="schedule-table"><thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт</th><th>Статус</th><th>Действия</th></tr></thead><tbody>' + (rowsHtml || '<tr><td colspan="7" class="muted">Матчей по выбранному фильтру нет.</td></tr>') + '</tbody></table></div></div>';
 
-    panel.innerHTML = '' +
-      '<div class="card courts-card">' +
-        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">' +
-          '<h2>Занятость кортов и очереди</h2>' +
-          '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
-            '<label class="muted">Кортов:</label>' +
-            '<select id="courtsCountSel"' + (isAdminRole() ? "" : " disabled") + '>' + courtCounts + '</select>' +
-            '<button class="btn btn-accent btn-sm admin-only" id="autoFillCourtsBtn">⚖️ Заполнить корты равномерно</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="courts-grid">' + courtsHtml + '</div>' +
-      '</div>' +
-      '<div class="card">' +
-        '<h2>Общее расписание (чередование по всем лигам)</h2>' +
-        '<div class="legend-bar">' +
-          '<span class="legend-chip"><span class="legend-dot playing"></span>Играют сейчас</span>' +
-          '<span class="legend-chip"><span class="legend-dot queued"></span>В очереди на корт</span>' +
-        '</div>' +
-        '<div class="toolbar" style="margin-bottom:12px;">' +
-          '<select id="fCat"><option value="all">Все категории</option>' + catFilterOpts + '</select>' +
-          '<select id="fCourt"><option value="all">Все корты</option>' + courtFilterOpts + '</select>' +
-          '<select id="fStatus">' +
-            '<option value="all"' + (schFilterStatus === "all" ? " selected" : "") + '>Любой статус</option>' +
-            '<option value="pending"' + (schFilterStatus === "pending" ? " selected" : "") + '>Ожидает</option>' +
-            '<option value="playing"' + (schFilterStatus === "playing" ? " selected" : "") + '>Идёт игра</option>' +
-            '<option value="done"' + (schFilterStatus === "done" ? " selected" : "") + '>Завершён</option>' +
-          '</select>' +
-          '<input type="text" id="fSearch" placeholder="Поиск по игроку…" value="' + escapeAttr(schSearch) + '" style="min-width:180px;" />' +
-          '<label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer; padding:6px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:8px;">' +
-            '<input type="checkbox" id="fHideDone"' + (schHideDone ? " checked" : "") + ' /> Скрыть завершённые матчи' +
-          '</label>' +
-        '</div>' +
-        '<div class="table-wrap">' +
-          '<table class="schedule-table">' +
-            '<thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт</th><th>Статус</th><th>Действия</th></tr></thead>' +
-            '<tbody>' + (rowsHtml || '<tr><td colspan="7" class="muted">Матчей по выбранному фильтру нет.</td></tr>') + '</tbody>' +
-          '</table>' +
-        '</div>' +
-      '</div>';
-
-    if (canScore()) {
-      panel.querySelectorAll(".court-card.busy.clickable").forEach(function (card) {
-        card.addEventListener("click", function (e) {
-          if (e.target.closest("input, select, button, .court-queue-box")) return;
-          openScoreboard(Number(card.dataset.court));
-        });
-      });
-    }
-
-    panel.querySelectorAll(".q-add-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        const c = Number(btn.dataset.court);
-        const sel = panel.querySelector('.q-add-sel[data-court="' + c + '"]');
-        if (sel && sel.value) enqueueMatchToCourt(sel.value, c);
-      };
-    });
-
-    panel.querySelectorAll(".q-up-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        const q = getCourtQueueIds(Number(btn.dataset.court));
-        const idx = Number(btn.dataset.idx);
-        if (idx > 0) {
-          const tmp = q[idx - 1]; q[idx - 1] = q[idx]; q[idx] = tmp;
-          saveState(); renderAll();
-        }
-      };
-    });
-
-    panel.querySelectorAll(".q-down-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        const q = getCourtQueueIds(Number(btn.dataset.court));
-        const idx = Number(btn.dataset.idx);
-        if (idx < q.length - 1) {
-          const tmp = q[idx + 1]; q[idx + 1] = q[idx]; q[idx] = tmp;
-          saveState(); renderAll();
-        }
-      };
-    });
-
-    panel.querySelectorAll(".q-del-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        const q = getCourtQueueIds(Number(btn.dataset.court));
-        const idx = Number(btn.dataset.idx);
-        q.splice(idx, 1);
-        saveState(); renderAll();
-      };
-    });
-
+    if (canScore()) panel.querySelectorAll(".court-card.busy.clickable").forEach(function (card) { card.addEventListener("click", function (e) { if (e.target.closest("input, select, button, .court-queue-box")) return; openScoreboard(Number(card.dataset.court)); }); });
+    panel.querySelectorAll(".q-add-btn").forEach(function (btn) { btn.onclick = function () { const c = Number(btn.dataset.court); const sel = panel.querySelector('.q-add-sel[data-court="' + c + '"]'); if (sel && sel.value) enqueueMatchToCourt(sel.value, c); }; });
+    panel.querySelectorAll(".q-up-btn").forEach(function (btn) { btn.onclick = function () { const q = getCourtQueueIds(Number(btn.dataset.court)); const i = Number(btn.dataset.idx); if (i > 0) { const t = q[i - 1]; q[i - 1] = q[i]; q[i] = t; saveState(); renderAll(); } }; });
+    panel.querySelectorAll(".q-down-btn").forEach(function (btn) { btn.onclick = function () { const q = getCourtQueueIds(Number(btn.dataset.court)); const i = Number(btn.dataset.idx); if (i < q.length - 1) { const t = q[i + 1]; q[i + 1] = q[i]; q[i] = t; saveState(); renderAll(); } }; });
+    panel.querySelectorAll(".q-del-btn").forEach(function (btn) { btn.onclick = function () { getCourtQueueIds(Number(btn.dataset.court)).splice(Number(btn.dataset.idx), 1); saveState(); renderAll(); }; });
     panel.querySelectorAll(".q-start-btn").forEach(function (btn) {
       btn.onclick = function () {
-        const c = Number(btn.dataset.court);
-        const mid = btn.dataset.mid;
-        const ref = findMatchRef(mid);
+        const c = Number(btn.dataset.court), ref = findMatchRef(btn.dataset.mid);
         if (!ref) return;
         const busy = all.find(function (x) { return x.match.status === "playing" && x.match.court === c; });
         if (busy && !confirm("На Корте " + c + " уже идёт игра. Завершить её и запустить выбранный матч из очереди?")) return;
         if (busy) busy.match.status = "done";
-        removeMatchFromAllQueues(mid);
-        ref.match.court = c;
-        ref.match.status = "playing";
-        saveState(); renderAll();
+        removeMatchFromAllQueues(btn.dataset.mid); ref.match.court = c; ref.match.status = "playing"; saveState(); renderAll();
       };
     });
-
-    panel.querySelectorAll(".row-q-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        const mid = btn.dataset.mid;
-        const sel = panel.querySelector('.row-q-court[data-mid="' + mid + '"]');
-        const courtNum = sel ? Number(sel.value) : 0;
-        if (!courtNum) {
-          alert("Выберите корт в списке рядом с кнопкой «📌».");
-          return;
-        }
-        enqueueMatchToCourt(mid, courtNum);
-      };
-    });
-
-    const ccs = document.getElementById("courtsCountSel");
-    if (ccs) ccs.onchange = function () { state.courtsCount = Number(ccs.value); normalizeState(state); saveState(); renderAll(); };
-
-    const af = document.getElementById("autoFillCourtsBtn");
-    if (af) af.onclick = function () {
-      const busyCourts = {};
-      all.forEach(function (x) {
-        if (x.match.status === "playing" && x.match.court > 0) busyCourts[x.match.court] = true;
-      });
-      const freeCourts = [];
-      for (let c = 1; c <= state.courtsCount; c++) {
-        if (!busyCourts[c]) freeCourts.push(c);
-      }
-      if (!freeCourts.length) {
-        alert("Все корты уже заняты.");
-        return;
-      }
-      const usedCats = {};
-      all.forEach(function (x) {
-        if (x.match.status === "playing") usedCats[x.cat.id] = true;
-      });
+    panel.querySelectorAll(".row-q-btn").forEach(function (btn) { btn.onclick = function () { const sel = panel.querySelector('.row-q-court[data-mid="' + btn.dataset.mid + '"]'); const c = sel ? Number(sel.value) : 0; if (!c) { alert("Выберите корт."); return; } enqueueMatchToCourt(btn.dataset.mid, c); }; });
+    const ccs = document.getElementById("courtsCountSel"); if (ccs) ccs.onchange = function () { state.courtsCount = Number(ccs.value); normalizeState(state); saveState(); renderAll(); };
+    const af = document.getElementById("autoFillCourtsBtn"); if (af) af.onclick = function () {
+      const busyCourts = {}; all.forEach(function (x) { if (x.match.status === "playing" && x.match.court > 0) busyCourts[x.match.court] = true; });
+      const freeCourts = []; for (let c = 1; c <= state.courtsCount; c++) if (!busyCourts[c]) freeCourts.push(c);
+      if (!freeCourts.length) { alert("Все корты уже заняты."); return; }
+      const usedCats = {}; all.forEach(function (x) { if (x.match.status === "playing") usedCats[x.cat.id] = true; });
       freeCourts.forEach(function (c) {
-        const qIds = getCourtQueueIds(c);
-        let pick = null;
-        while (qIds.length) {
-          const nextId = qIds.shift();
-          const r = findMatchRef(nextId);
-          if (r && r.match.status === "pending") {
-            pick = { cat: r.cat, match: r.match };
-            break;
-          }
-        }
-        if (!pick) pick = queue.find(function (q) { return q.match.status === "pending" && !usedCats[q.cat.id]; });
-        if (!pick) pick = queue.find(function (q) { return q.match.status === "pending"; });
+        const qIds = getCourtQueueIds(c); let pick = null;
+        while (qIds.length) { const nextId = qIds.shift(); const r = findMatchRef(nextId); if (r && r.match.status === "pending") { pick = { cat: r.cat, match: r.match }; break; } }
+        if (!pick) pick = queue.find(function (q) { return q.match.status === "pending" && !usedCats[q.cat.id]; }) || queue.find(function (q) { return q.match.status === "pending"; });
         if (!pick) return;
-        removeMatchFromAllQueues(pick.match.id);
-        pick.match.court = c;
-        pick.match.status = "playing";
-        usedCats[pick.cat.id] = true;
+        removeMatchFromAllQueues(pick.match.id); pick.match.court = c; pick.match.status = "playing"; usedCats[pick.cat.id] = true;
       });
-      saveState();
-      renderAll();
+      saveState(); renderAll();
     };
-
     panel.querySelectorAll(".assign-btn").forEach(function (btn) {
       btn.onclick = function () {
-        const c = Number(btn.dataset.court);
-        const sel = panel.querySelector('.assign-sel[data-court="' + c + '"]');
+        const c = Number(btn.dataset.court), sel = panel.querySelector('.assign-sel[data-court="' + c + '"]');
         let mid = sel ? sel.value : "";
-
-        if (!mid) {
-          const qIds = getCourtQueueIds(c);
-          while (qIds.length) {
-            const candidateId = qIds.shift();
-            const r = findMatchRef(candidateId);
-            if (r && r.match.status === "pending") {
-              mid = candidateId;
-              break;
-            }
-          }
-        }
-
-        if (!mid) {
-          const usedCats = {};
-          all.forEach(function (x) {
-            if (x.match.status === "playing") usedCats[x.cat.id] = true;
-          });
-          let pick = queue.find(function (q) {
-            return q.match.status === "pending" && !usedCats[q.cat.id];
-          });
-          if (!pick) {
-            pick = queue.find(function (q) { return q.match.status === "pending"; });
-          }
-          if (!pick) {
-            alert("В очереди больше нет матчей, готовых к назначению.");
-            return;
-          }
-          mid = pick.match.id;
-        }
-
-        const ref = findMatchRef(mid);
-        if (!ref) return;
-        removeMatchFromAllQueues(mid);
-        ref.match.court = c;
-        ref.match.status = "playing";
-        saveState();
-        renderAll();
+        if (!mid) { const qIds = getCourtQueueIds(c); while (qIds.length) { const id = qIds.shift(); const r = findMatchRef(id); if (r && r.match.status === "pending") { mid = id; break; } } }
+        if (!mid) { const usedCats = {}; all.forEach(function (x) { if (x.match.status === "playing") usedCats[x.cat.id] = true; }); const pick = queue.find(function (q) { return q.match.status === "pending" && !usedCats[q.cat.id]; }) || queue.find(function (q) { return q.match.status === "pending"; }); if (!pick) { alert("В очереди больше нет матчей."); return; } mid = pick.match.id; }
+        const ref = findMatchRef(mid); if (!ref) return;
+        removeMatchFromAllQueues(mid); ref.match.court = c; ref.match.status = "playing"; saveState(); renderAll();
       };
     });
-
-    panel.querySelectorAll(".finish-court-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        const ref = findMatchRef(btn.dataset.mid);
-        if (!ref) return;
-        ref.match.status = "done";
-        removeMatchFromAllQueues(ref.match.id);
-        if (ref.kind === "playoff") advancePlayoffs(ref.cat);
-        saveState();
-        renderAll();
-      };
-    });
-
-    panel.querySelectorAll(".cancel-court-btn").forEach(function (btn) {
-      btn.onclick = function () {
-        const ref = findMatchRef(btn.dataset.mid);
-        if (!ref) return;
-        if (!confirm("Отменить вызов на корт? Матч вернётся в очередь, а введённый счёт на этом корте будет сброшен.")) return;
-        ref.match.court = 0;
-        ref.match.status = "pending";
-        ref.match.scores = emptyScores();
-        if (ref.kind === "playoff") advancePlayoffs(ref.cat);
-        saveState();
-        renderAll();
-      };
-    });
-
+    panel.querySelectorAll(".finish-court-btn").forEach(function (btn) { btn.onclick = function () { const ref = findMatchRef(btn.dataset.mid); if (!ref) return; ref.match.status = "done"; removeMatchFromAllQueues(ref.match.id); if (ref.kind === "playoff") advancePlayoffs(ref.cat); saveState(); renderAll(); }; });
+    panel.querySelectorAll(".cancel-court-btn").forEach(function (btn) { btn.onclick = function () { const ref = findMatchRef(btn.dataset.mid); if (!ref || !confirm("Отменить вызов на корт?")) return; ref.match.court = 0; ref.match.status = "pending"; ref.match.scores = emptyScores(); if (ref.kind === "playoff") advancePlayoffs(ref.cat); saveState(); renderAll(); }; });
     document.getElementById("fCat").onchange = function (e) { schFilterCat = e.target.value; renderTabSchedule(); };
     document.getElementById("fCourt").onchange = function (e) { schFilterCourt = e.target.value; renderTabSchedule(); };
     document.getElementById("fStatus").onchange = function (e) { schFilterStatus = e.target.value; renderTabSchedule(); };
     document.getElementById("fSearch").oninput = function (e) { schSearch = e.target.value; renderTabSchedule(); };
     document.getElementById("fHideDone").onchange = function (e) { schHideDone = e.target.checked; renderTabSchedule(); };
-
     bindMatchInputs(panel);
   }
 
   function renderAll() {
     document.body.classList.toggle("is-admin", isAdminRole());
     const roleBadge = document.getElementById("roleBadge");
-    if (isAdminRole()) {
-      roleBadge.textContent = "👑 Организатор";
-      roleBadge.className = "status-badge admin";
-    } else if (isRefereeRole()) {
-      roleBadge.textContent = "📣 Помощник судьи";
-      roleBadge.className = "status-badge referee";
-    } else {
-      roleBadge.textContent = "👀 Зритель";
-      roleBadge.className = "status-badge";
-    }
+    if (isAdminRole()) { roleBadge.textContent = "👑 Организатор"; roleBadge.className = "status-badge admin"; }
+    else if (isRefereeRole()) { roleBadge.textContent = "📣 Помощник судьи"; roleBadge.className = "status-badge referee"; }
+    else { roleBadge.textContent = "👀 Зритель"; roleBadge.className = "status-badge"; }
     document.getElementById("loginBtn").style.display = role === "viewer" ? "inline-flex" : "none";
     document.getElementById("logoutBtn").style.display = role === "viewer" ? "none" : "inline-flex";
     updateMatchesCounter();
-
-    document.querySelectorAll(".tab-btn").forEach(function (b) {
-      b.classList.toggle("active", b.dataset.tab === activeTab);
-    });
-    document.querySelectorAll(".panel").forEach(function (p) {
-      p.classList.toggle("active", p.id === "panel-" + activeTab);
-    });
-
+    document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === activeTab); });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + activeTab); });
     renderCatBar();
     if (activeTab === "groups") renderTabGroups();
     else if (activeTab === "groupMatches") renderTabGroupMatches();
@@ -2597,87 +2103,31 @@
     else if (activeTab === "standings") renderTabStandings();
   }
 
-  document.querySelectorAll(".tab-btn").forEach(function (btn) {
-    btn.onclick = function () {
-      activeTab = btn.dataset.tab;
-      renderAll();
-    };
-  });
-
+  document.querySelectorAll(".tab-btn").forEach(function (btn) { btn.onclick = function () { activeTab = btn.dataset.tab; renderAll(); }; });
   document.getElementById("exportJsonBtn").onclick = exportTournamentJson;
-  document.getElementById("importJsonBtn").onclick = function () {
-    document.getElementById("importJsonInput").click();
-  };
-  document.getElementById("importJsonInput").onchange = function (e) {
-    const file = e.target.files && e.target.files[0];
-    if (file) importTournamentJson(file);
-    e.target.value = "";
-  };
-
-  document.getElementById("copyViewerBtn").onclick = function () {
-    const url = window.location.origin + window.location.pathname;
-    navigator.clipboard.writeText(url).then(function () {
-      alert("Ссылка для зрителей скопирована:\n" + url);
-    });
-  };
-
+  document.getElementById("importJsonBtn").onclick = function () { document.getElementById("importJsonInput").click(); };
+  document.getElementById("importJsonInput").onchange = function (e) { const file = e.target.files && e.target.files[0]; if (file) importTournamentJson(file); e.target.value = ""; };
+  document.getElementById("copyViewerBtn").onclick = function () { const url = window.location.origin + window.location.pathname; navigator.clipboard.writeText(url).then(function () { alert("Ссылка для зрителей скопирована:\n" + url); }); };
   document.getElementById("resetAllBtn").onclick = resetAllTournamentResults;
-
-  document.getElementById("loginBtn").onclick = function () {
-    document.getElementById("pinInput").value = "";
-    document.getElementById("pinError").textContent = "";
-    document.getElementById("loginModal").classList.add("open");
-    setTimeout(function () { document.getElementById("pinInput").focus(); }, 50);
-  };
-  document.getElementById("cancelLoginBtn").onclick = function () {
-    document.getElementById("loginModal").classList.remove("open");
-  };
-  document.getElementById("pinInput").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") document.getElementById("confirmLoginBtn").click();
-  });
+  document.getElementById("loginBtn").onclick = function () { document.getElementById("pinInput").value = ""; document.getElementById("pinError").textContent = ""; document.getElementById("loginModal").classList.add("open"); setTimeout(function () { document.getElementById("pinInput").focus(); }, 50); };
+  document.getElementById("cancelLoginBtn").onclick = function () { document.getElementById("loginModal").classList.remove("open"); };
+  document.getElementById("pinInput").addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("confirmLoginBtn").click(); });
   document.getElementById("confirmLoginBtn").onclick = function () {
     const val = document.getElementById("pinInput").value.trim();
-    if (val === ADMIN_PIN) {
-      role = "admin";
-      document.getElementById("loginModal").classList.remove("open");
-      renderAll();
-    } else if (val === REFEREE_PIN) {
-      role = "referee";
-      activeTab = "schedule";
-      document.getElementById("loginModal").classList.remove("open");
-      renderAll();
-    } else {
-      document.getElementById("pinError").textContent = "Неверный код доступа";
-    }
+    if (val === ADMIN_PIN) { role = "admin"; document.getElementById("loginModal").classList.remove("open"); renderAll(); }
+    else if (val === REFEREE_PIN) { role = "referee"; activeTab = "schedule"; document.getElementById("loginModal").classList.remove("open"); renderAll(); }
+    else document.getElementById("pinError").textContent = "Неверный код доступа";
   };
-  document.getElementById("logoutBtn").onclick = function () {
-    role = "viewer";
-    closeScoreboard();
-    renderAll();
-  };
-
-  document.getElementById("scoreboardModal").addEventListener("click", function (e) {
-    if (e.target.id === "scoreboardModal") closeScoreboard();
-  });
-
-  document.getElementById("cancelBulkBtn").onclick = function () {
-    document.getElementById("bulkModal").classList.remove("open");
-  };
+  document.getElementById("logoutBtn").onclick = function () { role = "viewer"; closeScoreboard(); closeMatchScoreModal(); renderAll(); };
+  document.getElementById("matchScoreModal").addEventListener("click", function (e) { if (e.target.id === "matchScoreModal") closeMatchScoreModal(); });
+  document.getElementById("scoreboardModal").addEventListener("click", function (e) { if (e.target.id === "scoreboardModal") closeScoreboard(); });
+  document.getElementById("cancelBulkBtn").onclick = function () { document.getElementById("bulkModal").classList.remove("open"); };
   document.getElementById("confirmBulkBtn").onclick = function () {
-    const cat = getActiveCat();
-    const gid = document.getElementById("bulkGroupSelect").value;
+    const cat = getActiveCat(), gid = document.getElementById("bulkGroupSelect").value;
     const g = cat.groups.find(function (x) { return x.id === gid; });
-    const lines = document.getElementById("bulkTextarea").value
-      .split("\n")
-      .map(function (s) { return s.trim(); })
-      .filter(Boolean);
-    if (g && lines.length) {
-      lines.forEach(function (name) { g.players.push(makePlayer(name)); });
-      syncMatchesForGroup(g);
-      saveState();
-    }
-    document.getElementById("bulkModal").classList.remove("open");
-    renderAll();
+    const lines = document.getElementById("bulkTextarea").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    if (g && lines.length) { lines.forEach(function (name) { g.players.push(makePlayer(name)); }); syncMatchesForGroup(g); saveState(); }
+    document.getElementById("bulkModal").classList.remove("open"); renderAll();
   };
 
   renderAll();
