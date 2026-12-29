@@ -783,12 +783,12 @@
     return stripClub(name);
   }
 
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """);
+ function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
   }
 
   function getFormatInfo(fmt) {
