@@ -660,20 +660,6 @@
     .add-player-row { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); align-items: center; }
     .add-player-row select { flex: 1; min-width: 0; font-size: 0.82rem; }
 
-        /* === Перетаскивание участников === */
-    .player-row[draggable="true"] { cursor: grab; user-select: none; -webkit-user-select: none; }
-    .player-row[draggable="true"]:active { cursor: grabbing; }
-    .player-row.dnd-source { opacity: 0.4; border-style: dashed; }
-    body.dnd-active .cat-bar-wrap { position: sticky; top: 8px; z-index: 50; }
-    body.dnd-active .cat-pill { border-style: dashed; border-color: var(--primary); }
-    .group-card.dnd-over {
-      outline: 3px dashed var(--primary); outline-offset: -3px;
-      background: #ecfdf5;
-    }
-    .cat-pill.dnd-over {
-      outline: 3px solid var(--success); outline-offset: 1px;
-      background: var(--success-bg); color: #166534;
-    }
     /* === Таблицы (Итоги и расписание) === */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
@@ -3009,11 +2995,11 @@ function escapeAttr(str) {
 
     cat.groups.forEach(function (g) {
       const fmtOpts = FORMATS.map(function (f) { return '<option value="' + f.value + '"' + (g.format === f.value ? " selected" : "") + '>' + f.label + '</option>'; }).join("");
-      html += '<div class="group-card" data-gid="' + g.id + '"><div class="group-head"><span class="group-title">' + escapeHtml(g.name) + '</span><div class="group-controls"><select class="g-fmt-sel" data-gid="' + g.id + '"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select><span class="count-badge">' + g.players.length + ' уч.</span><button class="btn btn-danger-outline btn-sm admin-only del-group-btn" data-gid="' + g.id + '">✕</button></div></div>';
+      html += '<div class="group-card"><div class="group-head"><span class="group-title">' + escapeHtml(g.name) + '</span><div class="group-controls"><select class="g-fmt-sel" data-gid="' + g.id + '"' + (isAdminRole() ? "" : " disabled") + '>' + fmtOpts + '</select><span class="count-badge">' + g.players.length + ' уч.</span><button class="btn btn-danger-outline btn-sm admin-only del-group-btn" data-gid="' + g.id + '">✕</button></div></div>';
       if (g.players.length) {
         g.players.forEach(function (p, idx) {
           const moveOpts = cat.groups.map(function (tg) { return '<option value="' + tg.id + '"' + (tg.id === g.id ? " selected" : "") + '>' + escapeHtml(tg.name) + '</option>'; }).join("");
-          html += '<div class="group-card" data-gid="' + g.id + '"><div class="group-head"> + (idx + 1) + '</span><span class="player-name-text" title="' + escapeAttr(formatPlayerDisplay(p.name)) + '">' + escapeHtml(formatPlayerDisplay(p.name)) + '</span>' + (cat.groups.length > 1 && isAdminRole() ? '<select class="pl-move-sel" data-gid="' + g.id + '" data-pid="' + p.id + '">' + moveOpts + '</select>' : "") + '<button class="btn btn-danger-outline btn-sm admin-only del-pl-btn" data-gid="' + g.id + '" data-pid="' + p.id + '">✕</button></div>';
+          html += '<div class="player-row"><span class="player-idx">' + (idx + 1) + '</span><span class="player-name-text" title="' + escapeAttr(formatPlayerDisplay(p.name)) + '">' + escapeHtml(formatPlayerDisplay(p.name)) + '</span>' + (cat.groups.length > 1 && isAdminRole() ? '<select class="pl-move-sel" data-gid="' + g.id + '" data-pid="' + p.id + '">' + moveOpts + '</select>' : "") + '<button class="btn btn-danger-outline btn-sm admin-only del-pl-btn" data-gid="' + g.id + '" data-pid="' + p.id + '">✕</button></div>';
         });
       } else {
         html += '<div class="muted" style="font-size:0.8rem; padding:6px 2px;">В группе пока нет участников.</div>';
@@ -3820,173 +3806,6 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
     if (activeTab === "playoffs") drawAllBracketArrows();
   });
 
-    /* === Перетаскивание участников между группами и лигами (только Организатор) === */
-  const DND_OPEN_CAT_DELAY = 700; // мс удержания над лигой до её открытия
-  let dragPlayer = null;          // { catId, groupId, playerId }
-  let dragHoverCatId = null;
-  let dragHoverTimer = null;
-
-  function scheduleCatOpen(catId) {
-    if (catId && catId === getActiveCat().id) catId = null;
-    if (catId === dragHoverCatId) return;
-    clearTimeout(dragHoverTimer);
-    dragHoverCatId = catId;
-    if (!catId) return;
-    dragHoverTimer = setTimeout(function () {
-      dragHoverCatId = null;
-      if (!dragPlayer || activeTab !== "groups") return;
-      activeCatId = catId;
-      renderAll();
-    }, DND_OPEN_CAT_DELAY);
-  }
-
-  function clearDropMarks(exceptEl) {
-    document.querySelectorAll(".dnd-over").forEach(function (el) {
-      if (el !== exceptEl) el.classList.remove("dnd-over");
-    });
-  }
-
-  function endPlayerDrag() {
-    dragPlayer = null;
-    scheduleCatOpen(null);
-    clearDropMarks(null);
-    document.querySelectorAll(".dnd-source").forEach(function (el) { el.classList.remove("dnd-source"); });
-    document.body.classList.remove("dnd-active");
-  }
-
-  function getPlayerDropTarget(e) {
-    if (!dragPlayer || !isAdminRole() || activeTab !== "groups") return null;
-    const node = e.target.nodeType === 1 ? e.target : e.target.parentElement;
-    if (!node) return null;
-
-    const card = node.closest("#panel-groups .group-card[data-gid]");
-    if (card) {
-      return {
-        el: card, isPill: false, catId: getActiveCat().id, groupId: card.dataset.gid,
-        canDrop: card.dataset.gid !== dragPlayer.groupId
-      };
-    }
-    const pill = node.closest("#catBar .cat-pill[data-cid]");
-    if (pill) {
-      return {
-        el: pill, isPill: true, catId: pill.dataset.cid, groupId: null,
-        canDrop: pill.dataset.cid !== dragPlayer.catId
-      };
-    }
-    return null;
-  }
-
-  function movePlayerTo(from, toCatId, toGroupId) {
-    if (!isAdminRole()) return;
-    const srcCat = state.categories.find(function (c) { return c.id === from.catId; });
-    const dstCat = state.categories.find(function (c) { return c.id === toCatId; });
-    const src = srcCat && srcCat.groups.find(function (g) { return g.id === from.groupId; });
-    const player = src && src.players.find(function (p) { return p.id === from.playerId; });
-    if (!player || !dstCat) {
-      showToast("Состав изменился, повторите перенос", "info");
-      return;
-    }
-    if (!dstCat.groups.length) {
-      alert("В лиге «" + dstCat.name + "» нет групп. Сначала создайте группу.");
-      return;
-    }
-
-    // Группа не указана (бросили на название лиги): берём самую малочисленную
-    const dst = toGroupId
-      ? dstCat.groups.find(function (g) { return g.id === toGroupId; })
-      : dstCat.groups.reduce(function (best, g) {
-          return g.players.length < best.players.length ? g : best;
-        });
-    if (!dst || dst.id === src.id) return;
-
-    const otherLeague = srcCat.id !== dstCat.id;
-    const playerName = formatPlayerDisplay(player.name);
-
-    if (otherLeague && player.regId) {
-      const duplicate = dstCat.groups.some(function (g) {
-        return g.players.some(function (p) { return p.regId === player.regId; });
-      });
-      if (duplicate) {
-        alert(playerName + " уже есть в лиге «" + dstCat.name + "».");
-        return;
-      }
-    }
-
-    // Матчи игрока в старой группе будут удалены
-    const oldMatches = src.matches.filter(function (m) {
-      return m.p1Id === player.id || m.p2Id === player.id;
-    });
-    const startedCount = oldMatches.filter(function (m) {
-      return m.status !== "pending" || m.scores.some(function (s) { return s[0] !== "" || s[1] !== ""; });
-    }).length;
-
-    const warnings = [];
-    if (startedCount) {
-      warnings.push("Будут удалены начатые или сыгранные матчи игрока в старой группе: " + startedCount + ".");
-    }
-    if (srcCat.playoffs.length || (otherLeague && dstCat.playoffs.length)) {
-      warnings.push("Плей-офф уже сформирован и сам не изменится: после переноса сформируйте сетку заново.");
-    }
-    if (warnings.length && !confirm(
-      "Перенести: " + playerName + " → " + dstCat.name + ", " + dst.name + "?\n\n" + warnings.join("\n\n")
-    )) return;
-
-    oldMatches.forEach(function (m) { removeMatchFromAllQueues(m.id); });
-    src.players = src.players.filter(function (p) { return p.id !== player.id; });
-    dst.players.push(player);
-    syncMatchesForGroup(src);
-    syncMatchesForGroup(dst);
-
-    saveState();
-    renderAll();
-    showToast(playerName + " → " + (otherLeague ? dstCat.name + ", " : "") + dst.name, "success");
-  }
-
-  document.addEventListener("dragstart", function (e) {
-    const node = e.target.nodeType === 1 ? e.target : e.target.parentElement;
-    const row = node && node.closest("#panel-groups .player-row[data-pid]");
-    if (!row || !isAdminRole()) return;
-    dragPlayer = { catId: getActiveCat().id, groupId: row.dataset.gid, playerId: row.dataset.pid };
-    e.dataTransfer.effectAllowed = "move";
-    e.dataTransfer.setData("text/plain", row.dataset.pid);
-    setTimeout(function () {
-      if (!dragPlayer) return;
-      row.classList.add("dnd-source");
-      document.body.classList.add("dnd-active");
-    }, 0);
-  });
-
-  document.addEventListener("dragover", function (e) {
-    if (!dragPlayer) return;
-    const target = getPlayerDropTarget(e);
-    const allowed = !!(target && target.canDrop);
-    scheduleCatOpen(target && target.isPill ? target.catId : null);
-    clearDropMarks(allowed ? target.el : null);
-    if (!allowed) return;
-    e.preventDefault();
-    e.dataTransfer.dropEffect = "move";
-    target.el.classList.add("dnd-over");
-  });
-
-  document.addEventListener("dragleave", function (e) {
-    if (dragPlayer && !e.relatedTarget) { scheduleCatOpen(null); clearDropMarks(null); }
-  });
-
-  document.addEventListener("drop", function (e) {
-    if (!dragPlayer) return;
-    e.preventDefault();
-    const from = dragPlayer;
-    const target = getPlayerDropTarget(e);
-    endPlayerDrag();
-    if (!target || !target.canDrop) return;
-    setTimeout(function () { movePlayerTo(from, target.catId, target.groupId); }, 0);
-  });
-
-  document.addEventListener("dragend", endPlayerDrag);
-  // Если строка была перерисована во время перетаскивания, dragend может не прийти
-  document.addEventListener("mousemove", function (e) {
-    if (dragPlayer && e.buttons === 0) endPlayerDrag();
-  });
   const scrollTopBtn = document.getElementById("scrollTopBtn");
   window.addEventListener("scroll", function () {
     scrollTopBtn.classList.toggle("visible", window.scrollY > 320);
