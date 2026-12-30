@@ -910,7 +910,8 @@
     body.is-admin .court-actions.admin-only,
     body.is-admin .court-assign-box.admin-only,
     body.is-admin .court-queue-box.admin-only,
-    body.is-admin .add-player-row.admin-only { display: flex !important; }
+    body.is-admin .add-player-row.admin-only,
+    body.is-admin .priority-box.admin-only { display: flex !important; }
 
     .staff-only { display: none !important; }
     body.is-staff .staff-only { display: inline-flex !important; }
@@ -1048,6 +1049,199 @@
       font-weight: 600;
     }
     body.is-admin .drag-hint-banner { display: block; }
+
+    /* === Приоритетные лиги вызова на корт === */
+    .priority-box {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fffbeb 0%, #f8fafc 100%);
+      border: 1px solid #fcd34d;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+    }
+    .priority-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .priority-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .priority-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #78350f;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .priority-badge-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .priority-badge-count.has-prio {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    .priority-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .priority-desc {
+      font-size: 0.77rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    .priority-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .prio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .prio-chip:hover {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      transform: translateY(-1px);
+    }
+    .prio-chip.active {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #78350f;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.24);
+    }
+    .prio-check {
+      font-size: 0.88rem;
+      line-height: 1;
+      color: #94a3b8;
+    }
+    .prio-chip.active .prio-check {
+      color: #d97706;
+    }
+    .prio-meta {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .prio-chip.active .prio-meta {
+      background: rgba(255, 255, 255, 0.75);
+      color: #92400e;
+    }
+    .prio-meta.is-done {
+      background: var(--success-bg);
+      color: #166534;
+    }
+    .prio-meta.is-empty {
+      background: #f8fafc;
+      color: #94a3b8;
+    }
+    .prio-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #f59e0b;
+      display: inline-block;
+      animation: pulseGlow 1.8s infinite;
+    }
+    .priority-viewer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+    body.is-admin .priority-viewer-bar { display: none; }
+    .prio-viewer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .schedule-table tr.priority-row td:first-child {
+      border-left: 3px solid #f59e0b;
+      background: #fffdf5;
+    }
+    .prio-star-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 4px;
+      padding: 0 5px;
+      height: 16px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #b45309;
+      font-size: 0.65rem;
+      font-weight: 900;
+      vertical-align: middle;
+    }
+    .prio-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 9px;
+    }
+    @media (max-width: 640px) {
+      .priority-box { padding: 10px; }
+      .prio-chip { font-size: 0.75rem; padding: 5px 9px; }
+    }
   </style>
 </head>
 <body>
@@ -1244,6 +1438,7 @@
   let schFilterStatus = "all";
   let schSearch = "";
   let schHideDone = false;
+  let schOnlyPriority = false;
 
   function showToast(msg, type) {
     const container = document.getElementById("toastContainer");
@@ -1423,7 +1618,7 @@ function escapeAttr(str) {
         playoffs: []
       }
     ];
-    return { courtsCount: 4, courtQueues: {}, categories: categories };
+    return { courtsCount: 4, courtQueues: {}, priorityCatIds: [], categories: categories };
   }
 
   function normalizeState(st) {
@@ -1458,6 +1653,18 @@ function escapeAttr(str) {
         if (!m.status) m.status = "pending";
       });
     });
+    const validCatIds = {};
+    st.categories.forEach(function (c) { validCatIds[c.id] = true; });
+    let rawPrio = [];
+    if (Array.isArray(st.priorityCatIds)) rawPrio = st.priorityCatIds;
+    else if (st.priorityCatIds && typeof st.priorityCatIds === "object") rawPrio = Object.values(st.priorityCatIds);
+    const seenPrio = {};
+    st.priorityCatIds = rawPrio.filter(function (id) {
+      if (typeof id !== "string" || !validCatIds[id] || seenPrio[id]) return false;
+      seenPrio[id] = true;
+      return true;
+    });
+    if (!st.priorityCatIds.length) schOnlyPriority = false;
     return st;
   }
 
@@ -2405,8 +2612,151 @@ function escapeAttr(str) {
     if (win) { win.document.open(); win.document.write(html); win.document.close(); }
   }
 
-  function getInterleavedAllMatches() {
-    const buckets = state.categories.map(function (cat) {
+  function getPriorityCatIds() {
+    if (!Array.isArray(state.priorityCatIds)) return [];
+    const valid = {};
+    state.categories.forEach(function (c) { valid[c.id] = true; });
+    const seen = {};
+    return state.priorityCatIds.filter(function (id) {
+      if (!valid[id] || seen[id]) return false;
+      seen[id] = true;
+      return true;
+    });
+  }
+
+  function isPriorityCat(catId) {
+    return getPriorityCatIds().indexOf(catId) !== -1;
+  }
+
+  function togglePriorityCat(catId) {
+    if (!isAdminRole()) return;
+    const cat = state.categories.find(function (c) { return c.id === catId; });
+    if (!cat) return;
+    const list = getPriorityCatIds().slice();
+    const idx = list.indexOf(catId);
+    if (idx === -1) {
+      list.push(catId);
+      state.priorityCatIds = list;
+      saveState();
+      renderAll();
+      showToast("Приоритет вызова включён: " + cat.name, "success");
+    } else {
+      list.splice(idx, 1);
+      state.priorityCatIds = list;
+      if (!list.length) schOnlyPriority = false;
+      saveState();
+      renderAll();
+      showToast("Приоритет вызова снят: " + cat.name, "info");
+    }
+  }
+
+  function clearPriorityCats() {
+    if (!isAdminRole()) return;
+    if (!getPriorityCatIds().length) return;
+    state.priorityCatIds = [];
+    schOnlyPriority = false;
+    saveState();
+    renderAll();
+    showToast("Приоритеты лиг сброшены — равномерный вызов", "info");
+  }
+
+  function buildPlayerRegMap() {
+    const map = {};
+    state.categories.forEach(function (cat) {
+      cat.groups.forEach(function (g) {
+        g.players.forEach(function (p) {
+          if (p.regId) map[p.id] = p.regId;
+        });
+      });
+    });
+    return map;
+  }
+
+  function markMatchPlayersBusy(m, busyPlayers, playerRegMap) {
+    if (!m) return;
+    if (m.p1Id) {
+      busyPlayers["id:" + m.p1Id] = true;
+      if (playerRegMap && playerRegMap[m.p1Id]) busyPlayers["reg:" + playerRegMap[m.p1Id]] = true;
+    }
+    if (m.p2Id) {
+      busyPlayers["id:" + m.p2Id] = true;
+      if (playerRegMap && playerRegMap[m.p2Id]) busyPlayers["reg:" + playerRegMap[m.p2Id]] = true;
+    }
+  }
+
+  function getActivePlayerKeys(all, playerRegMap) {
+    const busy = {};
+    all.forEach(function (x) {
+      if (x.match.status === "playing") {
+        markMatchPlayersBusy(x.match, busy, playerRegMap);
+      }
+    });
+    return busy;
+  }
+
+  function isMatchPlayersFree(m, busyPlayers, playerRegMap) {
+    if (m.p1Id) {
+      if (busyPlayers["id:" + m.p1Id]) return false;
+      if (playerRegMap && playerRegMap[m.p1Id] && busyPlayers["reg:" + playerRegMap[m.p1Id]]) return false;
+    }
+    if (m.p2Id) {
+      if (busyPlayers["id:" + m.p2Id]) return false;
+      if (playerRegMap && playerRegMap[m.p2Id] && busyPlayers["reg:" + playerRegMap[m.p2Id]]) return false;
+    }
+    return true;
+  }
+
+  function getActiveCatCounts(all) {
+    const counts = {};
+    all.forEach(function (x) {
+      if (x.match.status === "playing") {
+        counts[x.cat.id] = (counts[x.cat.id] || 0) + 1;
+      }
+    });
+    return counts;
+  }
+
+  function pickNextAutoMatch(queue, activeCatCounts, busyPlayers, playerRegMap) {
+    const pending = queue.filter(function (q) {
+      return q.match.status === "pending" && q.match.p1Id && q.match.p2Id;
+    });
+    if (!pending.length) return null;
+
+    const prioIds = getPriorityCatIds();
+    const hasPriority = prioIds.length > 0;
+
+    function chooseFromPool(pool) {
+      if (!pool.length) return null;
+      const freePool = pool.filter(function (q) {
+        return isMatchPlayersFree(q.match, busyPlayers, playerRegMap);
+      });
+      if (!freePool.length) return null;
+      let best = freePool[0];
+      let bestCount = activeCatCounts[best.cat.id] || 0;
+      for (let i = 1; i < freePool.length; i++) {
+        const cnt = activeCatCounts[freePool[i].cat.id] || 0;
+        if (cnt < bestCount) {
+          best = freePool[i];
+          bestCount = cnt;
+        }
+      }
+      return best;
+    }
+
+    if (hasPriority) {
+      const priorityPool = pending.filter(function (q) { return prioIds.indexOf(q.cat.id) !== -1; });
+      const pPick = chooseFromPool(priorityPool);
+      if (pPick) return pPick;
+    }
+
+    const normalPool = hasPriority
+      ? pending.filter(function (q) { return prioIds.indexOf(q.cat.id) === -1; })
+      : pending;
+    return chooseFromPool(normalPool);
+  }
+
+  function interleaveCategoryBuckets(cats) {
+    const buckets = cats.map(function (cat) {
       const list = [];
       let maxG = 0;
       cat.groups.forEach(function (g) { if (g.matches.length > maxG) maxG = g.matches.length; });
@@ -2429,6 +2779,16 @@ function escapeAttr(str) {
       round++;
     }
     return out;
+  }
+
+  function getInterleavedAllMatches() {
+    const prioIds = getPriorityCatIds();
+    if (!prioIds.length) {
+      return interleaveCategoryBuckets(state.categories);
+    }
+    const priorityCats = state.categories.filter(function (c) { return prioIds.indexOf(c.id) !== -1; });
+    const normalCats = state.categories.filter(function (c) { return prioIds.indexOf(c.id) === -1; });
+    return interleaveCategoryBuckets(priorityCats).concat(interleaveCategoryBuckets(normalCats));
   }
 
   function updateScoreValue(matchId, gameIdx, side, rawVal) {
@@ -2789,6 +3149,24 @@ function escapeAttr(str) {
     showToast("Лига добавлена: " + trimmed, "success");
   }
 
+  function renameCategory(catId) {
+    if (!isAdminRole()) return;
+    const cat = state.categories.find(function (c) { return c.id === catId; });
+    if (!cat) return;
+    const raw = prompt("Новое название лиги:", cat.name);
+    if (raw === null) return;
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      alert("Название лиги не может быть пустым.");
+      return;
+    }
+    if (trimmed === cat.name) return;
+    cat.name = trimmed;
+    saveState();
+    renderAll();
+    showToast("Лига переименована: " + trimmed, "success");
+  }
+
   function deleteCategory(catId) {
     if (!isAdminRole()) return;
     if (state.categories.length <= 1) {
@@ -2811,6 +3189,10 @@ function escapeAttr(str) {
     cat.playoffs.forEach(function (m) { removeMatchFromAllQueues(m.id); });
 
     state.categories = state.categories.filter(function (c) { return c.id !== catId; });
+    if (Array.isArray(state.priorityCatIds)) {
+      state.priorityCatIds = state.priorityCatIds.filter(function (id) { return id !== catId; });
+      if (!state.priorityCatIds.length) schOnlyPriority = false;
+    }
     if (schFilterCat === catId) schFilterCat = "all";
     if (activeCatId === catId) activeCatId = state.categories[0].id;
 
@@ -3529,9 +3911,6 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
   }
 
   function formatMatchScoreLabel(m, format, qInfo) {
-  }
-
-  function formatMatchScoreLabel(m, format, qInfo) {
     const info = getFormatInfo(format);
     const parts = [];
     for (let g = 0; g < info.games; g++) {
@@ -3997,8 +4376,10 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
   }
 
   function buildScheduleRowsHtml(all, queuedMap) {
+    const prioIds = getPriorityCatIds();
     const filtered = all.filter(function (x) {
       if (schHideDone && x.match.status === "done") return false;
+      if (schOnlyPriority && prioIds.length > 0 && prioIds.indexOf(x.cat.id) === -1) return false;
       if (schFilterCat !== "all" && x.cat.id !== schFilterCat) return false;
       if (schFilterCourt !== "all" && String(x.match.court) !== schFilterCourt) return false;
       if (schFilterStatus !== "all" && x.match.status !== schFilterStatus) return false;
@@ -4035,7 +4416,10 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
       let pairCls = "schedule-pair", stateBadge = "";
       if (m.status === "playing") { pairCls += " pair-playing"; stateBadge = '<span class="pair-state-badge">К' + (m.court || "?") + '</span>'; }
       else if (m.status === "pending" && qInfo) { pairCls += " pair-queued"; stateBadge = '<span class="pair-state-badge">К' + qInfo.court + '#' + qInfo.pos + '</span>'; }
-      return '<tr><td style="white-space:nowrap;"><strong>' + escapeHtml(x.cat.name) + '</strong></td><td class="schedule-stage">' + escapeHtml(x.stage) + '</td><td class="' + pairCls + '">' + escapeHtml(formatPlayerDisplay(m.p1Name)) + '<span class="vs-sep">—</span>' + escapeHtml(formatPlayerDisplay(m.p2Name)) + stateBadge + '</td><td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td><td style="white-space:nowrap;">' + setsHtml + '</td><td style="white-space:nowrap;">' + stCell + '</td><td style="white-space:nowrap;"><div class="schedule-actions">' + queueAction + printAction + '</div></td></tr>';
+      const isPrio = prioIds.indexOf(x.cat.id) !== -1;
+      const trCls = (isPrio && m.status === "pending") ? ' class="priority-row"' : '';
+      const prioStar = isPrio ? '<span class="prio-star-badge" title="Приоритетная лига вызова на корт">★</span>' : '';
+      return '<tr' + trCls + '><td style="white-space:nowrap;"><strong>' + escapeHtml(x.cat.name) + '</strong>' + prioStar + '</td><td class="schedule-stage">' + escapeHtml(x.stage) + '</td><td class="' + pairCls + '">' + escapeHtml(formatPlayerDisplay(m.p1Name)) + '<span class="vs-sep">—</span>' + escapeHtml(formatPlayerDisplay(m.p2Name)) + stateBadge + '</td><td style="white-space:nowrap;">' + (isAdminRole() ? '<select data-act="court" data-mid="' + m.id + '">' + cOpts + '</select>' : (m.court ? "К" + m.court : "—")) + '</td><td style="white-space:nowrap;">' + setsHtml + '</td><td style="white-space:nowrap;">' + stCell + '</td><td style="white-space:nowrap;"><div class="schedule-actions">' + queueAction + printAction + '</div></td></tr>';
     }).join("");
   }
 
@@ -4044,6 +4428,77 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
     const all = getInterleavedAllMatches();
     const queue = all.filter(function (x) { return x.match.status === "pending" && x.match.p1Id && x.match.p2Id; });
     const queuedMap = getQueuedMatchMap();
+    const prioIds = getPriorityCatIds();
+    const prioCount = prioIds.length;
+
+    const catLiveStats = {};
+    state.categories.forEach(function (c) { catLiveStats[c.id] = { pending: 0, playing: 0, total: 0 }; });
+    all.forEach(function (x) {
+      const s = catLiveStats[x.cat.id];
+      if (!s) return;
+      s.total++;
+      if (x.match.status === "playing") s.playing++;
+      else if (x.match.status === "pending" && x.match.p1Id && x.match.p2Id) s.pending++;
+    });
+
+    const prioChipsHtml = state.categories.map(function (c) {
+      const isPrio = prioIds.indexOf(c.id) !== -1;
+      const st = catLiveStats[c.id] || { pending: 0, playing: 0, total: 0 };
+      let metaText = "нет игр", metaCls = " is-empty";
+      if (st.total > 0) {
+        if (st.pending > 0 && st.playing > 0) {
+          metaText = '<span class="prio-live-dot"></span>' + st.playing + ' · ост. ' + st.pending;
+          metaCls = "";
+        } else if (st.pending > 0) {
+          metaText = "ост. " + st.pending;
+          metaCls = "";
+        } else if (st.playing > 0) {
+          metaText = '<span class="prio-live-dot"></span>' + st.playing + ' в игре';
+          metaCls = "";
+        } else {
+          metaText = "✓ 0";
+          metaCls = " is-done";
+        }
+      }
+      const title = "Сейчас на корте: " + st.playing + " · Ожидают вызова: " + st.pending + " · Всего матчей: " + st.total;
+      return '<button type="button" class="prio-chip' + (isPrio ? " active" : "") + '" data-cid="' + escapeAttr(c.id) + '" aria-pressed="' + (isPrio ? "true" : "false") + '" title="' + escapeAttr(title) + '">' +
+        '<span class="prio-check">' + (isPrio ? "★" : "☆") + '</span>' +
+        '<span class="prio-name">' + escapeHtml(c.name) + '</span>' +
+        '<span class="prio-meta' + metaCls + '">' + metaText + '</span>' +
+      '</button>';
+    }).join("");
+
+    let prioDescText = "Не выбраны — все лиги чередуются равномерно. Нажмите на одну или несколько лиг, чтобы дать им преимущество вызова на свободные корты.";
+    if (prioCount === 1) {
+      const singleCat = state.categories.find(function (c) { return c.id === prioIds[0]; });
+      const sName = singleCat ? singleCat.name : "";
+      prioDescText = "Преимущество у лиги «" + escapeHtml(sName) + "»: её матчи стоят первыми в расписании и вызываются на свободные корты в первую очередь (после ручной очереди конкретного корта и с учётом занятости игроков).";
+    } else if (prioCount > 1) {
+      prioDescText = "Преимущество у выбранных лиг (" + prioCount + "): их матчи чередуются между собой в начале расписания и вызываются на свободные корты в первую очередь (после ручной очереди конкретного корта и с учётом занятости игроков).";
+    }
+
+    const priorityBoxHtml = '<div class="priority-box admin-only">' +
+      '<div class="priority-head">' +
+        '<div class="priority-title-wrap">' +
+          '<span class="priority-title">⭐ Приоритетные лиги вызова на корт</span>' +
+          '<span class="priority-badge-count' + (prioCount > 0 ? " has-prio" : "") + '">' + (prioCount > 0 ? ("Выбрано: " + prioCount) : "Не выбраны") + '</span>' +
+        '</div>' +
+        '<div class="priority-actions">' +
+          (prioCount > 0 ? '<button type="button" class="btn btn-danger-outline btn-sm" id="prioClearBtn">Сбросить приоритет</button>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="priority-desc">' + prioDescText + '</div>' +
+      '<div class="priority-chips">' + prioChipsHtml + '</div>' +
+    '</div>';
+
+    const prioViewerBarHtml = prioCount > 0
+      ? '<div class="priority-viewer-bar"><span>⭐ Приоритет вызова на корт:</span>' +
+        prioIds.map(function (id) {
+          const c = state.categories.find(function (x) { return x.id === id; });
+          return c ? '<span class="prio-viewer-pill">' + escapeHtml(c.name) + '</span>' : '';
+        }).join("") +
+      '</div>'
+      : '';
 
     function buildQueueBoxHTML(courtNum) {
       const rawIds = getCourtQueueIds(courtNum);
@@ -4054,8 +4509,9 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
         const label = r.cat.name + ": " + formatPlayerDisplay(r.match.p1Name) + " — " + formatPlayerDisplay(r.match.p2Name);
         return '<div class="court-queue-item"><span class="court-queue-label" title="' + escapeAttr(label) + '">' + (idx + 1) + '. ' + escapeHtml(label) + '</span><button class="btn btn-outline btn-sm q-up-btn" data-court="' + courtNum + '" data-idx="' + idx + '"' + (idx === 0 ? " disabled" : "") + '>▲</button><button class="btn btn-outline btn-sm q-down-btn" data-court="' + courtNum + '" data-idx="' + idx + '"' + (idx === validIds.length - 1 ? " disabled" : "") + '>▼</button><button class="btn btn-primary btn-sm q-start-btn" data-court="' + courtNum + '" data-mid="' + id + '">▶</button><button class="btn btn-danger-outline btn-sm q-del-btn" data-court="' + courtNum + '" data-idx="' + idx + '">✕</button></div>';
       }).join("") : '<div class="muted" style="font-size:0.74rem;">Очередь корта пуста</div>';
-      const availOpts = queue.filter(function (q) { return !validIds.includes(q.match.id); }).slice(0, 40).map(function (q) {
-        return '<option value="' + q.match.id + '">' + escapeHtml(q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name) + ' — ' + formatPlayerDisplay(q.match.p2Name)) + '</option>';
+      const availOpts = queue.filter(function (q) { return !validIds.includes(q.match.id); }).slice(0, 50).map(function (q) {
+        const star = prioIds.indexOf(q.cat.id) !== -1 ? "★ " : "";
+        return '<option value="' + q.match.id + '">' + escapeHtml(star + q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name) + ' — ' + formatPlayerDisplay(q.match.p2Name)) + '</option>';
       }).join("");
       return '<div class="court-queue-box admin-only"><div class="court-queue-title"><span>📌 Очередь корта ' + courtNum + '</span><span>' + validIds.length + '</span></div>' + itemsHtml + '<div class="queue-add-row"><select class="q-add-sel" data-court="' + courtNum + '"><option value="">— Выбрать игру в очередь —</option>' + availOpts + '</select><button class="btn btn-outline btn-sm q-add-btn" data-court="' + courtNum + '">+ В очередь</button></div></div>';
     }
@@ -4074,7 +4530,10 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
       } else {
         const qIds = getCourtQueueIds(c);
         const firstQueued = qIds.map(findMatchRef).find(function (r) { return r && r.match.status === "pending"; });
-        const qOpts = queue.slice(0, 25).map(function (q) { return '<option value="' + q.match.id + '">' + escapeHtml(q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name) + ' — ' + formatPlayerDisplay(q.match.p2Name)) + '</option>'; }).join("");
+        const qOpts = queue.slice(0, 40).map(function (q) {
+          const star = prioIds.indexOf(q.cat.id) !== -1 ? "★ " : "";
+          return '<option value="' + q.match.id + '">' + escapeHtml(star + q.cat.name + ' (' + q.stage + '): ' + formatPlayerDisplay(q.match.p1Name) + ' — ' + formatPlayerDisplay(q.match.p2Name)) + '</option>';
+        }).join("");
         courtsHtml += '<div class="court-card free"><div class="court-top"><span class="court-num">Корт ' + c + '</span><span class="status-pill st-done">Свободен</span></div><div class="muted">' + (firstQueued ? ('Следующий в очереди: <strong>' + escapeHtml(formatPlayerDisplay(firstQueued.match.p1Name) + ' — ' + formatPlayerDisplay(firstQueued.match.p2Name)) + '</strong>') : 'Ожидает назначения матча') + '</div><div class="court-assign-box admin-only"><select class="assign-sel" data-court="' + c + '"><option value="">— Авто (очередь корта / общий) —</option>' + qOpts + '</select><button class="btn btn-primary btn-sm assign-btn" data-court="' + c + '">▶ Назначить на корт</button></div>' + buildQueueBoxHTML(c) + '</div>';
       }
     }
@@ -4086,7 +4545,17 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
     const rowsHtml = buildScheduleRowsHtml(all, queuedMap);
     const courtCounts = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<option value="' + n + '"' + (state.courtsCount === n ? " selected" : "") + '>' + n + '</option>'; }).join("");
 
-    panel.innerHTML = '<div class="card courts-card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;"><h2>🏸 Занятость кортов и очереди</h2><div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"><label class="muted">Кортов:</label><select id="courtsCountSel"' + (isAdminRole() ? "" : " disabled") + '>' + courtCounts + '</select><button class="btn btn-accent btn-sm admin-only" id="autoFillCourtsBtn">⚖️ Заполнить корты равномерно</button></div></div><div class="courts-grid">' + courtsHtml + '</div></div><div class="card"><h2>📋 Общее расписание (чередование по всем лигам)</h2><div class="legend-bar"><span class="legend-chip"><span class="legend-dot playing"></span>Играют сейчас</span><span class="legend-chip"><span class="legend-dot queued"></span>В очереди на корт</span></div><div class="toolbar" style="margin-bottom:12px;"><select id="fCat"><option value="all">Все категории</option>' + catFilterOpts + '</select><select id="fCourt"><option value="all">Все корты</option>' + courtFilterOpts + '</select><select id="fStatus"><option value="all"' + (schFilterStatus === "all" ? " selected" : "") + '>Любой статус</option><option value="pending"' + (schFilterStatus === "pending" ? " selected" : "") + '>Ожидает</option><option value="playing"' + (schFilterStatus === "playing" ? " selected" : "") + '>Идёт игра</option><option value="done"' + (schFilterStatus === "done" ? " selected" : "") + '>Завершён</option></select><input type="text" id="fSearch" placeholder="🔍 Поиск по игроку…" value="' + escapeAttr(schSearch) + '" style="min-width:190px;" /><label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer; padding:6px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:9px;"><input type="checkbox" id="fHideDone"' + (schHideDone ? " checked" : "") + ' /> Скрыть завершённые</label></div><div class="table-wrap"><table class="schedule-table"><thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="scheduleTbody">' + rowsHtml + '</tbody></table></div></div>';
+    const autoBtnLabel = prioCount > 0 ? ("⭐ Заполнить (приоритет: " + prioCount + ")") : "⚖️ Заполнить корты равномерно";
+    const autoBtnTitle = prioCount > 0 ? "Сначала использует ручные очереди кортов, затем свободные матчи приоритетных лиг, затем остальные лиги" : "Заполняет свободные корты равномерно по всем лигам";
+    const schTitleText = prioCount > 0 ? "📋 Общее расписание (приоритетные лиги в начале)" : "📋 Общее расписание (чередование по всем лигам)";
+    const onlyPrioFilterHtml = prioCount > 0
+      ? '<label class="prio-filter-pill"><input type="checkbox" id="fOnlyPriority"' + (schOnlyPriority ? " checked" : "") + ' /> ⭐ Только приоритетные</label>'
+      : '';
+    const prioLegendChip = prioCount > 0
+      ? '<span class="legend-chip"><span class="legend-dot" style="background:#f59e0b; border-radius:2px;"></span>Приоритетная лига (ожидание)</span>'
+      : '';
+
+    panel.innerHTML = '<div class="card courts-card"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;"><h2>🏸 Занятость кортов и очереди</h2><div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"><label class="muted">Кортов:</label><select id="courtsCountSel"' + (isAdminRole() ? "" : " disabled") + '>' + courtCounts + '</select><button class="btn btn-accent btn-sm admin-only" id="autoFillCourtsBtn" title="' + escapeAttr(autoBtnTitle) + '">' + escapeHtml(autoBtnLabel) + '</button></div></div>' + priorityBoxHtml + prioViewerBarHtml + '<div class="courts-grid">' + courtsHtml + '</div></div><div class="card"><h2>' + schTitleText + '</h2><div class="legend-bar"><span class="legend-chip"><span class="legend-dot playing"></span>Играют сейчас</span><span class="legend-chip"><span class="legend-dot queued"></span>В очереди на корт</span>' + prioLegendChip + '</div><div class="toolbar" style="margin-bottom:12px;"><select id="fCat"><option value="all">Все категории</option>' + catFilterOpts + '</select><select id="fCourt"><option value="all">Все корты</option>' + courtFilterOpts + '</select><select id="fStatus"><option value="all"' + (schFilterStatus === "all" ? " selected" : "") + '>Любой статус</option><option value="pending"' + (schFilterStatus === "pending" ? " selected" : "") + '>Ожидает</option><option value="playing"' + (schFilterStatus === "playing" ? " selected" : "") + '>Идёт игра</option><option value="done"' + (schFilterStatus === "done" ? " selected" : "") + '>Завершён</option></select><input type="text" id="fSearch" placeholder="🔍 Поиск по игроку…" value="' + escapeAttr(schSearch) + '" style="min-width:190px;" /><label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer; padding:6px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:9px;"><input type="checkbox" id="fHideDone"' + (schHideDone ? " checked" : "") + ' /> Скрыть завершённые</label>' + onlyPrioFilterHtml + '</div><div class="table-wrap"><table class="schedule-table"><thead><tr><th>Лига</th><th>Стадия</th><th>Пара игроков</th><th>Корт</th><th>Счёт</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="scheduleTbody">' + rowsHtml + '</tbody></table></div></div>';
 
     function bindScheduleRowActions() {
       const tbody = document.getElementById("scheduleTbody");
@@ -4126,32 +4595,74 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
       };
     });
 
+    panel.querySelectorAll(".prio-chip").forEach(function (chip) {
+      chip.onclick = function () { togglePriorityCat(chip.dataset.cid); };
+    });
+    const prioClearBtn = document.getElementById("prioClearBtn");
+    if (prioClearBtn) prioClearBtn.onclick = clearPriorityCats;
+
     const ccs = document.getElementById("courtsCountSel"); if (ccs) ccs.onchange = function () { state.courtsCount = Number(ccs.value); normalizeState(state); saveState(); renderAll(); };
     const af = document.getElementById("autoFillCourtsBtn"); if (af) af.onclick = function () {
       const busyCourts = {}; all.forEach(function (x) { if (x.match.status === "playing" && x.match.court > 0) busyCourts[x.match.court] = true; });
       const freeCourts = []; for (let c = 1; c <= state.courtsCount; c++) if (!busyCourts[c]) freeCourts.push(c);
       if (!freeCourts.length) { alert("Все корты уже заняты."); return; }
-      const usedCats = {}; all.forEach(function (x) { if (x.match.status === "playing") usedCats[x.cat.id] = true; });
+      const playerRegMap = buildPlayerRegMap();
+      const busyPlayers = getActivePlayerKeys(all, playerRegMap);
+      const activeCatCounts = getActiveCatCounts(all);
       let assigned = 0;
+      let skippedBusy = 0;
+      let prioAssigned = 0;
       freeCourts.forEach(function (c) {
         const qIds = getCourtQueueIds(c); let pick = null;
         while (qIds.length) { const nextId = qIds.shift(); const r = findMatchRef(nextId); if (r && r.match.status === "pending") { pick = { cat: r.cat, match: r.match }; break; } }
-        if (!pick) pick = queue.find(function (q) { return q.match.status === "pending" && !usedCats[q.cat.id]; }) || queue.find(function (q) { return q.match.status === "pending"; });
-        if (!pick) return;
-        removeMatchFromAllQueues(pick.match.id); pick.match.court = c; pick.match.status = "playing"; usedCats[pick.cat.id] = true; assigned++;
+        if (!pick) {
+          pick = pickNextAutoMatch(queue, activeCatCounts, busyPlayers, playerRegMap);
+          if (!pick) {
+            if (queue.some(function (q) { return q.match.status === "pending"; })) skippedBusy++;
+            return;
+          }
+        }
+        removeMatchFromAllQueues(pick.match.id);
+        pick.match.court = c;
+        pick.match.status = "playing";
+        activeCatCounts[pick.cat.id] = (activeCatCounts[pick.cat.id] || 0) + 1;
+        markMatchPlayersBusy(pick.match, busyPlayers, playerRegMap);
+        if (isPriorityCat(pick.cat.id)) prioAssigned++;
+        assigned++;
       });
       saveState(); renderAll();
-      if (assigned > 0) showToast("Назначено матчей на корты: " + assigned, "success");
+      if (assigned > 0) {
+        const extra = prioAssigned > 0 ? (" (из приоритетных лиг: " + prioAssigned + ")") : "";
+        showToast("Назначено матчей на корты: " + assigned + extra, "success");
+      } else if (skippedBusy > 0) {
+        alert("Не удалось автоматически назначить матчи на свободные корты: все оставшиеся пары включают игроков, которые сейчас уже играют.");
+      } else {
+        alert("В очереди больше нет ожидающих матчей.");
+      }
     };
     panel.querySelectorAll(".assign-btn").forEach(function (btn) {
       btn.onclick = function () {
         const c = Number(btn.dataset.court), sel = panel.querySelector('.assign-sel[data-court="' + c + '"]');
         let mid = sel ? sel.value : "";
         if (!mid) { const qIds = getCourtQueueIds(c); while (qIds.length) { const id = qIds.shift(); const r = findMatchRef(id); if (r && r.match.status === "pending") { mid = id; break; } } }
-        if (!mid) { const usedCats = {}; all.forEach(function (x) { if (x.match.status === "playing") usedCats[x.cat.id] = true; }); const pick = queue.find(function (q) { return q.match.status === "pending" && !usedCats[q.cat.id]; }) || queue.find(function (q) { return q.match.status === "pending"; }); if (!pick) { alert("В очереди больше нет матчей."); return; } mid = pick.match.id; }
+        if (!mid) {
+          const playerRegMap = buildPlayerRegMap();
+          const busyPlayers = getActivePlayerKeys(all, playerRegMap);
+          const activeCatCounts = getActiveCatCounts(all);
+          const pick = pickNextAutoMatch(queue, activeCatCounts, busyPlayers, playerRegMap);
+          if (!pick) {
+            if (queue.some(function (q) { return q.match.status === "pending"; })) {
+              alert("Нет свободных матчей для автоназначения: все оставшиеся пары включают игроков, которые сейчас уже на корте.");
+            } else {
+              alert("В очереди больше нет матчей.");
+            }
+            return;
+          }
+          mid = pick.match.id;
+        }
         const ref = findMatchRef(mid); if (!ref) return;
         removeMatchFromAllQueues(mid); ref.match.court = c; ref.match.status = "playing"; saveState(); renderAll();
-        showToast("Матч назначен на корт " + c, "success");
+        showToast("Матч назначен на корт " + c + (isPriorityCat(ref.cat.id) ? " (приоритетная лига)" : ""), "success");
       };
     });
     panel.querySelectorAll(".finish-court-btn").forEach(function (btn) { btn.onclick = function () { const ref = findMatchRef(btn.dataset.mid); if (!ref) return; ref.match.status = "done"; removeMatchFromAllQueues(ref.match.id); if (ref.kind === "playoff") advancePlayoffs(ref.cat); saveState(); renderAll(); showToast("Матч завершён", "success"); }; });
@@ -4162,6 +4673,8 @@ const dcg = document.getElementById("deleteCatInGroupsBtn");
     document.getElementById("fStatus").onchange = function (e) { schFilterStatus = e.target.value; refreshScheduleRowsOnly(); };
     document.getElementById("fSearch").oninput = function (e) { schSearch = e.target.value; refreshScheduleRowsOnly(); };
     document.getElementById("fHideDone").onchange = function (e) { schHideDone = e.target.checked; refreshScheduleRowsOnly(); };
+    const fOnlyPrio = document.getElementById("fOnlyPriority");
+    if (fOnlyPrio) fOnlyPrio.onchange = function (e) { schOnlyPriority = e.target.checked; refreshScheduleRowsOnly(); };
 
     bindMatchInputs(panel.querySelector(".courts-grid"));
     bindScheduleRowActions();
